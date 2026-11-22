@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.2 · Calmer and slower (November 2026)
+
+- Removed the red glow blobs behind screens and the halo around the rest ring.
+- Effects default to Light: no floating embers, tap sparks, screen slash or moving stripes. Full is still in Settings > Effects. Idle work on Today is now ~3 ms per 3 s in a 4x-slowed test (was ~620 ms).
+- New welcome intro that reveals itself over ~5 s; Get started fades out before setup.
+- Setup asks "Are you a man or a woman?" (or Skip). It lowers upper-body starting weights for women and suggests the Lower body & glutes focus, which can be changed.
+- Start workout shows a "Get ready" screen with the day's lifts before the first set (tap to skip).
+- Slower screen entrances and a slower Build my plan (~7 s).
+
 ## 0.9.1 · Tester feedback round 1 (November 2026)
 
 - New welcome screen on first open: what Aura is and does, before any questions.
