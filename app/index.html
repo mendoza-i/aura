@@ -410,6 +410,18 @@ function applyTheme() {
 applyTheme();
 try { window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyTheme); } catch (e) {}
 var screen = S.onboarded ? 'today' : 'setup';
+/* Android back button (called by the Android app). Returns true if Aura handled it. */
+window.auraBack = function () {
+  try {
+    if (tour) { endTour(false); return true; }
+    if (sh) { sh = null; renderSheet(); return true; }
+    if (screen === 'work' && wk) { if (wk.phase === 'input' && !wk.confirmEnd) { wk.confirmEnd = true; render(); } return true; }
+    if (screen === 'settings') { ACTS.back(); return true; }
+    if (screen === 'add') { go('pick'); return true; }
+    if (screen === 'pick' || screen === 'glow' || screen === 'profile' || screen === 'done') { go('today'); return true; }
+  } catch (e) {}
+  return false;
+};
 var pk = null, ax = null, su = {}, suFrom = 'first', bld = null;
 var wk = null;
 var fin = null;
@@ -537,8 +549,8 @@ function beep() {
 }
 function buzz(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
 var wl = null;
-function lock() { try { if (navigator.wakeLock) { navigator.wakeLock.request('screen').then(function (l) { wl = l; }, function () {}); } } catch (e) {} }
-function unlock() { try { if (wl) { wl.release(); wl = null; } } catch (e) {} }
+function lock() { try { if (window.AuraNative) { AuraNative.keepAwake(true); return; } } catch (e) {} try { if (navigator.wakeLock) { navigator.wakeLock.request('screen').then(function (l) { wl = l; }, function () {}); } } catch (e) {} }
+function unlock() { try { if (window.AuraNative) AuraNative.keepAwake(false); } catch (e) {} try { if (wl) { wl.release(); wl = null; } } catch (e) {} }
 document.addEventListener('visibilitychange', function () { if (!document.hidden && wk) lock(); });
 
 /* ---------- Workout flow ---------- */
@@ -1533,6 +1545,7 @@ wedit: function () { if (!wk) return; sh = { type: 'weight', step: 'edit', val: 
     var txt = lines.join('\n');
     function ok() { fin.copied = true; render(); toast('Copied · paste it in Messenger'); }
     function fail() { fin.text = txt; render(); toast('Copy blocked here · select the text and copy it'); }
+    try { if (window.AuraNative) { AuraNative.copy(txt); ok(); return; } } catch (err) {}
     try { navigator.clipboard.writeText(txt).then(ok, fail); } catch (err) { fail(); }
   },
   prall: function () { prAll = !prAll; render(); },
@@ -1696,7 +1709,7 @@ window.__aura = { S: function () { return S; }, tour: function () { return tour;
 })();
 </script>
 <script>
-/* Offline support + installable app (needed for the Android package). Skipped where service workers aren't allowed. */
+/* Offline support + installable app. Skipped inside the Android app (file://) and where service workers aren't allowed. */
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', function () { navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(function () {}); });
 }

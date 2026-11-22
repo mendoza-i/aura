@@ -49,7 +49,7 @@ To test on your phone, serve the folder (`npx serve .` or `python3 -m http.serve
 
 ## Android app
 
-The Android app wraps the live site (Trusted Web Activity), so every deploy updates it. Step-by-step guide: [docs/ANDROID.md](docs/ANDROID.md).
+GitHub builds the Android app automatically: every push to `main` produces a signed APK and a Play Store bundle under **Releases**. One-time setup (signing key + secrets): [docs/ANDROID.md](docs/ANDROID.md).
 
 ## Project structure
 
@@ -59,11 +59,13 @@ app/index.html        The whole app: markup, styles and code
 coach/index.html      "Aura for coaches" early-access page (fake-door test)
 privacy/index.html    Privacy policy (link this in Play Console)
 sw.js                 Service worker: offline use + installable app
-vercel.json           Headers for the service worker and Android asset links
+vercel.json           Headers for the service worker
+android/              Android app (WebView with the app bundled inside)
+.github/workflows/    android.yml builds the APK and AAB on every push
 CHANGELOG.md          What changed in each version
 site.webmanifest      Name, colours and icons for "Add to Home Screen"
 docs/ARCHITECTURE.md  Data model and the cloud sync plan
-docs/ANDROID.md       How to build and publish the Android app
+docs/ANDROID.md       Android setup: signing key, secrets, releases, Google Play
 icons/                Favicon, home-screen icons, link-preview image
 brand/                Logo files and the 1024 px app icon
 screenshots/          Images used in this README

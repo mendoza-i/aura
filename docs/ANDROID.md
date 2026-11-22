@@ -1,54 +1,73 @@
-# Making the Aura Android app
+# Building the Aura Android app
 
-Aura's Android app is a Trusted Web Activity (TWA): a small Android wrapper that opens the live Aura website full screen, with no browser bar. Because it loads the website, **every Vercel deploy updates the app automatically**. You only rebuild the Android package when the app name, icon, package name or Android settings change.
+GitHub builds the Android app for you. Every push to `main` that changes the app runs the **Build Android APK** workflow, which:
 
-You need: the site live on Vercel (HTTPS), a Google Play Console account, and about an hour.
+1. copies `app/index.html` into the Android project (`android/`),
+2. builds a signed **APK** (to install on phones) and **AAB** (for Google Play),
+3. publishes both as the latest **GitHub Release**.
 
-## 1. Deploy the site
+The Android app is a full-screen WebView with the app bundled inside, the same approach as Treasury. It works fully offline, saves workouts on the phone, and adds a few native touches: the back button goes back a screen, the screen stays awake during workouts, the photo picker works, and Copy workout uses the phone's clipboard.
 
-1. Push this repo to GitHub.
-2. On vercel.com: **Add New → Project →** pick the repo **→ Deploy**. No build settings needed.
-3. Open `https://YOUR-SITE.vercel.app/app/` on your phone and check it works. It should also open with Wi-Fi off after the first visit.
+## One-time setup (about 15 minutes)
 
-## 2. Generate the Android package with PWABuilder
+### 1. Make a signing key (on your computer, once)
 
-1. Go to **pwabuilder.com**, paste `https://YOUR-SITE.vercel.app/app/` and click **Start**.
-2. Fix anything it marks red. The manifest, icons, screenshots and service worker in this repo should already pass.
-3. Click **Package for stores → Android → Google Play**.
-4. Options:
-   - **Package ID:** `app.aura.prtracker` (permanent, it can never change after you publish)
-   - **App name:** Aura · **Launcher name:** Aura
-   - **Version:** 0.9.0, **Version code:** 1 (add 1 every time you upload a new build)
-   - **Signing key:** let PWABuilder create a new one
-5. Download the zip. Inside you'll find:
-   - an **.aab** file: this is what you upload to Google Play
-   - an **.apk** file: install this directly on your own phone to test
-   - **signing.keystore** and **signing-key-info.txt**: **back these up somewhere safe** (Google Drive + USB). Without them you can never update the app.
-   - **assetlinks.json**
+Every version must be signed with the same key, or phones refuse the update. You already have `keytool` from Android Studio. In PowerShell:
 
-## 3. Prove you own the website (removes the browser bar)
+```powershell
+& "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -genkeypair -v -keystore aura-release.jks -alias aura -keyalg RSA -keysize 2048 -validity 10000
+```
 
-1. In the repo, create the folder `.well-known` and put PWABuilder's `assetlinks.json` in it, so it's live at `https://YOUR-SITE.vercel.app/.well-known/assetlinks.json`.
-2. After your first upload to Play (step 4), open **Play Console → your app → Test and release → Setup → App signing**, copy the **App signing key certificate SHA-256**, and add it as a second fingerprint in that file. `docs/assetlinks.template.json` shows the format with both keys.
-3. Push. Vercel redeploys in about a minute.
+Pick a password and remember it. Answer the name questions (or press Enter). **Back up `aura-release.jks` and the password in two places.** If you lose them, you can never update the app on Play.
 
-If the app shows an address bar at the top, this file is missing or its fingerprint is wrong.
+Never commit the `.jks` file. `.gitignore` already blocks it.
 
-## 4. Upload to Google Play (closed test)
+### 2. Add the key to GitHub as secrets
 
-1. **Play Console → Create app**: name Aura, app, free.
-2. **Store listing**: short description, full description, icon (`brand/app-icon-1024.png` resized to 512), screenshots, feature graphic.
-3. **App content**: privacy policy URL `https://YOUR-SITE.vercel.app/privacy/`, data safety (Aura stores data on the device and sends nothing to you), content rating questionnaire, target audience 13+.
-4. **Test and release → Testing → Closed testing → Create track**: upload the **.aab**, add your testers' Gmail addresses as an email list, save, send for review.
-5. Copy the **opt-in link** from the Testers tab and paste it into `ANDROID_URL` in `index.html` (the landing page). Every "Download for Android" button then points there.
+Turn the key into text and copy it:
 
-New personal Play accounts need **at least 12 testers opted in for 14 days in a row** before you can apply for production. Recruit 15 to 20 in case some drop out.
+```powershell
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("aura-release.jks")) | Set-Clipboard
+```
 
-## Testing on your own phone right now
+On GitHub: **repo → Settings → Secrets and variables → Actions → New repository secret**, and add:
 
-Copy the **.apk** to your Android phone and open it. You'll need to allow installing from unknown sources for your file manager. This is only for you; testers should use the Play link so they get updates.
+| Name | Value |
+|---|---|
+| `KEYSTORE_BASE64` | paste from the clipboard |
+| `KEYSTORE_PASSWORD` | the password you chose |
+| `KEY_ALIAS` | `aura` |
+| `KEY_PASSWORD` | the same password |
 
-## Updating
+Without these, the workflow still builds, but with a throwaway key, so testers would have to uninstall before every update.
 
-- **Changing the app (screens, features, fixes):** push to GitHub. Done. Users get it the next time they open Aura.
-- **Changing the icon, name or Android settings:** regenerate in PWABuilder with the **same signing key** and a higher version code, then upload the new .aab.
+### 3. Tell the app your website address (optional)
+
+**Same page → Variables tab → New repository variable:** `SITE_URL` = your Vercel address, for example `https://aura-xyz.vercel.app` (no slash at the end). This makes the Privacy policy link inside the Android app open your live page.
+
+## Getting the APK
+
+- Push to `main`, or open **Actions → Build Android APK → Run workflow**.
+- After about 3 to 5 minutes: **Releases** (right side of the repo page) → **Aura 0.9.N** → `Aura-release.apk`.
+- The link that always points to the newest build:
+  `https://github.com/YOUR-USERNAME/YOUR-REPO/releases/latest/download/Aura-release.apk`
+  Paste it into `ANDROID_URL` in the landing page's `index.html` so "Download for Android" downloads the app directly. This only works for other people if the repo is **public**. Release files in a private repo need a GitHub login.
+
+Installing an APK from outside Play: Android asks to allow installs from your browser or file manager the first time. That's normal for test apps.
+
+## Updates
+
+Each build gets a higher version (`0.9.<run number>`). Testers download the new APK and install it over the old one, and their workouts stay. If they joined through Google Play instead, Play updates them on its own.
+
+## Google Play (closed test)
+
+1. **Play Console → Create app**: Aura, app, free.
+2. Fill in the store listing, privacy policy URL (`https://YOUR-SITE/privacy/`), data safety (data stays on the device; nothing is collected), and content rating.
+3. **Testing → Closed testing → Create track** → upload `Aura-release.aab` from the latest release → add testers' emails → send for review.
+4. On your first upload, accept **Play App Signing**. Your `aura-release.jks` becomes the upload key.
+
+New personal Play accounts need **at least 12 testers opted in for 14 days in a row** before going public. Recruit 15 to 20.
+
+## Building on your own computer (optional)
+
+Open the `android` folder in Android Studio, copy `app/index.html` to `android/app/src/main/assets/index.html`, then **Build → Build APK(s)**.

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Aura" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/onyx</item>
+        <item name="android:statusBarColor">@color/onyx</item>
+        <item name="android:navigationBarColor">@color/onyx</item>
+        <item name="android:colorAccent">@color/aura_red</item>
+    </style>
+    <color name="onyx">#0D0D0D</color>
+    <color name="aura_red">#F7020A</color>
+</resources>

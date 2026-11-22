@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Set by the GitHub workflow. Local builds fall back to these defaults.
+def env = System.getenv()
+def keystoreFile = env['KEYSTORE_FILE']
+
+android {
+    namespace 'app.aura.prtracker'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'app.aura.prtracker'
+        minSdk 24
+        targetSdk 35
+        versionCode((env['VERSION_CODE'] ?: '1') as int)
+        versionName env['VERSION_NAME'] ?: '0.9.0'
+    }
+
+    signingConfigs {
+        release {
+            if (keystoreFile) {
+                storeFile file(keystoreFile)
+                storePassword env['KEYSTORE_PASSWORD']
+                keyAlias env['KEY_ALIAS']
+                keyPassword env['KEY_PASSWORD']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // With no signing key in GitHub secrets, the APK is signed with a throwaway debug key (fine for a first look only).
+            signingConfig keystoreFile ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

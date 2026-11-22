@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.x · Android build (November 2026)
+
+- Android app in `android/`: full-screen WebView with Aura bundled inside, works offline.
+- GitHub Actions workflow builds a signed APK and AAB on every push to main and publishes them as the latest release.
+- Native touches: back button goes back a screen and asks before ending a workout, screen stays awake during workouts, photo picker, Copy workout uses the phone clipboard.
+
 ## 0.9.0 · Test launch (November 2026)
 
 The first version for real testers. Aura went from a set of static screens to a working progressive overload app with its own brand, a landing page and an Android-ready build.
