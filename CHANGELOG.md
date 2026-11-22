@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.1 · Tester feedback round 1 (November 2026)
+
+- New welcome screen on first open: what Aura is and does, before any questions.
+- Build my plan now shows each real decision as it is made (split, lifts, starting weights, week), about 5 seconds.
+- Tour uses a practice workout that is never saved, then returns to Today. Skipping it mid-way also cleans up.
+- Much smoother on older phones: removed animations that repainted every frame (glow, gem, tab pulse, blurred flames, ring shadow). Idle main-thread work dropped from ~650 ms to ~15 ms per 3 s in a 4x-slowed test.
+- New optional setup question, "What do you want to grow most?" (Balanced, Upper body, Lower body & glutes).
+- Four new glute lifts: hip thrust, Bulgarian split squat, cable kickback, hip abduction.
+- "Just starting" now begins lighter (bench 25 kg instead of 40 kg). Barbell lifts never start below the empty bar.
+- Exercise picker redesigned: search, muscle-group chips, cards with a muscle figure, equipment and your PR.
+
 ## 0.9.x · Android build (November 2026)
 
 - Android app in `android/`: full-screen WebView with Aura bundled inside, works offline.

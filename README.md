@@ -65,6 +65,7 @@ android/              Android app (WebView with the app bundled inside)
 CHANGELOG.md          What changed in each version
 site.webmanifest      Name, colours and icons for "Add to Home Screen"
 docs/ARCHITECTURE.md  Data model and the cloud sync plan
+docs/FILES.md         What every file does, in plain words
 docs/ANDROID.md       Android setup: signing key, secrets, releases, Google Play
 icons/                Favicon, home-screen icons, link-preview image
 brand/                Logo files and the 1024 px app icon

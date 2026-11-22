@@ -2,7 +2,7 @@
    - Pages (HTML): network first, so every deploy reaches users right away; the cached copy is used offline.
    - Everything else (icons, fonts, manifest): cache first, refreshed in the background.
    Bump VERSION when you want to force-clear old caches. */
-const VERSION = 'aura-v0.9.0';
+const VERSION = 'aura-v0.9.1';
 const CORE = ['./', './app/', './coach/', './privacy/', './site.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon.svg'];
 
 self.addEventListener('install', e => {
