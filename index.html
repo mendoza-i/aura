@@ -1,1036 +1,357 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" id="tc" content="#0D0D0D">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aura</title>
-<meta name="description" content="Aura is a progressive overload coach. It tells you exactly what to lift next so you keep getting stronger.">
+<title>Aura PR Tracker</title>
+<meta name="description" content="Aura is a free PR tracker that sets each session's weight from your last one, logs a set in one tap, and shows exactly which rep makes a new PR.">
+<meta name="theme-color" content="#0D0D0D">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta property="og:title" content="Aura">
 <meta property="og:image" content="icons/og-image-1200x630.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 width=%2264%22 height=%2264%22 %3E%3Cdefs%3E%3CradialGradient id=%22ta%22 cx=%22.5%22 cy=%22.3%22 r=%22.8%22%3E%3Cstop offset=%220%22 stop-color=%22%231B1717%22/%3E%3Cstop offset=%221%22 stop-color=%22%230D0D0D%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22tb%22 cx=%22.5%22 cy=%221%22 r=%22.62%22 gradientTransform=%22translate(0 .28) scale(1 .72)%22%3E%3Cstop offset=%220%22 stop-color=%22%23F7020A%22 stop-opacity=%22.55%22/%3E%3Cstop offset=%22.45%22 stop-color=%22%23F7020A%22 stop-opacity=%22.14%22/%3E%3Cstop offset=%221%22 stop-color=%22%23F7020A%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22url(%23ta)%22/%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22url(%23tb)%22/%3E%3Cg transform=%22translate(32 18.7486) scale(0.0943158)%22%3E%3Cdefs%3E%3ClinearGradient id=%22l20%22 gradientUnits=%22userSpaceOnUse%22 x1=%220%22 y1=%2220%22 x2=%22-215%22 y2=%22270%22%3E%3Cstop offset=%220%22 stop-color=%22%23FFFFFF%22/%3E%3Cstop offset=%22.5%22 stop-color=%22%23EBE1DB%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B9A9A3%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22r20%22 gradientUnits=%22userSpaceOnUse%22 x1=%220%22 y1=%2220%22 x2=%22215%22 y2=%22270%22%3E%3Cstop offset=%220%22 stop-color=%22%23D6CAC4%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%23AE9E97%22/%3E%3Cstop offset=%221%22 stop-color=%22%23857169%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22u20%22 gradientUnits=%22userSpaceOnUse%22 x1=%22-166%22 y1=%220%22 x2=%22166%22 y2=%220%22%3E%3Cstop offset=%220%22 stop-color=%22%238E0006%22/%3E%3Cstop offset=%22.5%22 stop-color=%22%23F7020A%22/%3E%3Cstop offset=%221%22 stop-color=%22%238E0006%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill=%22url(%23u20)%22 d=%22M-164 278Q-83 239.5 0 227Q83 239.5 164 278L166 281Q83 257 0 246Q-83 257 -166 281Z%22/%3E%3Cpath fill=%22url(%23l20)%22 d=%22M0 0L0 76L-38 142L0 208L0 227Q-83 239.5 -164 278L-237.5 87L-106 158L-74 139Z%22/%3E%3Cpath fill=%22url(%23r20)%22 d=%22M0 0L0 76L38 142L0 208L0 227Q83 239.5 164 278L237.5 87L106 158L74 139Z%22/%3E%3Cpath fill=%22none%22 stroke=%22%23FFFFFF%22 stroke-opacity=%22.75%22 stroke-width=%222.5%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22 d=%22M-236 88L-106 159.5L-74 140.5L0 2%22/%3E%3Cpath fill=%22%23FF3A3F%22 d=%22M0 76L-38 142L0 208Z%22/%3E%3Cpath fill=%22%23B30007%22 d=%22M0 76L38 142L0 208Z%22/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:title" content="Aura · Know what to lift. Then beat it.">
+<meta property="og:description" content="A free PR tracker that tells you what to lift next.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<!-- ANALYTICS: paste your GoatCounter line here, e.g.
+<script data-goatcounter="https://YOURNAME.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script> -->
 <style>
-:root{
-  --bg:#0D0D0D;--fg:#EBE1DB;--mu:rgba(235,225,219,.72);--line:rgba(235,225,219,.16);--card:rgba(235,225,219,.05);--stripe:rgba(235,225,219,.035);
-  --red:#F7020A;--redt:#FF3A3F;--gem:#F7020A;--glowB:0 0 72px rgba(247,2,10,.95);--eo:.75;--ink:#0D0D0D;--glow:0 0 44px rgba(247,2,10,.65);--stage:#000;--fl1:rgba(247,2,10,1);--fl2:rgba(247,2,10,.5);
-  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
-  color-scheme:dark;
-}
-:root[data-aura="light"]{
-  --bg:#EBE1DB;--fg:#0D0D0D;--mu:rgba(13,13,13,.72);--line:rgba(13,13,13,.2);--card:rgba(13,13,13,.05);--stripe:rgba(13,13,13,.045);
-  --red:#F7020A;--redt:#B80007;--gem:#F7020A;--glowB:none;--eo:.4;--ink:#0D0D0D;--glow:none;--stage:#D3C8C1;--fl1:rgba(247,2,10,.45);--fl2:rgba(247,2,10,.18);
-  color-scheme:light;
-}
-@media (prefers-color-scheme:light){
-  :root[data-aura="auto"]{
-    --bg:#EBE1DB;--fg:#0D0D0D;--mu:rgba(13,13,13,.72);--line:rgba(13,13,13,.2);--card:rgba(13,13,13,.05);--stripe:rgba(13,13,13,.045);
-    --red:#F7020A;--redt:#B80007;--gem:#F7020A;--glowB:none;--eo:.4;--ink:#0D0D0D;--glow:none;--stage:#D3C8C1;--fl1:rgba(247,2,10,.45);--fl2:rgba(247,2,10,.18);
-    color-scheme:light;
-  }
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%;background:var(--stage)}
-body{margin:0;height:100%;background:var(--stage);color:var(--fg);font-family:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-*{box-sizing:border-box}
-button,input{font-family:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--redt);outline-offset:2px}
-.app{position:relative;height:100%;width:100%;max-width:430px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
-@media (min-width:600px) and (min-height:760px){
-  body{display:flex;align-items:center;justify-content:center}
-  .app{height:min(100%,880px);border:1px solid var(--line);border-radius:38px}
-}
-.main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;position:relative}
-.scr{position:relative;min-height:100%;padding:0 0 24px;overflow:hidden}
-.pad{position:relative;padding:0 24px}
-.fl{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,var(--fl1) 0%,var(--fl2) 34%,rgba(247,2,10,0) 70%);filter:blur(22px);transform-origin:50% 100%;animation:fl 2.6s ease-in-out infinite;opacity:.8}
-@keyframes fl{0%,100%{transform:scaleY(1) scaleX(1);opacity:.7}40%{transform:scaleY(1.1) scaleX(.94);opacity:.95}70%{transform:scaleY(.96) scaleX(1.04);opacity:.8}}
-@keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
-@media (prefers-reduced-motion:reduce){.fl{animation:none}.pop{animation:none!important}}
-.h1{margin:0;font:400 46px/.95 Anton,Impact,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.01em;transform:skewX(-8deg);transform-origin:left bottom}
-.dp{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.01em}
-.big{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:.9;white-space:nowrap;text-shadow:var(--glow)}
-.mu{color:var(--mu)}
-.rd{color:var(--redt)}
-.lb{font:500 12px/1.4 "Geist Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
-.lb.fg{color:var(--fg)}
-.bx{border:1px solid var(--line);background:var(--card);border-radius:4px}
-.row{display:flex;align-items:center;gap:14px;min-height:52px;border-top:1px solid var(--line)}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;height:60px;border:0;background:var(--red);color:var(--ink);font:400 22px/1 Anton,Impact,"Arial Narrow",sans-serif;letter-spacing:.04em;text-transform:uppercase;position:relative;overflow:hidden;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);transition:transform .25s cubic-bezier(.2,.7,.2,1)}
-.btn:active{transform:scale(.97)}
-.lk{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;background:none;border:0;padding:0;color:var(--fg)}
-.sq{width:56px;height:56px;flex:none;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:500 26px Geist,sans-serif;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
-.sq.sm{width:44px;height:44px;font-size:22px}
-.sq.wd{flex:1;width:auto;font:500 14px "Geist Mono",monospace;letter-spacing:.08em}
-.sq:active,.ch:active{transform:scale(.95)}
-.ch{display:inline-flex;align-items:center;justify-content:center;flex:1;min-height:44px;padding:0 12px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:500 12px "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
-.ch.on{background:var(--red);border-color:var(--red);color:var(--ink)}
-.dock{flex:none;padding:12px 20px 14px;background:var(--bg);border-top:1px solid var(--line)}
-.dock.plain{border-top:0;padding-top:8px}
-.nav{flex:none;display:flex;justify-content:space-around;padding:0 8px;background:var(--bg);border-top:1px solid var(--line)}
-.tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:92px;min-height:56px;background:none;border:0;padding:6px 0;font:500 12px "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
-.tab.on{color:var(--fg)}
-.tab.on::before{content:"";position:absolute;top:-1px;left:22px;right:22px;height:3px;background:var(--red)}
-.c{height:20px;border-radius:2px;background:var(--card);display:block;border:1px solid transparent}
-.c.h{background:var(--red)}.c.m{background:none;border:2px solid var(--fg)}.c.t{border:1px solid var(--redt)}
-.inp{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:var(--card);font:500 16px Geist,sans-serif;color:var(--fg)}
-.inp::placeholder{color:var(--mu)}
-.err{color:var(--redt);font-size:14px;margin-top:6px}
-.scroll-x{display:flex;gap:8px;overflow-x:auto;padding:0 24px 4px;scrollbar-width:none}
-.scroll-x::-webkit-scrollbar{display:none}
-.scroll-x .ch{flex:none}
-.logo{display:block;flex:none}
-.splash{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--bg);pointer-events:none;animation:splashOut .5s ease 1.2s forwards}
-.splash .lg{animation:pop .6s cubic-bezier(.2,.7,.2,1) both}
-@keyframes splashOut{to{opacity:0;visibility:hidden}}
-@media (prefers-reduced-motion:reduce){.splash{animation:splashOut .01s linear .9s forwards}.splash .lg{animation:none}}
-
-/* ---- always-on motion ---- */
-.view{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column}
-.amb{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.amb::before{content:"";position:absolute;top:0;bottom:0;left:-40px;right:-40px;background:repeating-linear-gradient(115deg,var(--stripe) 0 1px,transparent 1px 16px);animation:drift 2.6s linear infinite}
-@keyframes drift{to{transform:translateX(17.654px)}}
-.em{position:absolute;bottom:-24px;background:var(--red);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);opacity:0;animation:rise var(--d) linear var(--dl) infinite}
-@keyframes rise{0%{transform:translate(0,0) scale(1);opacity:0}12%{opacity:var(--eo)}70%{opacity:var(--eo)}100%{transform:translate(var(--x),-920px) scale(.3);opacity:0}}
-.gem{animation:gem 2.2s ease-in-out infinite}
-@keyframes gem{0%,100%{fill:#F7020A}50%{fill:#FF7377}}
-.big{animation:glow 2.6s ease-in-out infinite}
-@keyframes glow{0%,100%{text-shadow:var(--glow)}50%{text-shadow:var(--glowB)}}
-.btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-170%) skewX(-20deg);animation:shine 3.4s ease-in-out infinite;pointer-events:none}
-@keyframes shine{0%,55%{transform:translateX(-170%) skewX(-20deg)}100%{transform:translateX(470%) skewX(-20deg)}}
-.tab.on svg{animation:tabp 2.2s ease-in-out infinite}
-@keyframes tabp{0%,100%{color:var(--fg)}50%{color:var(--redt)}}
-/* ---- screen entrance ---- */
-.main.in .scr>:not(.fl){animation:enter .42s cubic-bezier(.2,.7,.2,1) both}
-.main.in .scr>:nth-child(3){animation-delay:.05s}.main.in .scr>:nth-child(4){animation-delay:.1s}.main.in .scr>:nth-child(5){animation-delay:.15s}.main.in .scr>:nth-child(n+6){animation-delay:.2s}
-@keyframes enter{from{opacity:0;transform:translateY(16px) skewY(1.2deg)}to{opacity:1;transform:none}}
-/* ---- tap effects ---- */
-#fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:50}
-.fxr{position:absolute;width:44px;height:44px;border:3px solid var(--red);box-sizing:border-box}
-.fxs{position:absolute;width:7px;height:16px;background:var(--red);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
-.fxs.s{background:var(--fg)}
-.fxw{position:absolute;overflow:hidden}
-.fxw i{position:absolute;top:-20%;left:0;height:140%;width:46%;background:linear-gradient(90deg,transparent,var(--red) 35%,#fff 50%,var(--red) 65%,transparent);opacity:.9;transform:translateX(-140%) skewX(-22deg);animation:slash .5s cubic-bezier(.3,.6,.2,1) forwards}
-.fxw i+i{width:10%;background:var(--fg);opacity:.8;animation-delay:.09s}
-@keyframes slash{to{transform:translateX(1100%) skewX(-22deg)}}
-@media (prefers-reduced-motion:reduce){.amb::before,.em,.gem,.big,.btn::after,.tab.on svg,.main.in .scr>:not(.fl){animation:none}#fx{display:none}}
-.thm{position:relative;width:44px;height:44px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);border-radius:4px;color:var(--fg);padding:0;overflow:hidden}
-.thm svg{position:absolute;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .35s}
-.thm .mo{color:var(--fg)}.thm .su{color:var(--redt)}
-.thm .su{transform:rotate(-90deg) scale(.4);opacity:0}
-.lt .thm .mo{transform:rotate(90deg) scale(.4);opacity:0}.lt .thm .su{transform:none;opacity:1}
-.thm.sm{width:36px;height:36px}
-.hdr{display:flex;align-items:center;gap:8px}
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-@media (prefers-reduced-motion:reduce){.thm svg{transition:none}}
-.swp{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 10px 0 12px;border:1px solid var(--red);border-radius:4px;background:rgba(247,2,10,.1);color:var(--fg);font:500 12px "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
-.swp svg,.rowb .sw{color:var(--redt)}
-.rowb{width:100%;background:none;border:0;border-top:1px solid var(--line);padding:0;text-align:left;color:var(--fg)}
-.opt{display:block;width:100%;text-align:left;padding:14px;min-height:64px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--fg);transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .2s,background .2s}
-.opt:active{transform:scale(.97)}
-.opt.on{border-color:var(--red);background:rgba(247,2,10,.12)}
-.opt.on .dp{color:var(--redt)}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* VOICE occasion: a launch page for a gym product, confident and loud
+   IDEA the app itself is the poster: real Aura screens on a black gym floor lit by the red flare
+   PICTURE three working Aura phones fanned out, the workout screen in front showing which rep makes a PR
+   COLOUR onyx ground #0D0D0D, silver ink #EBE1DB, Aura red #F7020A as the one accent (brand kit)
+   TYPE Anton (brand display) + Geist text, Geist Mono for in-app data
+   LAYOUT laptop: title and actions left, phone fan right, one screen; phone: title, front phone, actions */
+:root{color-scheme:dark;--bg:#0D0D0D;--ink:#EBE1DB;--mu:rgba(235,225,219,.72);--line:rgba(235,225,219,.16);--card:rgba(235,225,219,.05);--red:#F7020A;--redt:#FF3A3F;--onred:#0D0D0D}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+section,header{scroll-margin-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.band{position:relative;padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.disp{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:.95;transform:skewX(-8deg);transform-origin:left bottom;margin:0}
+h2.disp{font-size:clamp(38px,5vw,60px)}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--mu);max-width:36em;margin:18px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 30px;border:0;background:var(--red);color:var(--onred);font:400 21px Anton,Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);transition:filter .2s}
+.btn:hover{filter:brightness(1.15)}
+.ghost{display:inline-flex;align-items:center;height:58px;padding:0 22px;border:1px solid var(--line);border-radius:4px;font-weight:600;text-decoration:none;transition:border-color .2s}
+.ghost:hover{border-color:var(--ink)}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--redt);outline-offset:3px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:28px;padding:14px max(5vw,16px);background:rgba(13,13,13,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .links{display:flex;gap:24px;margin-left:auto;font-size:15px;color:var(--mu)}
+nav .links a{text-decoration:none}nav .links a:hover{color:var(--ink)}
+nav .btn{height:44px;padding:0 18px;font-size:17px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+/* hero */
+.hero{overflow:hidden;padding-block:clamp(32px,4vw,56px)}
+.flare{position:absolute;right:-10%;top:4%;width:min(900px,90vw);aspect-ratio:1;background:radial-gradient(closest-side,rgba(247,2,10,.55),rgba(247,2,10,.12) 55%,rgba(247,2,10,0) 72%);pointer-events:none;animation:br 3s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.06);opacity:.85}}
+.stripes{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(235,225,219,.035) 0 1px,transparent 1px 16px);pointer-events:none}
+.hgrid{position:relative;display:grid;gap:40px;align-items:center}
+.hero h1{font-size:clamp(46px,5.4vw,82px)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.fine{margin-top:16px;font-size:15px;color:var(--mu)}
+/* phones */
+.fan{position:relative;height:640px}
+.ph{position:absolute;top:10px;left:50%;width:300px;height:620px;margin-left:-150px;border-radius:46px;padding:10px;background:linear-gradient(145deg,#2a2a2a,#0a0a0a);box-shadow:0 0 0 1px rgba(235,225,219,.18),0 30px 60px rgba(0,0,0,.55)}
+.ph.l{transform:translateX(-62%) scale(.84) rotate(-4deg);opacity:.92;z-index:1}
+.ph.r{transform:translateX(62%) scale(.84) rotate(4deg);opacity:.92;z-index:1}
+.ph.c{z-index:2}
+.sc{position:relative;height:100%;border-radius:37px;overflow:hidden;background:repeating-linear-gradient(115deg,rgba(235,225,219,.035) 0 1px,transparent 1px 14px),#0D0D0D;padding:0 16px;font-size:13px}
+.sb{display:flex;justify-content:space-between;align-items:center;height:38px;padding:0 8px;font:600 12px Geist,sans-serif}
+.isl{position:absolute;top:9px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:12px;background:#000}
+.lbm{font:500 9.5px "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.chipm{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border:1px solid var(--line);border-radius:11px;font:500 9.5px "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.redc{border-color:var(--red);background:rgba(247,2,10,.12);color:var(--redt)}
+.bigm{font:400 60px/1 Anton,Impact,sans-serif;text-shadow:0 0 30px rgba(247,2,10,.6)}
+.hm{font:400 30px/.95 Anton,Impact,sans-serif;text-transform:uppercase;transform:skewX(-8deg);transform-origin:left bottom}
+.rowm{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:12.5px}
+.btnm{position:absolute;left:16px;right:16px;bottom:18px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--red);color:var(--onred);font:400 16px Anton,Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.glowm{position:absolute;left:50%;top:48%;width:320px;height:300px;margin:-150px 0 0 -160px;background:radial-gradient(closest-side,rgba(247,2,10,.45),rgba(247,2,10,0));pointer-events:none}
+.pills{display:flex;gap:5px}
+.pl{flex:1;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center;font:500 9px "Geist Mono",monospace;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);color:var(--mu);white-space:nowrap}
+.pl.d{background:var(--red);border-color:var(--red);color:var(--onred)}.pl.n{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.wc{position:relative;margin-top:10px;border:1px solid var(--line);border-radius:18px;background:rgba(235,225,219,.05);overflow:hidden}
+.rb{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:18px;background:#0D0D0D}
+.rcs{display:flex;gap:4px;padding:0 12px 10px}
+.rc{flex:1;height:34px;border-radius:9px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:400 16px Anton,Impact,sans-serif;background:#0D0D0D}
+.rc.p{border-color:var(--red);color:var(--redt)}.rc.t{border-width:2px;border-color:var(--ink)}.rc.t.p{border-color:var(--red)}
+.ps{padding:9px;text-align:center;font:500 8.5px "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;background:var(--red);color:var(--onred);animation:hot 1.3s ease-in-out infinite}
+@keyframes hot{50%{filter:brightness(1.2)}}
+.toast{position:absolute;left:50%;top:44px;z-index:3;transform:translateX(-50%);white-space:nowrap;padding:8px 14px;border-radius:18px;background:var(--red);color:var(--onred);font:500 9.5px "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 8px 20px rgba(0,0,0,.4);animation:toast 6s ease-in-out infinite}
+@keyframes toast{0%,55%{opacity:0;transform:translate(-50%,-10px)}62%,88%{opacity:1;transform:translate(-50%,0)}96%,100%{opacity:0;transform:translate(-50%,-6px)}}
+.av{width:88px;height:88px;margin:8px auto 0;border-radius:50%;border:3px solid var(--red);display:flex;align-items:center;justify-content:center;font:400 40px Anton,sans-serif;background:rgba(235,225,219,.06);box-shadow:0 0 0 6px var(--bg),0 0 0 8px rgba(255,58,63,.35)}
+.ss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px;border-block:1px solid var(--line);text-align:center}
+.ss div{padding:8px 2px}.ss div+div{border-left:1px solid var(--line)}
+.ss b{display:block;font:400 20px Anton,sans-serif}
+/* sections */
+.split{display:grid;gap:clamp(28px,5vw,72px);align-items:center}
+.rules{margin:28px 0 0;padding:0;list-style:none}
+.rules li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.rules b{font:400 22px Anton,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.rules b.up{color:var(--redt)}
+.rules span{color:var(--mu)}
+.panel{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:20px}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:#111;stroke-width:4px}
+.cmp{display:grid;gap:18px;margin-top:6px}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.cr .bar{grid-column:1/-1;height:14px;border-radius:3px;background:var(--line);overflow:hidden}
+.cr .bar i{display:block;height:100%;background:var(--ink)}
+.cr.win .bar i{background:var(--red)}
+.cr .v{font:400 26px Anton,sans-serif;white-space:nowrap}
+.cr.win .v{color:var(--redt)}
+.formula{margin-top:18px;font-size:15px;color:var(--mu)}
+.feat{display:grid;gap:0 56px;margin-top:36px}
+.feat div{padding:20px 0;border-top:1px solid var(--line)}
+.feat h3{margin:0;font-size:19px;font-weight:600}
+.feat p{margin:6px 0 0;color:var(--mu)}
+.get{display:grid;gap:16px;margin-top:36px}
+.get .panel h3{margin:0;font:400 26px Anton,sans-serif;text-transform:uppercase}
+.get .panel p{margin:8px 0 16px;color:var(--mu)}
+.state{display:inline-block;padding:4px 10px;border-radius:4px;font-size:13px;font-weight:600}
+.on{background:var(--red);color:var(--onred)}.soon{border:1px solid var(--line);color:var(--mu)}
+.coach{background:var(--red);color:var(--onred)}
+.coach .disp{color:var(--onred)}
+.coach p{color:rgba(13,13,13,.82);max-width:38em}
+.coach .btn{background:var(--onred);color:var(--red)}
+.vbtns{display:flex;gap:12px;flex-wrap:wrap}
+.vb{min-width:160px;border:0;cursor:pointer}
+.vn{min-width:120px;height:58px;padding:0 26px;border:2px solid var(--onred);border-radius:4px;background:none;color:var(--onred);font:400 21px Anton,Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.vn:hover{background:rgba(13,13,13,.1)}
+.vn:focus-visible,.vb:focus-visible{outline:2px solid var(--onred);outline-offset:3px}
+.vdone{font:400 30px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--onred)}
+.vdone+p{margin:8px 0 0;color:rgba(13,13,13,.82)}
+.vdone+p a{color:var(--onred);font-weight:700}
+.end{text-align:left}
+footer{padding:28px max(5vw,16px) 40px;border-top:1px solid var(--line);font-size:15px;color:var(--mu)}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+footer .links{display:flex;gap:20px;margin-left:auto}
+@media(min-width:960px){.hgrid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.split{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.get{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:640px) and (max-width:959px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.get{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){nav .links{display:none}nav .btn{margin-left:auto}}
+@media(max-width:700px){.btn{font-size:19px;padding:0 20px}.hero .lede{font-size:16px}.fan{height:600px}.ph.l,.ph.r{display:none}.rules li{grid-template-columns:1fr;gap:4px}.btn,.ghost{width:100%}}
+@media(prefers-reduced-motion:reduce){.flare,.ps,.toast{animation:none}.toast{opacity:1}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="app" id="app"><div class="amb" aria-hidden="true"></div><div class="view" id="view"></div></div>
-<div id="fx" aria-hidden="true"></div>
-<noscript>Aura needs JavaScript to run.</noscript>
+<nav aria-label="Main">
+  <a href="#top" aria-label="Aura home" style="display:flex"><svg width="124" height="22" viewBox="0 0 852 150" role="img" aria-label="Aura"><g transform="translate(128.147 0) scale(0.539568)"><path fill="#EBE1DB" fill-rule="evenodd" d="M0 0L74 139L106 158L237.5 87L164 278Q83 239.5 0 227Q-83 239.5 -164 278L-237.5 87L-106 158L-74 139ZM0 84L30 142L0 200L-30 142Z"/><path fill="#F7020A" d="M0 102L20 142L0 182L-20 142Z"/></g><g transform="translate(300 25)" fill="#EBE1DB" fill-rule="evenodd"><path d="M0 100L52 0H88L140 100H104L70 34.6L36 100Z"/><path transform="translate(146 0)" d="M0 0H30V58a12 12 0 0 0 12 12H78a12 12 0 0 0 12 -12V0H120V58a42 42 0 0 1 -42 42H42a42 42 0 0 1 -42 -42Z"/><path transform="translate(280 0)" d="M0 0H84A33 33 0 0 1 84 66L124 100H86L48 66H30V100H0ZM30 26V40H82a7 7 0 0 0 0 -14Z"/><path transform="translate(412 0)" d="M0 100L52 0H88L140 100H104L70 34.6L36 100Z"/></g></svg></a>
+  <div class="links"><a href="#how">How it works</a><a href="#prs">PRs</a><a href="#features">Features</a><a href="#get">Get Aura</a><a href="#coaches">For coaches</a></div>
+  <a class="btn droid" href="#get" data-track="nav-download">Download</a>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="flare" aria-hidden="true"></div><div class="stripes" aria-hidden="true"></div>
+  <div class="in hgrid">
+    <div>
+      <h1 class="disp">Know what to lift. Then beat it.</h1>
+      <p class="lede">Aura is a free PR tracker that sets each session's weight from your last one, logs a set in one tap, and shows you exactly which rep makes a new PR.</p>
+      <div class="acts"><a class="btn droid" href="#get" data-track="hero-download">Download for Android</a><a class="ghost applink" href="app/" data-track="hero-web">iPhone? Use the web app</a></div>
+      <p class="fine">Free, no sign-up. The Android app is in closed testing, and downloading it adds you to the test.</p>
+    </div>
+    <div class="fan" aria-label="Aura app screens: today's target, logging a set, and your stats">
+      <div class="ph l" aria-hidden="true"><div class="sc">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="isl"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><svg width="92" height="16" viewBox="0 0 852 150"><use href="#lg"/></svg><span class="chipm"><span style="color:var(--redt)">9,480</span>&nbsp;aura</span></div>
+        <div class="lbm" style="margin-top:16px">Mon · Push day</div>
+        <div class="hm" style="margin-top:6px">Lock in, Ainz.</div>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:14px"><span class="lbm">Today's target</span><span class="chipm redc" style="color:var(--ink)">Bench press ⇄</span></div>
+        <div style="display:flex;align-items:baseline;gap:6px;margin-top:6px"><span class="bigm" style="font-size:72px">57.5</span><span style="font:400 18px/1.1 Anton,sans-serif;color:var(--mu)">KG<br><span style="color:var(--redt)">× 4</span></span></div>
+        <p style="margin:6px 0 0;font-size:12px;line-height:1.4">3 sets. You hit every rep last time, so add 2.5 kg.</p>
+        <div style="display:flex;gap:5px;margin-top:8px"><span class="chipm">♛ PR 55 kg × 4</span><span class="chipm" style="color:var(--redt)">Today beats it</span></div>
+        <div class="lbm" style="margin:14px 0 4px">Up next</div>
+        <div class="rowm"><span style="flex:1;font-weight:600">Overhead press</span><span class="lbm" style="color:var(--mu)">47.5 × 4</span></div>
+        <div class="rowm"><span style="flex:1;font-weight:600">Incline dumbbell press</span><span class="lbm">30 × 4</span></div>
+        <div class="btnm" style="bottom:56px">Start workout</div>
+        <div style="position:absolute;left:0;right:0;bottom:0;height:46px;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center" class="lbm"><span style="color:var(--ink)">Today</span><span>Glow-up</span><span>You</span></div>
+      </div></div>
+      <div class="ph c"><div class="sc">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="isl"></div>
+        <div class="glowm"></div>
+        <div class="toast" aria-hidden="true">♛ New PR · 57.5 kg × 4</div>
+        <div style="position:relative;display:flex;justify-content:space-between;margin-top:8px" class="lbm"><span>‹ End</span><span>Exercise 1 of 4 · Push day</span></div>
+        <div class="pills" style="position:relative;margin-top:10px"><span class="pl d">✓ 57.5×4</span><span class="pl n">Set 2 · now</span><span class="pl">Set 3</span></div>
+        <div class="hm" style="position:relative;margin-top:12px;text-align:center;transform-origin:center bottom">Bench press</div>
+        <div style="position:relative;text-align:center;margin-top:8px"><span class="chipm">♛ PR 55 kg × 4</span></div>
+        <div class="wc">
+          <div class="lbm" style="text-align:center;padding-top:10px">Set 2 of 3 · target 4 reps</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 12px 0"><span class="rb">−</span><span class="bigm">57.5</span><span class="rb">+</span></div>
+          <div class="lbm" style="text-align:center;margin-top:2px">kg · ±1</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px"><span class="rb">−</span><span style="text-align:center"><span style="display:block;font:400 34px/1 Anton,sans-serif">4</span><span class="lbm">reps · target 4</span></span><span class="rb">+</span></div>
+          <div class="ps">New PR · 57.5 kg × 4 · +100 aura</div>
+        </div>
+        <p style="position:relative;margin:10px 0 0;text-align:center;font-size:12px;color:var(--mu)">You hit every rep last time, so add 2.5 kg.</p>
+        <div style="position:relative;margin-top:10px">
+          <div class="rowm"><span style="color:var(--redt)">◷</span><span style="flex:1">Rest timer starts when you log</span><span class="lbm">2:00</span></div>
+          <div class="rowm"><span style="color:var(--redt)">›</span><span style="flex:1">Next lift: Overhead press</span><span class="lbm">47.5 × 4</span></div>
+        </div>
+        <div class="btnm">Log set 2</div>
+      </div></div>
+      <div class="ph r" aria-hidden="true"><div class="sc">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="isl"></div>
+        <div style="margin-top:8px"><svg width="92" height="16" viewBox="0 0 852 150"><use href="#lg"/></svg></div>
+        <div class="av">A</div>
+        <div class="hm" style="text-align:center;margin-top:10px;transform-origin:center bottom">Ainz</div>
+        <div class="lbm" style="text-align:center;margin-top:4px">Lifting since Sep 25</div>
+        <div class="ss"><div><b>21</b><span class="lbm">Workouts</span></div><div><b style="color:var(--redt)">14</b><span class="lbm">PRs</span></div><div><b>22.4 t</b><span class="lbm">Lifted</span></div></div>
+        <div style="margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px">
+          <div style="display:flex;justify-content:space-between" class="lbm"><span style="color:var(--ink)">Lifted · November</span><span style="color:var(--redt)">112% of Oct</span></div>
+          <div style="font:400 30px Anton,sans-serif;margin-top:4px">9.8 t</div>
+          <svg viewBox="0 0 240 70" width="100%" height="70" aria-hidden="true"><line x1="0" x2="240" y1="22" y2="22" stroke="#EBE1DB" stroke-opacity=".5" stroke-dasharray="4 4"/><path d="M0 68H24V60H56V50H80V42H112V33H136V26H168V18H190V12" fill="none" stroke="#F7020A" stroke-width="2.5"/><circle cx="190" cy="12" r="4" fill="#F7020A"/></svg>
+        </div>
+        <div class="rowm" style="margin-top:6px"><span style="color:var(--redt)">♛</span><span style="flex:1;font-weight:600">Bench press</span><span style="font:400 15px Anton,sans-serif">57.5 kg × 4</span></div>
+      </div></div>
+    </div>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="lg"><g transform="translate(128.147 0) scale(0.539568)"><path fill="#EBE1DB" fill-rule="evenodd" d="M0 0L74 139L106 158L237.5 87L164 278Q83 239.5 0 227Q-83 239.5 -164 278L-237.5 87L-106 158L-74 139ZM0 84L30 142L0 200L-30 142Z"/><path fill="#F7020A" d="M0 102L20 142L0 182L-20 142Z"/></g><g transform="translate(300 25)" fill="#EBE1DB" fill-rule="evenodd"><path d="M0 100L52 0H88L140 100H104L70 34.6L36 100Z"/><path transform="translate(146 0)" d="M0 0H30V58a12 12 0 0 0 12 12H78a12 12 0 0 0 12 -12V0H120V58a42 42 0 0 1 -42 42H42a42 42 0 0 1 -42 -42Z"/><path transform="translate(280 0)" d="M0 0H84A33 33 0 0 1 84 66L124 100H86L48 66H30V100H0ZM30 26V40H82a7 7 0 0 0 0 -14Z"/><path transform="translate(412 0)" d="M0 100L52 0H88L140 100H104L70 34.6L36 100Z"/></g></g></defs></svg>
+</header>
+
+<section class="band" id="how" style="border-top:1px solid var(--line)">
+  <div class="in split">
+    <div>
+      <h2 class="disp">Your next weight, decided for you.</h2>
+      <p class="lede">After every session Aura looks at what you actually did and sets the next one. No spreadsheets, no guessing at the rack.</p>
+      <ul class="rules">
+        <li><b class="up">Add weight</b><span>Hit every rep on every set and next time the bar goes up, usually 2.5 kg.</span></li>
+        <li><b>Hold</b><span>Missed some reps? Same weight next time, until you own it.</span></li>
+        <li><b>Reset</b><span>Missed twice in a row? Aura drops 10% so you can build back up without stalling for weeks.</span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><strong>Bench press, 13 sessions</strong><span style="color:var(--mu);font-size:15px">Example lifter</span></div>
+      <div class="fig" id="climb" role="img" aria-label="Example: bench press climbing from 40 kg to 57.5 kg over 13 sessions, with two holds and one 10% reset"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="prs" style="background:linear-gradient(180deg,rgba(247,2,10,.08),rgba(247,2,10,0))">
+  <div class="in split">
+    <div>
+      <h2 class="disp">A PR isn't only a heavier bar.</h2>
+      <p class="lede">Most trackers only count your heaviest weight. Aura scores every set by its estimated one-rep max, so more reps at a lighter weight still counts. In the workout, Aura tells you how many reps beat your PR before you lift.</p>
+      <p class="formula">Estimated max = weight × (1 + reps ÷ 30), the Epley formula.</p>
+    </div>
+    <div class="panel">
+      <strong>Which set is the PR?</strong>
+      <div class="cmp" id="cmp" style="margin-top:16px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="in">
+    <h2 class="disp">Built for the minute between sets.</h2>
+    <div class="feat">
+      <div><h3>One tap per set</h3><p>Weight and reps are already filled in, so most sets are a single tap on Log set. Change them with − and + when you need to.</p></div>
+      <div><h3>A rest timer that starts itself</h3><p>It starts the moment you log, with a clock you can read from across the rack.</p></div>
+      <div><h3>Your glow-up, charted</h3><p>Then versus now for every lift, a monthly volume chart, and a record board of every PR with its date.</p></div>
+      <div><h3>Aura you earn</h3><p>+100 for finishing, +100 per PR. Climb from Fresh to Legend. Aura never drops, so a missed day costs you nothing.</p></div>
+      <div><h3>Your lifts, your split</h3><p>Push/pull/legs, upper/lower or full body. Swap any of 30 built-in lifts or add your own, each with its own PR history.</p></div>
+      <div><h3>Works offline, no account</h3><p>Everything saves on your phone, so a basement gym with no signal is fine. Cloud backup is coming.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="get" style="border-top:1px solid var(--line)">
+  <div class="in">
+    <h2 class="disp">Get Aura</h2>
+    <div class="get">
+      <div class="panel"><span class="state on">Closed test</span><h3 style="margin-top:14px">Android</h3><p>Get the Aura app from Google Play. You'll join the test with your Google account, and updates arrive on their own.</p><a class="btn droid" href="#get" data-track="get-download">Download for Android</a><p class="soonnote" hidden style="margin:12px 0 0;font-size:15px;color:var(--mu)">The download link opens when the test starts this week.</p></div>
+      <div class="panel"><span class="state soon">Web app</span><h3 style="margin-top:14px">iPhone</h3><p>The iPhone app comes later. Until then, use the web app: open it in Safari, tap Share, then Add to Home Screen. It opens full screen like an app.</p><a class="ghost applink" href="app/" data-track="get-web">Open the web app</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band coach" id="coaches">
+  <div class="in split">
+    <div><h2 class="disp">Want Aura for coaches?</h2><p class="lede" style="color:rgba(13,13,13,.85)">A version where coaches see every client's sets and PRs in one place. If enough people say yes, we build it.</p></div>
+    <div id="vote" aria-live="polite">
+      <div class="vbtns"><button class="btn vb" data-v="yes">Yes</button><button class="vn" data-v="no">No</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band end">
+  <div class="in">
+    <h2 class="disp" style="font-size:clamp(48px,7vw,96px)">Lock in.</h2>
+    <p class="lede">Your next PR is one session away. Aura already knows the weight.</p>
+    <div class="acts"><a class="btn droid" href="#get" data-track="end-download">Download for Android</a><a class="ghost applink" href="app/" data-track="end-web">iPhone? Use the web app</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <svg width="96" height="17" viewBox="0 0 852 150" role="img" aria-label="Aura"><use href="#lg"/></svg>
+    <span>A progressive overload coach, built in Baguio, Philippines.</span>
+    <div class="links"><a href="#how">How it works</a><a href="#coaches">For coaches</a><a class="coachlink" href="coach/#join">Contact</a><a class="privlink" href="privacy/">Privacy</a></div>
+    <span style="width:100%">© 2026 Aura</span>
+  </div>
+</footer>
+
 <script>
-(function () {
-'use strict';
+{
+  /* Links: relative on your own site. Set these to full URLs if the app or coach page lives elsewhere. */
+  const APP_URL = 'app/', COACH_URL = 'coach/', PRIVACY_URL = 'privacy/';
+  /* Paste your Google Play testing link here (Play Console > Testing > Closed testing > Testers > copy link). */
+  const ANDROID_URL = '';
+  const src = new URLSearchParams(location.search).get('from') || 'direct';
+  const tag = u => /^https?:/.test(u) ? u : u + (src !== 'direct' ? (u.includes('?') ? '&' : '?') + 'from=' + encodeURIComponent(src) : '');
+  document.querySelectorAll('.applink').forEach(a => a.href = tag(APP_URL));
+  document.querySelectorAll('.coachlink').forEach(a => { const h = a.getAttribute('href').includes('#') ? '#join' : ''; a.href = tag(COACH_URL) + h; });
+  document.querySelectorAll('.privlink').forEach(a => a.href = PRIVACY_URL);
+  document.querySelectorAll('.droid').forEach(a => { if (ANDROID_URL) { a.href = ANDROID_URL; a.rel = 'noopener'; } });
+  if (!ANDROID_URL) document.querySelectorAll('.soonnote').forEach(n => n.hidden = false);
+  const track = n => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: n.startsWith('coach-vote') ? n : 'landing-' + n, title: n, event: true }); } catch (e) {} };
+  track('view-' + src);
+  document.querySelectorAll('[data-track]').forEach(a => a.addEventListener('click', () => track(a.dataset.track + '-' + src)));
 
-/* ---------- Exercise library ---------- */
-/* c:1 = main lift (reps follow your goal), f:1 = reps fixed */
-var LIB = {
-  bench:     { n: 'Bench press',                 g: 'Chest',     reps: 8,  step: 2.5, rest: 120, w0: 40, c: 1 },
-  incbench:  { n: 'Incline bench press',         g: 'Chest',     reps: 8,  step: 2.5, rest: 120, w0: 35, c: 1 },
-  dbbench:   { n: 'Dumbbell bench press',        g: 'Chest',     reps: 10, step: 2,   rest: 90,  w0: 16, c: 1 },
-  incdb:     { n: 'Incline dumbbell press',      g: 'Chest',     reps: 10, step: 2,   rest: 90,  w0: 16 },
-  pecdeck:   { n: 'Pec deck',                    g: 'Chest',     reps: 12, step: 2.5, rest: 60,  w0: 30 },
-  ohp:       { n: 'Overhead press',              g: 'Shoulders', reps: 8,  step: 2.5, rest: 120, w0: 30, c: 1 },
-  dbohp:     { n: 'Dumbbell shoulder press',     g: 'Shoulders', reps: 10, step: 2,   rest: 90,  w0: 12, c: 1 },
-  latraise:  { n: 'Lateral raise',               g: 'Shoulders', reps: 15, step: 1,   rest: 60,  w0: 6 },
-  reardelt:  { n: 'Rear delt fly',               g: 'Shoulders', reps: 15, step: 1,   rest: 60,  w0: 6 },
-  facepull:  { n: 'Face pull',                   g: 'Shoulders', reps: 15, step: 2.5, rest: 60,  w0: 15 },
-  deadlift:  { n: 'Deadlift',                    g: 'Back',      reps: 5,  step: 5,   rest: 180, w0: 60, c: 1, f: 1 },
-  row:       { n: 'Barbell row',                 g: 'Back',      reps: 8,  step: 2.5, rest: 120, w0: 40, c: 1 },
-  dbrow:     { n: 'One-arm dumbbell row',        g: 'Back',      reps: 10, step: 2,   rest: 90,  w0: 18, c: 1 },
-  pulldown:  { n: 'Lat pulldown',                g: 'Back',      reps: 10, step: 2.5, rest: 90,  w0: 40 },
-  cablerow:  { n: 'Seated cable row',            g: 'Back',      reps: 10, step: 2.5, rest: 90,  w0: 35 },
-  dbpullover:{ n: 'Dumbbell pullover',           g: 'Back',      reps: 12, step: 2,   rest: 75,  w0: 12 },
-  squat:     { n: 'Squat',                       g: 'Legs',      reps: 8,  step: 5,   rest: 150, w0: 50, c: 1 },
-  gobletsq:  { n: 'Goblet squat',                g: 'Legs',      reps: 10, step: 2,   rest: 90,  w0: 16, c: 1 },
-  rdl:       { n: 'Romanian deadlift',           g: 'Legs',      reps: 8,  step: 5,   rest: 120, w0: 50, c: 1 },
-  dbrdl:     { n: 'Dumbbell Romanian deadlift',  g: 'Legs',      reps: 10, step: 2,   rest: 90,  w0: 16, c: 1 },
-  legpress:  { n: 'Leg press',                   g: 'Legs',      reps: 12, step: 5,   rest: 90,  w0: 80 },
-  lunge:     { n: 'Dumbbell lunge',              g: 'Legs',      reps: 10, step: 2,   rest: 90,  w0: 10 },
-  legcurl:   { n: 'Leg curl',                    g: 'Legs',      reps: 12, step: 2.5, rest: 75,  w0: 25 },
-  legext:    { n: 'Leg extension',               g: 'Legs',      reps: 12, step: 2.5, rest: 75,  w0: 25 },
-  calf:      { n: 'Calf raise',                  g: 'Legs',      reps: 15, step: 5,   rest: 60,  w0: 40 },
-  curl:      { n: 'Dumbbell curl',               g: 'Arms',      reps: 12, step: 1,   rest: 60,  w0: 10 },
-  bbcurl:    { n: 'Barbell curl',                g: 'Arms',      reps: 10, step: 2.5, rest: 75,  w0: 20 },
-  hammer:    { n: 'Hammer curl',                 g: 'Arms',      reps: 12, step: 1,   rest: 60,  w0: 10 },
-  pushdown:  { n: 'Triceps pushdown',            g: 'Arms',      reps: 12, step: 2.5, rest: 75,  w0: 20 },
-  ohtri:     { n: 'Overhead triceps extension',  g: 'Arms',      reps: 12, step: 2,   rest: 75,  w0: 12 }
-};
-var GROUPS = ['Chest', 'Shoulders', 'Back', 'Legs', 'Arms'];
-var PRESETS = {
-  ppl: [{ n: 'Push day', lifts: ['bench', 'ohp', 'incdb', 'pushdown'] }, { n: 'Pull day', lifts: ['row', 'pulldown', 'facepull', 'curl'] }, { n: 'Leg day', lifts: ['squat', 'rdl', 'legpress', 'calf'] }],
-  ul:  [{ n: 'Upper day', lifts: ['bench', 'row', 'ohp', 'pulldown'] }, { n: 'Lower day', lifts: ['squat', 'rdl', 'legpress', 'calf'] }],
-  fb:  [{ n: 'Full body A', lifts: ['squat', 'bench', 'row', 'curl'] }, { n: 'Full body B', lifts: ['deadlift', 'ohp', 'pulldown', 'legcurl'] }]
-};
-var SPLIT = { ppl: 'Push / Pull / Legs', ul: 'Upper / Lower', fb: 'Full body' };
-var HOME = { bench: 'dbbench', ohp: 'dbohp', pushdown: 'ohtri', row: 'dbrow', pulldown: 'dbpullover', facepull: 'reardelt', squat: 'gobletsq', rdl: 'dbrdl', legpress: 'lunge', deadlift: 'dbrdl', legcurl: 'lunge' };
-var WEEK = { 2: [1, 4], 3: [1, 3, 5], 4: [1, 2, 4, 5], 5: [1, 2, 3, 4, 5], 6: [1, 2, 3, 4, 5, 6] };
-var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-var LIFTS = {}, DAYS = [];
-var RANKS = [
-  { n: 'Fresh', at: 0 }, { n: 'Rising', at: 1000 }, { n: 'Menace', at: 4000 },
-  { n: 'Beast', at: 10000 }, { n: 'Legend', at: 25000 }
-];
-var PTS = { finish: 100, pr: 100, clean: 20 };
-function clone(x) { return JSON.parse(JSON.stringify(x)); }
-var KEY = 'aura:v1';
-
-/* ---------- Helpers ---------- */
-function r2(x) { return Math.round(x * 100) / 100; }
-function kg(n) { return String(r2(n)); }
-function fmt(n) { return Number(n).toLocaleString('en-US'); }
-function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-function clock(sec) { return Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2); }
-function sz(str, base) { var n = String(str).length; return n <= 4 ? base : n === 5 ? Math.round(base * 0.8) : Math.round(base * 0.66); }
-function okLink(u) {
-  try {
-    var x = new URL(u);
-    return x.protocol === 'https:' && ['open.spotify.com', 'spotify.link', 'music.youtube.com', 'www.youtube.com', 'youtube.com', 'music.apple.com'].indexOf(x.hostname) > -1;
-  } catch (e) { return false; }
-}
-
-/* ---------- State ---------- */
-function fresh() {
-  return { v: 1, name: '', aura: 0, nextDay: 0, lifts: {}, history: [], links: { hype: '', pr: '' }, demo: false, theme: 'dark',
-    program: clone(PRESETS.ppl), custom: {}, plan: { preset: 'ppl', days: [1, 3, 5], goal: 'both', exp: 'new', where: 'gym', scale: 1 }, onboarded: false };
-}
-function load() {
-  try {
-    var raw = localStorage.getItem(KEY);
-    if (raw) {
-      var o = JSON.parse(raw);
-      if (o && o.v === 1) {
-        var f = fresh();
-        Object.keys(f.lifts).forEach(function (id) { if (!o.lifts || !o.lifts[id]) { (o.lifts = o.lifts || {})[id] = f.lifts[id]; } });
-        o.links = o.links || { hype: '', pr: '' };
-        o.history = o.history || [];
-        if (['dark', 'light', 'auto'].indexOf(o.theme) < 0) o.theme = 'dark';
-        if (!o.program || !o.program.length) o.program = f.program;
-        o.custom = o.custom || {}; o.plan = o.plan || f.plan; o.lifts = o.lifts || {};
-        if (o.onboarded === undefined) o.onboarded = o.history.length > 0;
-        return o;
-      }
-    }
-  } catch (e) {}
-  return fresh();
-}
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-
-function roundTo(x, st) { return Math.max(st, r2(Math.round(x / st) * st)); }
-function startW(id, scale) { return LIB[id] ? roundTo(LIB[id].w0 * (scale || 1), LIB[id].step) : LIFTS[id].w0; }
-function rebuild(st) {
-  var L = {}, goal = (st.plan && st.plan.goal) || 'both';
-  Object.keys(LIB).forEach(function (id) {
-    var o = clone(LIB[id]); o.sets = 3;
-    if (o.c && !o.f) { if (goal === 'strength') { o.reps = 5; o.rest += 30; } else if (goal === 'muscle') { o.reps = 10; o.rest = Math.max(60, o.rest - 15); } }
-    L[id] = o;
-  });
-  Object.keys(st.custom || {}).forEach(function (id) { var o = clone(st.custom[id]); o.sets = 3; L[id] = o; });
-  return L;
-}
-function ensureLifts(st) {
-  Object.keys(LIFTS).forEach(function (id) { if (!st.lifts[id]) st.lifts[id] = { w: startW(id, st.plan && st.plan.scale), best: null, first: null, fails: 0, last: null }; });
-}
-function sync() {
-  LIFTS = rebuild(S); DAYS = S.program; ensureLifts(S);
-  if (!(S.nextDay < DAYS.length)) S.nextDay = 0;
-}
-function dname(h) { return h.dn || (DAYS[h.day] ? dname(h) : 'Workout'); }
-function dayNames(arr) { return (arr || S.plan.days).map(function (d) { return WD[d]; }).join(', '); }
-function progIds() { var out = []; DAYS.forEach(function (d) { d.lifts.forEach(function (id) { if (out.indexOf(id) < 0) out.push(id); }); }); return out; }
-var S = load();
-sync();
-function applyTheme() {
-  var th = S.theme || 'dark';
-  document.documentElement.setAttribute('data-aura', th);
-  var light = th === 'light' || (th === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
-  var m = document.getElementById('tc');
-  if (m) m.setAttribute('content', light ? '#EBE1DB' : '#0D0D0D');
-  var ap = document.getElementById('app'); if (ap) ap.classList.toggle('lt', light);
-}
-applyTheme();
-try { window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyTheme); } catch (e) {}
-var screen = S.onboarded ? 'today' : 'setup';
-var pk = null, ax = null, su = {}, suFrom = 'first', bld = null;
-var wk = null;
-var fin = null;
-var from = 'today';
-var selLift = null;
-var confirmReset = false;
-var draft = {};
-var errs = {};
-
-/* ---------- Engine ---------- */
-function rank(aura) {
-  var i = 0;
-  RANKS.forEach(function (r, k) { if (aura >= r.at) i = k; });
-  var cur = RANKS[i], next = RANKS[i + 1] || null;
-  var pct = next ? Math.min(100, Math.max(0, (aura - cur.at) / (next.at - cur.at) * 100)) : 100;
-  return { cur: cur, next: next, pct: pct, toNext: next ? next.at - aura : 0 };
-}
-function applyWorkout(st, di, logged, ts) {
-  var prs = [], clean = true;
-  logged.forEach(function (l) {
-    var L = LIFTS[l.id], ls = st.lifts[l.id];
-    var maxW = Math.max.apply(null, l.sets.map(function (s) { return s.w; }));
-    var hit = l.sets.length >= L.sets && l.sets.every(function (s) { return s.r >= L.reps; });
-    if (!hit) clean = false;
-    if (ls.best !== null && maxW > ls.best) prs.push(l.id);
-    ls.best = ls.best === null ? maxW : Math.max(ls.best, maxW);
-    if (ls.first === null) ls.first = maxW;
-    if (hit) { ls.w = r2(maxW + L.step); ls.fails = 0; ls.last = 'up'; }
-    else {
-      ls.fails += 1;
-      if (ls.fails >= 2) { ls.w = Math.max(L.step, r2(Math.round(maxW * 0.9 / L.step) * L.step)); ls.fails = 0; ls.last = 'deload'; }
-      else { ls.w = maxW; ls.last = 'hold'; }
-    }
-  });
-  var earned = PTS.finish + prs.length * PTS.pr + (clean ? PTS.clean : 0);
-  var entry = { id: ts, ts: ts, day: di, dn: DAYS[di].n, earned: earned, prs: prs, clean: clean, lifts: logged };
-  st.history.push(entry);
-  st.aura += earned;
-  st.nextDay = (di + 1) % DAYS.length;
-  return entry;
-}
-function buildDemo() {
-  var st = fresh(); st.program = S.program; st.custom = S.custom; st.plan = S.plan; st.onboarded = true; ensureLifts(st);
-  var now = new Date(), dates = [];
-  for (var i = 56; i >= 1; i--) {
-    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i, 18, 0, 0);
-    var g = d.getDay();
-    if (S.plan.days.indexOf(g) > -1) dates.push(d);
-  }
-  dates.filter(function (d, i) { return i % 7 !== 5; }).forEach(function (d, k) {
-    var di = st.nextDay;
-    var logged = DAYS[di].lifts.map(function (id, j) {
-      var L = LIFTS[id], w = st.lifts[id].w, sets = [];
-      for (var s = 0; s < L.sets; s++) {
-        var r = L.reps;
-        if (k % 8 === 5 && j === 0 && s === L.sets - 1) r = L.reps - 2;
-        sets.push({ w: w, r: r });
-      }
-      return { id: id, sets: sets };
-    });
-    applyWorkout(st, di, logged, d.getTime());
-  });
-  st.name = S.name; st.links = S.links; st.theme = S.theme; st.demo = true;
-  return st;
-}
-function why(id) {
-  var L = LIFTS[id], ls = S.lifts[id];
-  if (ls.last === 'up') return 'You hit every rep last time, so add ' + kg(L.step) + ' kg.';
-  if (ls.last === 'hold') return 'You missed reps last time. Hold the weight and own it.';
-  if (ls.last === 'deload') return 'Two rough sessions in a row. Dropping 10% so you can build back up.';
-  return 'First time. This weight sets your baseline. You can change it in Profile.';
-}
-function prsOnLine(di) {
-  return DAYS[di].lifts.filter(function (id) { var ls = S.lifts[id]; return ls.best !== null && ls.w > ls.best; }).length;
-}
-
-/* ---------- Audio, haptics, wake lock ---------- */
-var ac = null;
-function ensureAudio() {
-  try {
-    if (!ac) { var C = window.AudioContext || window.webkitAudioContext; if (C) ac = new C(); }
-    if (ac && ac.state === 'suspended') ac.resume();
-  } catch (e) {}
-}
-function beep() {
-  try {
-    if (!ac) return;
-    [0, 0.25].forEach(function (t) {
-      var o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime + t;
-      o.frequency.value = 880;
-      g.gain.setValueAtTime(0.0001, n);
-      g.gain.exponentialRampToValueAtTime(0.25, n + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, n + 0.2);
-      o.connect(g); g.connect(ac.destination); o.start(n); o.stop(n + 0.22);
-    });
-  } catch (e) {}
-}
-function buzz(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
-var wl = null;
-function lock() { try { if (navigator.wakeLock) { navigator.wakeLock.request('screen').then(function (l) { wl = l; }, function () {}); } } catch (e) {} }
-function unlock() { try { if (wl) { wl.release(); wl = null; } } catch (e) {} }
-document.addEventListener('visibilitychange', function () { if (!document.hidden && wk) lock(); });
-
-/* ---------- Workout flow ---------- */
-function beginLift(li) {
-  var id = DAYS[wk.di].lifts[li];
-  wk.li = li; wk.si = 0; wk.cur = { id: id, sets: [] };
-  wk.w = S.lifts[id].w; wk.r = LIFTS[id].reps;
-}
-function startWorkout() {
-  wk = { di: S.nextDay, li: 0, si: 0, logged: [], cur: null, w: 0, r: 0, phase: 'input', restEnd: 0, restTotal: 0, pending: false, confirmEnd: false, restDone: false };
-  beginLift(0);
-  ensureAudio(); lock(); slash();
-  screen = 'work'; render(true);
-}
-function logSet() {
-  var id = wk.cur.id, L = LIFTS[id], day = DAYS[wk.di];
-  wk.cur.sets.push({ w: wk.w, r: wk.r });
-  wk.si += 1;
-  buzz(15); ensureAudio();
-  if (wk.si >= L.sets) {
-    wk.logged.push(wk.cur);
-    if (wk.li >= day.lifts.length - 1) { finishWorkout(); return; }
-    wk.pending = true;
-  }
-  wk.phase = 'rest'; wk.restTotal = L.rest; wk.restEnd = Date.now() + L.rest * 1000; wk.restDone = false;
-  render();
-}
-function endRest(auto) {
-  if (!wk || wk.phase !== 'rest') return;
-  wk.phase = 'input'; wk.restEnd = 0; wk.restDone = !!auto;
-  if (wk.pending) { wk.pending = false; beginLift(wk.li + 1); }
-  render();
-  if (auto) { beep(); buzz([200, 100, 200]); }
-}
-function finishWorkout() {
-  var before = S.aura, beforeRank = rank(before).cur.n;
-  var entry = applyWorkout(S, wk.di, wk.logged, Date.now());
-  save();
-  fin = { entry: entry, before: before, beforeRank: beforeRank, afterRank: rank(S.aura).cur.n, nextDay: S.nextDay };
-  wk = null; unlock(); slash();
-  screen = 'done'; render(true);
-}
-
-/* ---------- Views ---------- */
-function ico(name) {
-  var a = 'width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
-  if (name === 'bolt') return '<svg ' + a + '><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></svg>';
-  if (name === 'you') return '<svg ' + a + '><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>';
-  return '<svg ' + a + '><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>';
-}
-function swapIco() { return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/></svg>'; }
-function navHtml(on) {
-  return '<nav class="nav" aria-label="Main">' + [['today', 'goToday', 'bolt', 'Today'], ['glow', 'goGlow', 'up', 'Glow-up'], ['you', 'goProfile', 'you', 'You']].map(function (t) {
-    return '<button class="tab' + (on === t[0] ? ' on' : '') + '" data-act="' + t[1] + '"' + (on === t[0] ? ' aria-current="page"' : '') + '>' + ico(t[2]) + t[3] + '</button>';
-  }).join('') + '</nav>';
-}
-var CROWN = 'M0 0L74 139L106 158L237.5 87L164 278Q83 239.5 0 227Q-83 239.5 -164 278L-237.5 87L-106 158L-74 139ZM0 84L30 142L0 200L-30 142Z';
-var GEM = 'M0 102L20 142L0 182L-20 142Z';
-var WORD = '<path d="M0 100L52 0H88L140 100H104L70 34.6L36 100Z"/><path transform="translate(146 0)" d="M0 0H30V58a12 12 0 0 0 12 12H78a12 12 0 0 0 12 -12V0H120V58a42 42 0 0 1 -42 42H42a42 42 0 0 1 -42 -42Z"/><path transform="translate(280 0)" d="M0 0H84A33 33 0 0 1 84 66L124 100H86L48 66H30V100H0ZM30 26V40H82a7 7 0 0 0 0 -14Z"/><path transform="translate(412 0)" d="M0 100L52 0H88L140 100H104L70 34.6L36 100Z"/>';
-/* Horizontal logo: crown + wordmark. Crown follows the text colour, the diamond is the only red. */
-function logo(h) {
-  var w = Math.round(h * 852 / 150);
-  return '<svg class="logo" width="' + w + '" height="' + h + '" viewBox="0 0 852 150" role="img" aria-label="Aura">' +
-    '<g transform="translate(128.147 0) scale(0.539568)"><path fill="var(--fg)" fill-rule="evenodd" d="' + CROWN + '"/><path class="gem" fill="var(--gem)" d="' + GEM + '"/></g>' +
-    '<g transform="translate(300 25)" fill="var(--fg)" fill-rule="evenodd">' + WORD + '</g></svg>';
-}
-/* Crown alone, flat (small sizes). */
-function crown(w) {
-  return '<svg class="logo" width="' + w + '" height="' + Math.round(w * 278 / 475) + '" viewBox="0 0 475 278" aria-hidden="true"><g transform="translate(237.5 0)"><path fill="var(--fg)" fill-rule="evenodd" d="' + CROWN + '"/><path class="gem" fill="var(--gem)" d="' + GEM + '"/></g></svg>';
-}
-/* Hero 3D crown from the kit (dark backgrounds, large sizes). */
-function crown3d(w) {
-  return '<svg class="logo c3d" width="' + w + '" height="' + Math.round(w * 281 / 475) + '" viewBox="0 0 475 281" aria-hidden="true"><g transform="translate(237.5 0)"><defs>' +
-    '<linearGradient id="l1" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="-215" y2="270"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#EBE1DB"/><stop offset="1" stop-color="#B9A9A3"/></linearGradient>' +
-    '<linearGradient id="r1" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="215" y2="270"><stop offset="0" stop-color="#D6CAC4"/><stop offset=".55" stop-color="#AE9E97"/><stop offset="1" stop-color="#857169"/></linearGradient>' +
-    '<linearGradient id="u1" gradientUnits="userSpaceOnUse" x1="-166" y1="0" x2="166" y2="0"><stop offset="0" stop-color="#8E0006"/><stop offset=".5" stop-color="#F7020A"/><stop offset="1" stop-color="#8E0006"/></linearGradient></defs>' +
-    '<path fill="url(#u1)" d="M-164 278Q-83 239.5 0 227Q83 239.5 164 278L166 281Q83 257 0 246Q-83 257 -166 281Z"/>' +
-    '<path fill="url(#l1)" d="M0 0L0 84L-30 142L0 200L0 227Q-83 239.5 -164 278L-237.5 87L-106 158L-74 139Z"/><path fill="url(#r1)" d="M0 0L0 84L30 142L0 200L0 227Q83 239.5 164 278L237.5 87L106 158L74 139Z"/>' +
-    '<path fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" d="M-236 88L-106 159.5L-74 140.5L0 2"/>' +
-    '<path fill="#FF3A3F" d="M0 102L-20 142L0 182Z"/><path fill="#B30007" d="M0 102L20 142L0 182Z"/></g></svg>';
-}
-function wordmark(h) {
-  return '<svg class="logo" width="' + Math.round(h * 5.52) + '" height="' + h + '" viewBox="0 0 552 100" role="img" aria-label="Aura"><g fill="var(--fg)" fill-rule="evenodd">' + WORD + '</g></svg>';
-}
-function themeBtn(small) {
-  var lt = isLight();
-  return '<button class="thm' + (small ? ' sm' : '') + '" data-act="flip" aria-label="Switch to ' + (lt ? 'dark' : 'light') + ' mode" title="' + (lt ? 'Dark' : 'Light') + ' mode">' +
-    '<svg class="mo" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>' +
-    '<svg class="su" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 7.5l4.5 4.5-4.5 4.5-4.5-4.5z" fill="currentColor"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button>';
-}
-function isLight() {
-  var th = S.theme || 'dark';
-  return th === 'light' || (th === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
-}
-function flame(l, t, w, h, o) {
-  return '<div class="fl" aria-hidden="true" style="left:' + l + 'px;top:' + t + 'px;width:' + w + 'px;height:' + h + 'px;' + (o ? 'opacity:' + o : '') + '"></div>';
-}
-function chipLink(url, label, extra) {
-  if (url) return '<a class="ch ' + (extra || '') + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + label + ' ↗</a>';
-  return '<button class="ch" data-act="goMusic">' + label + ' +</button>';
-}
-
-function viewToday() {
-  var di = S.nextDay, day = DAYS[di], id = day.lifts[0], L = LIFTS[id], ls = S.lifts[id];
-  var wd = new Date().toLocaleDateString('en-US', { weekday: 'short' });
-  var prs = prsOnLine(di);
-  var ws = kg(ls.w);
-  var title = S.name && S.name.length <= 9 ? 'Lock in, ' + esc(S.name) + '.' : 'Lock in.';
-  var rows = day.lifts.slice(1).map(function (lid, i) {
-    return '<button class="row rowb" data-act="pick" data-arg="' + (i + 1) + '" aria-label="Change ' + LIFTS[lid].n + '"><span class="lb rd">0' + (i + 2) + '</span><div style="flex:1;font:600 16px Geist,sans-serif">' + LIFTS[lid].n + '</div><div class="mu" style="font:500 14px \'Geist Mono\',monospace">' + kg(S.lifts[lid].w) + ' kg × ' + LIFTS[lid].reps + '</div><span class="sw" style="display:flex">' + swapIco() + '</span></button>';
-  }).join('');
-  var prCard = prs > 0
-    ? '<div class="bx" style="margin:16px 20px 0;padding:0 16px;min-height:52px;display:flex;align-items:center;justify-content:space-between;position:relative"><span class="lb fg">' + (prs === 1 ? 'New PR on the line' : prs + ' PRs on the line') + '</span><span class="dp rd" style="font-size:22px">+' + (prs * PTS.pr) + ' aura</span></div>'
-    : '<div class="bx" style="margin:16px 20px 0;padding:10px 16px;position:relative"><span class="lb fg">' + (day.lifts.some(function (x) { return S.lifts[x].best === null; }) ? 'Baseline session' : 'Hit every rep to move up') + '</span></div>';
-  var main = '<div class="scr">' + flame(20, 150, 330, 300) +
-    '<div class="pad" style="padding-top:18px;display:flex;justify-content:space-between;align-items:center">' + logo(26) + '<div class="hdr">' + themeBtn() +
-    '<button class="bx" data-act="goProfile" aria-label="Profile, ' + fmt(S.aura) + ' aura" style="min-height:44px;padding:0 14px;font:500 13px \'Geist Mono\',monospace;letter-spacing:.08em"><span class="rd">' + fmt(S.aura) + '</span> AURA</button></div></div>' +
-    '<div class="pad" style="padding-top:16px"><div class="lb">' + wd + ' · ' + day.n + '</div><h1 class="h1" style="margin-top:8px">' + title + '</h1></div>' +
-    '<div class="pad" style="padding-top:22px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="lb">Today’s target</span><button class="swp" data-act="pick" data-arg="0" aria-label="Change exercise. Now: ' + L.n + '">' + L.n + swapIco() + '</button></div>' +
-    '<div style="display:flex;align-items:flex-end;gap:12px;margin-top:6px"><div class="big" style="font-size:' + sz(ws, 150) + 'px">' + ws + '</div><div style="padding-bottom:12px"><div class="dp" style="font-size:34px">kg</div><div class="dp rd" style="font-size:34px;margin-top:6px">× ' + L.reps + '</div></div></div>' +
-    '<p style="margin:12px 0 0;font-size:16px;line-height:1.4">' + L.sets + ' sets. ' + esc(why(id)) + '</p></div>' +
-    prCard +
-    '<div class="pad" style="padding-top:20px"><div class="lb" style="margin-bottom:8px">Up next · tap a lift to swap it</div>' + rows + '</div></div>';
-  return { main: main, bottom: '<div class="dock plain"><button class="btn" data-act="start">Start workout</button></div>' + navHtml('today') };
-}
-
-function workCoach() {
-  var id = wk.cur.id, L = LIFTS[id], sets = wk.cur.sets;
-  if (wk.phase === 'rest') {
-    var last = sets[sets.length - 1];
-    return 'Set ' + sets.length + ' logged at ' + kg(last.w) + ' kg × ' + last.r + '. Breathe. Shake it out.';
-  }
-  var pre = wk.restDone ? 'Rest is over. ' : '';
-  if (!sets.length) return pre + 'Target: ' + L.reps + ' reps. ' + why(id);
-  var l = sets[sets.length - 1];
-  return pre + (l.r >= L.reps ? 'All ' + l.r + ' reps on set ' + sets.length + '. Hold the weight and do it again.' : 'You got ' + l.r + ' reps on set ' + sets.length + '. Same weight, clean reps this time.');
-}
-function viewWork() {
-  var id = wk.cur.id, L = LIFTS[id], day = DAYS[wk.di], sets = wk.cur.sets;
-  var blocks = '';
-  for (var n = 1; n <= L.sets; n++) {
-    if (n <= sets.length) blocks += '<div style="min-height:56px;padding:8px 10px;border-radius:4px;background:var(--red);color:var(--ink)"><div style="font:500 12px \'Geist Mono\',monospace;letter-spacing:.1em">SET ' + n + ' DONE</div><div style="font:700 15px Geist,sans-serif;margin-top:2px">' + kg(sets[n - 1].w) + ' × ' + sets[n - 1].r + '</div></div>';
-    else if (n === sets.length + 1) blocks += '<div style="min-height:56px;padding:8px 10px;border-radius:4px;border:2px solid var(--fg)"><div style="font:500 12px \'Geist Mono\',monospace;letter-spacing:.1em">SET ' + n + '</div><div style="font:700 15px Geist,sans-serif;margin-top:2px">Now</div></div>';
-    else blocks += '<div class="bx mu" style="min-height:56px;padding:8px 10px"><div style="font:500 12px \'Geist Mono\',monospace;letter-spacing:.1em">SET ' + n + '</div><div style="font:700 15px Geist,sans-serif;margin-top:2px">Next</div></div>';
-  }
-  var body;
-  if (wk.phase === 'rest') {
-    var left = Math.max(0, Math.ceil((wk.restEnd - Date.now()) / 1000));
-    var nxt = wk.pending ? 'Next: ' + LIFTS[day.lifts[wk.li + 1]].n : 'Set ' + (sets.length + 1) + ' of ' + L.sets + ' is next';
-    body = '<div style="margin-top:18px"><div class="lb">Rest · ' + esc(nxt) + '</div>' +
-      '<div class="big" role="timer" id="restTime" style="font-size:150px;margin-top:6px">' + clock(left) + '</div>' +
-      '<div role="img" aria-label="Rest time remaining" style="height:10px;margin-top:12px;border-radius:2px;background:var(--line)"><div id="restBar" style="width:' + (left / wk.restTotal * 100) + '%;height:10px;border-radius:2px;background:var(--red)"></div></div>' +
-      '<div style="display:flex;gap:10px;margin-top:16px"><button class="sq wd" data-act="rest-">−15 SEC</button><button class="sq wd" data-act="rest+">+15 SEC</button></div></div>';
-  } else {
-    var ws = kg(wk.w);
-    body = '<div style="margin-top:12px;display:flex;justify-content:space-between;align-items:flex-end"><div><div class="lb">Weight · ±1 kg</div><div style="display:flex;align-items:baseline;margin-top:4px"><span class="big" style="font-size:' + sz(ws, 108) + 'px">' + ws + '</span><span class="dp" style="font-size:28px;margin-left:8px">kg</span></div></div>' +
-      '<div style="display:flex;gap:10px;padding-bottom:10px"><button class="sq" aria-label="1 kg less" data-act="w-">−</button><button class="sq" aria-label="1 kg more" data-act="w+">+</button></div></div>' +
-      '<div style="margin-top:14px;display:flex;justify-content:space-between;align-items:flex-end"><div><div class="lb">Reps</div><div class="big" style="font-size:108px;margin-top:4px">' + wk.r + '</div></div>' +
-      '<div style="display:flex;gap:10px;padding-bottom:10px"><button class="sq" aria-label="Fewer reps" data-act="r-">−</button><button class="sq" aria-label="More reps" data-act="r+">+</button></div></div>';
-  }
-  var endRow = wk.confirmEnd
-    ? '<div class="bx" style="margin:0 0 8px;padding:10px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="flex:1;min-width:140px;font-size:14px">End workout? Sets you logged won’t be saved.</span><button class="ch" style="flex:none" data-act="end-no">Keep going</button><button class="ch on" style="flex:none" data-act="end-yes">End it</button></div>'
-    : '<div style="display:flex;justify-content:space-between;align-items:center"><button class="lb" data-act="end" style="display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;color:var(--mu)">‹ End workout</button><div class="hdr">' + logo(20) + themeBtn(true) + '</div></div>';
-  var main = '<div class="scr">' + flame(-40, 520, 470, 260, 0.6) +
-    '<div class="pad" style="padding-top:16px">' + endRow +
-    '<div class="lb" style="margin-top:2px">Exercise ' + (wk.li + 1) + ' of ' + day.lifts.length + ' · ' + day.n + '</div>' +
-    '<h1 class="h1" style="margin-top:6px;font-size:' + (L.n.length > 16 ? 38 : 46) + 'px">' + L.n + '</h1>' +
-    '<div style="display:grid;grid-template-columns:repeat(' + L.sets + ',minmax(0,1fr));gap:8px;margin-top:14px">' + blocks + '</div>' +
-    '<p aria-live="polite" style="margin:14px 0 0;font-size:16px;line-height:1.4;min-height:44px">' + esc(workCoach()) + '</p>' + body + '</div></div>';
-  var cta = wk.phase === 'rest' ? 'Skip rest' : 'Log set';
-  var foot = wk.phase === 'rest' ? 'Aura beeps and buzzes when rest ends' : 'Rest timer starts when you log the set';
-  var bottom = '<div class="dock"><button class="btn" data-act="' + (wk.phase === 'rest' ? 'skip' : 'log') + '">' + cta + '</button>' +
-    '<div class="mu" style="text-align:center;margin:10px 0 10px;font-size:14px">' + foot + '</div>' +
-    '<div style="display:flex;gap:8px">' + chipLink(S.links.hype, 'Hype playlist', '') + chipLink(S.links.pr, 'PR song', '') + '</div></div>';
-  return { main: main, bottom: bottom };
-}
-
-function viewDone() {
-  var e = fin.entry;
-  var title = e.prs.length ? 'New PR' : 'Done.';
-  var sub;
-  if (e.prs.length) {
-    var pid = e.prs[0], pl = e.lifts.filter(function (l) { return l.id === pid; })[0];
-    var top = pl.sets.reduce(function (a, s) { return s.w > a.w ? s : a; }, pl.sets[0]);
-    sub = LIFTS[pid].n + ', ' + kg(top.w) + ' kg × ' + top.r + '. The heaviest you’ve ever lifted.' + (e.prs.length > 1 ? ' ' + (e.prs.length - 1) + ' more PR' + (e.prs.length > 2 ? 's' : '') + ' today.' : '');
-  } else sub = 'Solid work. Every set is banked.';
-  var rows = '<div style="display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 16px"><span style="font-size:15px">Workout finished</span><span class="rd" style="font:500 14px \'Geist Mono\',monospace">+' + PTS.finish + '</span></div>';
-  e.prs.forEach(function (pid) {
-    rows += '<div style="display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 16px;border-top:1px solid var(--line)"><span style="font-size:15px">New PR · ' + LIFTS[pid].n + '</span><span class="rd" style="font:500 14px \'Geist Mono\',monospace">+' + PTS.pr + '</span></div>';
-  });
-  if (e.clean) rows += '<div style="display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 16px;border-top:1px solid var(--line)"><span style="font-size:15px">Every set clean</span><span class="rd" style="font:500 14px \'Geist Mono\',monospace">+' + PTS.clean + '</span></div>';
-  rows += '<div style="display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 16px;border-top:1px solid var(--fg)"><span class="lb fg">Total aura</span><span class="dp" style="font-size:22px"><span class="mu">' + fmt(fin.before) + ' →</span> ' + fmt(S.aura) + '</span></div>';
-  var rankUp = fin.beforeRank !== fin.afterRank ? '<div class="bx pop" style="margin:12px 20px 0;padding:12px 16px;border-color:var(--red);position:relative;animation:pop .5s ease both"><span class="lb fg">Rank up</span> <span class="dp rd" style="font-size:24px;margin-left:8px">' + fin.afterRank + '</span></div>' : '';
-  var next = e.lifts.map(function (l) {
-    var ls = S.lifts[l.id], tag = ls.last === 'up' ? 'UP' : ls.last === 'deload' ? 'RESET' : 'HOLD';
-    return '<div class="row"><div style="flex:1;font:600 15px Geist,sans-serif">' + LIFTS[l.id].n + '</div><span class="lb" style="margin-right:6px">' + tag + '</span><span style="font:500 14px \'Geist Mono\',monospace">' + kg(ls.w) + ' kg</span></div>';
-  }).join('');
-  var main = '<div class="scr">' + flame(-30, 90, 450, 380) +
-    '<div class="pad" style="padding-top:24px">' + logo(30) + '<div class="lb" style="margin-top:22px">Workout complete · ' + dname(e) + '</div>' +
-    '<h1 class="h1" style="font-size:92px;margin-top:14px">' + title + '</h1>' +
-    '<p style="margin:12px 0 0;font-size:16px;line-height:1.4">' + esc(sub) + '</p>' +
-    '<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 12px;margin-top:14px"><div class="big rd" id="earnedBig" data-v="' + e.earned + '" style="font-size:120px">+' + e.earned + '</div><div class="dp" style="font-size:34px;padding-bottom:10px">aura</div></div></div>' +
-    '<div class="bx" style="position:relative;margin:14px 20px 0;background:var(--bg)">' + rows + '</div>' + rankUp +
-    '<div class="pad" style="padding-top:20px"><div class="lb" style="margin-bottom:6px">Next time</div>' + next + '</div></div>';
-  var bottom = '<div class="dock"><div class="mu" style="text-align:center;font-size:14px;margin-bottom:10px">Next up: ' + DAYS[fin.nextDay].n + '</div><button class="btn" data-act="goToday">Done</button><button class="lk lb fg" data-act="goGlow">See your glow-up ›</button></div>';
-  return { main: main, bottom: bottom };
-}
-
-function pulse() {
-  var now = new Date(), y = now.getFullYear(), m = now.getMonth(), today = now.getDate();
-  var dim = new Date(y, m + 1, 0).getDate();
-  var doneDays = {}, nDone = 0;
-  S.history.forEach(function (h) {
-    var d = new Date(h.ts);
-    if (d.getFullYear() === y && d.getMonth() === m && !doneDays[d.getDate()]) { doneDays[d.getDate()] = true; nDone++; }
-  });
-  var planned = 0, cells = [], lead = (new Date(y, m, 1).getDay() + 6) % 7, i;
-  for (i = 0; i < lead; i++) cells.push('<i></i>');
-  for (var d = 1; d <= dim; d++) {
-    var g = new Date(y, m, d).getDay(), plan = S.plan.days.indexOf(g) > -1;
-    var cls = 'c';
-    if (doneDays[d]) cls = 'c h'; else if (plan && d < today) cls = 'c m'; else if (plan && d === today) cls = 'c t';
-    if (plan && (d < today || (d === today && doneDays[d]))) planned++;
-    cells.push('<i class="' + cls + '"></i>');
-  }
-  var pct = planned === 0 ? (nDone > 0 ? 100 : null) : Math.min(100, Math.round(nDone / planned * 100));
-  return { cells: cells.join(''), pct: pct, nDone: nDone, planned: planned, month: now.toLocaleDateString('en-US', { month: 'long' }) };
-}
-function spark(id) {
-  var pts = [];
-  S.history.forEach(function (h) {
-    h.lifts.forEach(function (l) { if (l.id === id) pts.push(Math.max.apply(null, l.sets.map(function (s) { return s.w; }))); });
-  });
-  if (pts.length < 2) return '';
-  var mn = Math.min.apply(null, pts), mx = Math.max.apply(null, pts), rg = Math.max(1, mx - mn);
-  var line = pts.map(function (v, k) { return (4 + k * (292 / (pts.length - 1))).toFixed(1) + ',' + (54 - (v - mn) / rg * 46).toFixed(1); });
-  var lastP = line[line.length - 1].split(',');
-  return '<svg viewBox="0 0 300 60" width="100%" height="60" role="img" aria-label="' + LIFTS[id].n + ' weight over ' + pts.length + ' sessions" style="margin-top:10px;overflow:visible"><polyline points="' + line.join(' ') + '" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="' + lastP[0] + '" cy="' + lastP[1] + '" r="5" fill="var(--red)"/></svg>';
-}
-function viewGlow() {
-  var ids = Object.keys(LIFTS).filter(function (id) { return S.lifts[id].first !== null; });
-  var rk = rank(S.aura), pl = pulse();
-  var head = '<div class="pad" style="padding-top:18px;min-height:44px;display:flex;align-items:center;justify-content:space-between">' + logo(30) + themeBtn() + '</div><div class="pad" style="padding-top:16px"><div class="lb">' + (S.history.length ? 'Since your first workout' : 'Nothing yet') + '</div><h1 class="h1" style="margin-top:8px">The glow-up</h1></div>';
-  var liftCard = '';
-  if (ids.length) {
-    if (!selLift || ids.indexOf(selLift) < 0) selLift = ids[0];
-    var ls = S.lifts[selLift], gain = r2(ls.best - ls.first), pctG = ls.first > 0 ? Math.round(gain / ls.first * 100) : 0;
-    var chips = ids.map(function (id) { return '<button class="ch' + (id === selLift ? ' on' : '') + '" data-act="sel" data-arg="' + id + '" aria-pressed="' + (id === selLift) + '">' + LIFTS[id].n + '</button>'; }).join('');
-    liftCard = '<div class="scroll-x" style="margin-top:16px">' + chips + '</div>' +
-      '<div class="bx" style="position:relative;margin:12px 20px 0;padding:16px 18px;background:var(--bg)"><div class="lb">' + LIFTS[selLift].n + '</div>' +
-      '<div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:8px"><div><div class="lb">Then</div><div class="dp mu" style="font-size:' + sz(kg(ls.first), 60) + 'px;margin-top:4px">' + kg(ls.first) + '</div></div>' +
-      '<svg width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="square" aria-hidden="true" style="margin-bottom:18px"><path d="M2 12h34M26 3l10 9-10 9"/></svg>' +
-      '<div style="text-align:right"><div class="lb fg">Now · best</div><div class="big" style="font-size:' + sz(kg(ls.best), 88) + 'px;margin-top:4px">' + kg(ls.best) + '</div></div></div>' +
-      '<div class="dp rd" style="font-size:22px;margin-top:12px">' + (gain > 0 ? '+' + kg(gain) + ' kg. ' + pctG + '% stronger.' : 'Baseline set. Now build.') + '</div>' + spark(selLift) + '</div>';
-  } else {
-    liftCard = '<div class="bx" style="position:relative;margin:16px 20px 0;padding:18px;background:var(--bg)"><div class="dp" style="font-size:28px">Your glow-up starts with workout one.</div>' +
-      '<p class="mu" style="margin:10px 0 14px;font-size:15px;line-height:1.45">Lift, and Aura tracks every kilo you add. Want to see how it looks with real history first?</p>' +
-      '<button class="ch" style="width:100%" data-act="demo">Load 8 weeks of demo data</button></div>';
-  }
-  var rankCard = '<div class="bx" style="position:relative;margin:12px 20px 0;padding:16px 18px;background:var(--bg)">' +
-    '<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="dp" style="font-size:34px">' + fmt(S.aura) + ' <span class="rd">aura</span></span><span class="lb fg" style="display:inline-flex;align-items:center;gap:8px">' + crown(22) + 'Rank · ' + rk.cur.n + '</span></div>' +
-    '<div role="img" aria-label="Progress to the next rank" style="height:10px;margin-top:12px;border-radius:2px;background:var(--line)"><div style="width:' + rk.pct + '%;height:10px;border-radius:2px;background:var(--red)"></div></div>' +
-    '<div style="display:flex;justify-content:space-between;margin-top:10px;font-size:14px"><span>' + (rk.next ? fmt(rk.toNext) + ' to reach ' + rk.next.n : 'Top rank reached') + '</span><span class="mu">Aura never drops</span></div></div>';
-  var pulseCard = '<div class="bx" style="position:relative;margin:12px 20px 0;padding:16px 18px;background:var(--bg)">' +
-    '<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="lb">Pulse · ' + pl.month + '</span><span class="dp" style="font-size:28px">' + (pl.pct === null ? '—' : pl.pct + '%') + '</span></div>' +
-    '<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px;justify-items:stretch">' + 'MTWTFSS'.split('').map(function (x) { return '<span class="lb" style="text-align:center;letter-spacing:0">' + x + '</span>'; }).join('') + '</div>' +
-    '<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:6px" role="img" aria-label="' + pl.month + ': ' + pl.nDone + ' workouts done, ' + pl.planned + ' planned so far">' + pl.cells + '</div>' +
-    '<div class="mu" style="font-size:14px;margin-top:10px">' + pl.nDone + ' done, ' + pl.planned + ' planned so far (' + dayNames() + '). Outlined days were missed.</div></div>';
-  var recent = '';
-  if (S.history.length) {
-    recent = '<div class="pad" style="padding-top:20px"><div class="lb" style="margin-bottom:6px">Recent workouts</div>' +
-      S.history.slice(-5).reverse().map(function (h) {
-        return '<div class="row"><div style="flex:1"><div style="font:600 15px Geist,sans-serif">' + DAYS[h.day].n + '</div><div class="mu" style="font-size:14px">' + new Date(h.ts).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + (h.prs.length ? ' · ' + h.prs.length + ' PR' + (h.prs.length > 1 ? 's' : '') : '') + '</div></div><span class="rd" style="font:500 14px \'Geist Mono\',monospace">+' + h.earned + '</span></div>';
-      }).join('') + '</div>';
-  }
-  return { main: '<div class="scr">' + flame(150, 120, 260, 190) + head + liftCard + rankCard + pulseCard + recent + '</div>', bottom: navHtml('glow') };
-}
-
-function stats() {
-  var vol = 0, sets = 0, prs = 0, best = 0, top = null;
-  S.history.forEach(function (h) {
-    prs += h.prs.length; if (h.earned > best) best = h.earned;
-    h.lifts.forEach(function (l) { l.sets.forEach(function (x) { vol += x.w * x.r; sets++; }); });
-  });
-  Object.keys(LIFTS).forEach(function (id) { var b = S.lifts[id].best; if (b !== null && (!top || b > top.w)) top = { id: id, w: b }; });
-  return { n: S.history.length, vol: vol, sets: sets, prs: prs, best: best, top: top,
-    since: S.history.length ? new Date(S.history[0].ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '' };
-}
-function viewProfile() {
-  var rk = rank(S.aura);
-  var nameV = draft.name !== undefined ? draft.name : S.name;
-  var hypeV = draft.hype !== undefined ? draft.hype : S.links.hype;
-  var prV = draft.pr !== undefined ? draft.pr : S.links.pr;
-  var lw = progIds().map(function (id) {
-    return '<div class="row"><div style="flex:1;font:600 15px Geist,sans-serif">' + LIFTS[id].n + '</div>' +
-      '<button class="sq sm" aria-label="Less ' + LIFTS[id].n + '" data-act="sw-" data-arg="' + id + '">−</button>' +
-      '<span style="min-width:58px;text-align:center;font:500 15px \'Geist Mono\',monospace">' + kg(S.lifts[id].w) + ' kg</span>' +
-      '<button class="sq sm" aria-label="More ' + LIFTS[id].n + '" data-act="sw+" data-arg="' + id + '">+</button></div>';
-  }).join('');
-  var reset = confirmReset
-    ? '<div class="bx" style="padding:12px;margin-top:8px"><div style="font-size:15px;margin-bottom:10px">Erase every workout and all your aura? This can’t be undone.</div><div style="display:flex;gap:8px"><button class="ch" data-act="reset-no">Cancel</button><button class="ch on" data-act="reset-yes">Erase it all</button></div></div>'
-    : (from === 'work' && wk ? '' : '<button class="ch" style="width:100%;margin-top:10px" data-act="setup">Redo setup questions</button>') + '<div style="display:flex;gap:8px;margin-top:8px"><button class="ch" data-act="demo">Load demo data</button><button class="ch" data-act="reset">Reset everything</button></div>';
-  var inWork = from === 'work' && wk, st = stats();
-  var head = inWork
-    ? '<div style="display:flex;justify-content:space-between;align-items:center"><button class="lb" data-act="back" style="display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;color:var(--mu)">‹ Back to workout</button>' + logo(20) + '</div>'
-    : '<div style="min-height:44px;padding-top:6px;display:flex;align-items:center;justify-content:space-between">' + logo(30) + themeBtn() + '</div>';
-  var tile = function (v, l) { return '<div class="bx" style="padding:12px 14px;background:var(--bg)"><div class="dp" style="font-size:36px;white-space:nowrap">' + v + '</div><div class="lb" style="margin-top:6px">' + l + '</div></div>'; };
-  var volS = st.vol >= 1000 ? (st.vol / 1000).toFixed(1) + ' t' : Math.round(st.vol) + ' kg';
-  var ladder = RANKS.map(function (r) {
-    var got = S.aura >= r.at, cur = r.n === rk.cur.n;
-    return '<div class="row" style="min-height:46px' + (got ? '' : ';opacity:.45') + '"><span style="width:26px;display:flex;justify-content:center">' + (got ? crown(24) : '<i style="width:8px;height:8px;border:1px solid var(--fg);transform:rotate(45deg)"></i>') + '</span><div class="dp' + (cur ? ' rd' : '') + '" style="flex:1;font-size:20px">' + r.n + '</div><span class="lb' + (cur ? ' fg' : '') + '">' + (cur ? 'You are here' : fmt(r.at) + ' aura') + '</span></div>';
-  }).join('');
-  var main = '<div class="scr">' + flame(140, 40, 270, 210, 0.7) + '<div class="pad" style="padding-top:12px">' + head +
-    '<div class="lb" style="margin-top:10px">' + (st.since ? 'Lifting with Aura since ' + st.since : 'Your stats and settings') + '</div>' +
-    '<h1 class="h1" style="margin-top:8px">' + (S.name && S.name.length <= 12 ? esc(S.name) : 'You') + '</h1>' +
-    '<div class="bx" style="margin-top:16px;padding:16px;background:var(--bg)"><div style="display:flex;align-items:center;gap:16px">' + (isLight() ? crown(72) : crown3d(72)) +
-    '<div style="flex:1;min-width:0"><div class="big" style="font-size:' + sz(fmt(S.aura), 56) + 'px">' + fmt(S.aura) + '</div><div class="lb fg" style="margin-top:6px"><span class="rd">Aura</span> · Rank ' + rk.cur.n + '</div></div></div>' +
-    '<div role="img" aria-label="Progress to the next rank" style="height:10px;margin-top:14px;border-radius:2px;background:var(--line)"><div style="width:' + rk.pct + '%;height:10px;border-radius:2px;background:var(--red)"></div></div>' +
-    '<div style="display:flex;justify-content:space-between;margin-top:10px;font-size:14px"><span>' + (rk.next ? fmt(rk.toNext) + ' to reach ' + rk.next.n : 'Top rank reached') + '</span><span class="mu">Aura never drops</span></div></div>' +
-    '<div class="lb" style="margin:22px 0 8px">Lifetime stats</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
-    tile(fmt(st.n), 'Workouts') + tile(volS, 'Weight moved') + tile(fmt(st.prs), 'PRs hit') + tile(fmt(st.sets), 'Sets logged') + '</div>' +
-    '<div class="row" style="margin-top:10px"><div style="flex:1"><div class="lb">Heaviest lift</div><div style="font:600 16px Geist,sans-serif;margin-top:2px">' + (st.top ? LIFTS[st.top.id].n : 'Nothing yet') + '</div></div><span class="dp" style="font-size:24px">' + (st.top ? kg(st.top.w) + ' kg' : '—') + '</span></div>' +
-    '<div class="row"><div style="flex:1"><div class="lb">Best session</div><div style="font:600 16px Geist,sans-serif;margin-top:2px">Most aura in one workout</div></div><span class="dp rd" style="font-size:24px">' + (st.best ? '+' + st.best : '—') + '</span></div>' +
-    '<div class="lb" style="margin:22px 0 2px">Ranks</div>' + ladder +
-    '<h2 class="dp" style="font-size:28px;margin:30px 0 0;transform:skewX(-8deg);transform-origin:left bottom">Settings</h2>' +
-    '<div class="lb" style="margin:22px 0 8px">Name</div><input class="inp" id="in-name" data-in="name" maxlength="24" autocomplete="off" placeholder="What should the coach call you?" value="' + esc(nameV) + '">' +
-    '<div class="lb" style="margin:22px 0 8px">Appearance</div><div style="display:flex;gap:8px" role="group" aria-label="Appearance">' +
-    [['dark', '☾ Dark'], ['light', '◆ Light'], ['auto', 'Match device']].map(function (o) { return '<button class="ch' + (S.theme === o[0] ? ' on' : '') + '" data-act="theme" data-arg="' + o[0] + '" aria-pressed="' + (S.theme === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
-    '<div class="lb" style="margin:22px 0 6px" id="music">Music</div><p class="mu" style="margin:0 0 10px;font-size:14px;line-height:1.45">Paste a playlist or song link from Spotify, YouTube Music or Apple Music. The buttons in your workout open it in that app.</p>' +
-    '<label class="lb" for="in-hype" style="display:block;margin-bottom:6px">Hype playlist</label><input class="inp" id="in-hype" data-in="hype" inputmode="url" autocomplete="off" placeholder="https://open.spotify.com/playlist/…" value="' + esc(hypeV) + '">' + (errs.hype ? '<div class="err">' + errs.hype + '</div>' : '') +
-    '<label class="lb" for="in-pr" style="display:block;margin:12px 0 6px">PR song</label><input class="inp" id="in-pr" data-in="pr" inputmode="url" autocomplete="off" placeholder="https://open.spotify.com/track/…" value="' + esc(prV) + '">' + (errs.pr ? '<div class="err">' + errs.pr + '</div>' : '') +
-    '<div class="lb" style="margin:22px 0 4px">Today’s weights</div><p class="mu" style="margin:0 0 4px;font-size:14px;line-height:1.45">Aura raises these for you after each workout. The buttons change them by 1 kg.</p>' + lw +
-    '<div class="lb" style="margin:22px 0 4px">Data</div><p class="mu" style="margin:0;font-size:14px;line-height:1.45">Saved in this browser only. It doesn’t sync to other devices.' + (S.demo ? ' You’re looking at demo data.' : '') + '</p>' + reset + '</div></div>';
-  return { main: main, bottom: inWork ? '' : navHtml('you') };
-}
-
-var BACK = 'class="lb" style="display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;color:var(--mu)"';
-
-/* ---------- Pick a lift ---------- */
-function viewPick() {
-  var day = DAYS[pk.di], cur = day.lifts[pk.slot];
-  function item(id) {
-    var L = LIFTS[id], ls = S.lifts[id], on = id === cur, inDay = !on && day.lifts.indexOf(id) > -1;
-    var sub = (ls.best !== null ? 'PR ' + kg(ls.best) + ' kg · next ' + kg(ls.w) + ' kg' : 'New · starts at ' + kg(ls.w) + ' kg') + ' · 3×' + L.reps;
-    return '<button class="row rowb" data-act="choose" data-arg="' + id + '"' + (on ? ' aria-current="true"' : '') + '><div style="flex:1;padding:9px 0"><div style="font:600 16px Geist,sans-serif' + (on ? ';color:var(--redt)' : '') + '">' + L.n + '</div><div class="mu" style="font-size:14px;margin-top:2px">' + sub + '</div></div>' +
-      (on ? '<span class="lb rd">Current</span>' : inDay ? '<span class="lb">Swap spots</span>' : '') + '</button>';
-  }
-  var mine = Object.keys(S.custom);
-  var list = (mine.length ? '<div class="lb" style="margin:24px 0 4px">Your exercises</div>' + mine.map(item).join('') : '') +
-    GROUPS.map(function (g) { return '<div class="lb" style="margin:24px 0 4px">' + g + '</div>' + Object.keys(LIB).filter(function (id) { return LIB[id].g === g; }).map(item).join(''); }).join('');
-  var main = '<div class="scr">' + flame(170, 10, 230, 170, 0.6) + '<div class="pad" style="padding-top:12px"><div style="display:flex;justify-content:space-between;align-items:center"><button ' + BACK + ' data-act="goToday">‹ Back</button>' + logo(20) + '</div>' +
-    '<div class="lb" style="margin-top:6px">' + day.n + ' · Exercise ' + (pk.slot + 1) + ' of ' + day.lifts.length + '</div><h1 class="h1" style="margin-top:8px">Pick a lift</h1>' +
-    '<p class="mu" style="margin:10px 0 0;font-size:15px;line-height:1.45">Every exercise keeps its own weights and PRs. Swapping never erases them.</p>' +
-    '<button class="ch" style="width:100%;margin-top:16px;border-color:var(--red)" data-act="addx">+ Add your own exercise</button>' + list + '</div></div>';
-  return { main: main, bottom: '' };
-}
-
-/* ---------- Add exercise ---------- */
-function viewAdd() {
-  function stepper(lbl, val, unit, a) {
-    return '<div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:20px"><div><div class="lb">' + lbl + '</div><div class="dp" style="font-size:48px;margin-top:4px">' + val + (unit ? '<span style="font-size:22px;margin-left:6px">' + unit + '</span>' : '') + '</div></div>' +
-      '<div style="display:flex;gap:10px"><button class="sq" aria-label="Less" data-act="' + a + '-">−</button><button class="sq" aria-label="More" data-act="' + a + '+">+</button></div></div>';
-  }
-  var main = '<div class="scr"><div class="pad" style="padding-top:12px"><div style="display:flex;justify-content:space-between;align-items:center"><button ' + BACK + ' data-act="pick-back">‹ Back</button>' + logo(20) + '</div>' +
-    '<div class="lb" style="margin-top:6px">Your own lift</div><h1 class="h1" style="margin-top:8px">New exercise</h1>' +
-    '<label class="lb" for="in-xn" style="display:block;margin:22px 0 8px">Name</label><input class="inp" id="in-xn" data-in="xn" maxlength="28" autocomplete="off" placeholder="e.g. Hip thrust" value="' + esc(ax.name) + '">' + (ax.err ? '<div class="err">' + ax.err + '</div>' : '') +
-    '<div class="lb" style="margin:22px 0 8px">Muscle group</div><div style="display:flex;flex-wrap:wrap;gap:8px">' +
-    ['Chest', 'Shoulders', 'Back', 'Legs', 'Arms', 'Core', 'Other'].map(function (g) { return '<button class="ch' + (ax.g === g ? ' on' : '') + '" style="flex:none" data-act="axg" data-arg="' + g + '" aria-pressed="' + (ax.g === g) + '">' + g + '</button>'; }).join('') + '</div>' +
-    stepper('Reps per set · 3 sets', ax.reps, '', 'axr') + stepper('Starting weight · ±1 kg', kg(ax.w), 'kg', 'axw') +
-    '<div class="lb" style="margin:24px 0 8px">When you hit every rep, add</div><div style="display:flex;gap:8px">' +
-    [1, 2.5, 5].map(function (v) { return '<button class="ch' + (ax.step === v ? ' on' : '') + '" data-act="axs" data-arg="' + v + '" aria-pressed="' + (ax.step === v) + '">' + v + ' kg</button>'; }).join('') + '</div>' +
-    '<p class="mu" style="margin:14px 0 0;font-size:14px;line-height:1.45">It gets its own weights, PRs and glow-up chart, just like the built-in lifts.</p></div></div>';
-  return { main: main, bottom: '<div class="dock plain"><button class="btn" data-act="axsave">Add and use it</button></div>' };
-}
-
-/* ---------- Setup (one page) ---------- */
-function viewSetup() {
-  function q(n, t, sub) { return '<div class="lb rd" style="margin-top:32px">' + n + '</div><div style="font:600 19px/1.3 Geist,sans-serif;margin-top:6px">' + t + '</div>' + (sub ? '<div class="mu" style="font-size:14px;margin-top:4px;line-height:1.4">' + sub + '</div>' : ''); }
-  function cards(key, cols, opts) {
-    return '<div style="display:grid;grid-template-columns:repeat(' + cols + ',minmax(0,1fr));gap:8px;margin-top:12px">' + opts.map(function (o) {
-      var on = su[key] === o[0];
-      return '<button class="opt' + (on ? ' on' : '') + '" data-act="su" data-arg="' + key + ':' + o[0] + '" aria-pressed="' + on + '"><span class="dp" style="font-size:21px;display:block">' + o[1] + '</span><span class="mu" style="font-size:13px;line-height:1.35;margin-top:6px;display:block">' + o[2] + '</span></button>';
-    }).join('') + '</div>';
-  }
-  var answered = ['preset', 'days', 'exp'].filter(function (k) { return su[k]; }).length;
-  var main = '<div class="scr">' + flame(150, 0, 250, 200, 0.7) + '<div class="pad" style="padding-top:14px"><div style="display:flex;justify-content:space-between;align-items:center">' + logo(26) +
-    '<button ' + BACK + ' data-act="suskip">' + (suFrom === 'redo' ? 'Cancel' : 'Skip ›') + '</button></div>' +
-    '<div class="lb" style="margin-top:18px">Setup · about a minute</div><h1 class="h1" style="margin-top:8px">Build your plan.</h1>' +
-    '<p class="mu" style="margin:12px 0 0;font-size:15px;line-height:1.45">Four quick questions. Aura uses your answers to pick your lifts, training days and starting weights. You can change anything later.</p>' +
-    q('01', 'What should the coach call you?') + '<input class="inp" id="in-su" data-in="su-name" maxlength="24" autocomplete="off" placeholder="Your name (optional)" value="' + esc(su.name || '') + '" style="margin-top:12px">' +
-    q('02', 'What workouts do you usually do?', 'Pick the split closest to how you train. You can swap any lift later.') +
-    cards('preset', 2, [['ppl', 'Push / Pull / Legs', 'Chest and shoulders, then back and arms, then legs.'], ['ul', 'Upper / Lower', 'Upper body one day, legs the next.'], ['fb', 'Full body', 'A bit of everything, every session.'], ['auto', 'Not sure', 'Aura picks the split that fits your week.']]) +
-    q('03', 'How many days a week can you train?', 'Pick a number you can keep. Your Pulse score is graded on it.') +
-    '<div style="display:flex;gap:8px;margin-top:12px">' + ['2', '3', '4', '5', '6'].map(function (d) { var on = su.days === d; return '<button class="ch' + (on ? ' on' : '') + '" style="font-size:16px" data-act="su" data-arg="days:' + d + '" aria-pressed="' + on + '">' + d + '</button>'; }).join('') + '</div>' +
-    q('04', 'How long have you been lifting?', 'This sets your starting weights.') +
-    cards('exp', 1, [['new', 'Just starting', 'Under 6 months. Aura starts light so you learn the movements.'], ['some', 'Some experience', '6 months to 2 years.'], ['exp', 'Experienced', 'More than 2 years. Heavier starting weights.']]) +
-    '</div></div>';
-  var bottom = '<div class="dock"><button class="btn" data-act="sugo">Build my plan</button><div class="mu" style="text-align:center;margin-top:10px;font-size:14px">' +
-    (answered === 3 ? 'All set.' : answered + ' of 3 answered. The rest use beginner defaults.') + '</div></div>';
-  return { main: main, bottom: bottom };
-}
-function applySetup(a) {
-  var days = +a.days || 3, preset = a.preset || 'ppl', auto = preset === 'auto';
-  if (auto) preset = days <= 3 ? 'fb' : days === 4 ? 'ul' : 'ppl';
-  var where = a.where || 'gym', exp = a.exp || 'new', goal = a.goal || 'both';
-  var scale = { new: 1, some: 1.5, exp: 2.2 }[exp];
-  var prog = clone(PRESETS[preset]);
-  if (where === 'home') prog.forEach(function (d) { d.lifts = d.lifts.map(function (id) { return HOME[id] || id; }); });
-  S.program = prog; S.plan = { preset: preset, days: WEEK[days], goal: goal, exp: exp, where: where, scale: scale };
-  if (a.name && a.name.trim()) S.name = a.name.trim().slice(0, 24);
-  S.onboarded = true; S.nextDay = 0;
-  sync();
-  Object.keys(LIB).forEach(function (id) { if (S.lifts[id].best === null) S.lifts[id].w = startW(id, scale); });
-  save();
-  var f = prog[0].lifts[0];
-  return {
-    split: SPLIT[preset] + (auto ? ' (picked for you)' : ''),
-    days: days + ' days a week · ' + dayNames(WEEK[days]),
-    reps: goal === 'strength' ? '5 reps on main lifts' : goal === 'muscle' ? '10 reps on main lifts' : '8 reps on main lifts',
-    where: where === 'home' ? 'Dumbbells only' : 'Full gym',
-    first: LIFTS[f].n + ' · ' + kg(S.lifts[f].w) + ' kg × ' + LIFTS[f].reps
+  /* Coach vote: one tap, counted as an analytics event (coach-vote-yes / coach-vote-no).
+     One vote per browser, so refreshing and tapping again doesn't inflate the count. */
+  const voteBox = document.getElementById('vote');
+  const showVoted = v => {
+    voteBox.innerHTML = v === 'yes'
+      ? '<div class="vdone">You said yes. Thanks.</div><p>Want first access when it’s ready? <a class="coachlink" href="' + tag(COACH_URL) + '#join">Leave your details</a>.</p>'
+      : '<div class="vdone">Got it. Thanks.</div><p>Aura stays focused on your own lifting.</p>';
   };
-}
-function runBuild() {
-  var steps = ['Reading your answers', 'Picking your lifts', 'Setting starting weights', 'Planning your week', 'Charging your aura'];
-  var dur = calm() ? 500 : 2800, t0 = null;
-  function tick(t) {
-    if (screen !== 'build' || !bld || bld.done) return;
-    if (t0 === null) t0 = t;
-    var p = Math.min(1, (t - t0) / dur), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-    var a = document.getElementById('bpct'), b = document.getElementById('bbar'), c = document.getElementById('bstep');
-    if (a) a.textContent = Math.round(e * 100) + '%';
-    if (b) b.style.width = (e * 100) + '%';
-    if (c) c.textContent = steps[Math.min(steps.length - 1, Math.floor(e * steps.length))];
-    if (p < 1) requestAnimationFrame(tick);
-    else setTimeout(function () { if (screen !== 'build') return; bld.done = true; buzz([30, 40, 60]); slash(); render(true); }, 350);
-  }
-  requestAnimationFrame(tick);
-}
-function viewBuild() {
-  if (!bld.done) {
-    return { main: '<div class="scr" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 32px 40px">' + flame(40, 180, 310, 300) +
-      '<div style="position:relative">' + (isLight() ? crown(150) : crown3d(150)) + '</div>' +
-      '<div class="lb" style="position:relative;margin-top:30px;letter-spacing:.2em">Personalizing</div>' +
-      '<div class="big" id="bpct" style="position:relative;font-size:96px;margin-top:8px">0%</div>' +
-      '<div style="position:relative;width:100%;height:10px;margin-top:14px;border-radius:2px;background:var(--line)"><div id="bbar" style="width:0;height:10px;border-radius:2px;background:var(--red)"></div></div>' +
-      '<div id="bstep" aria-live="polite" style="position:relative;margin-top:16px;font-size:16px;min-height:22px">Reading your answers</div></div>', bottom: '' };
-  }
-  var sm = bld.sm;
-  var row = function (l, v) { return '<div class="row"><div class="lb" style="width:96px;flex:none">' + l + '</div><div style="flex:1;font:600 15px/1.35 Geist,sans-serif;padding:10px 0">' + v + '</div></div>'; };
-  var plan = DAYS.map(function (d, i) { return '<div class="bx" style="padding:12px 14px;margin-top:8px;background:var(--bg)"><div class="lb fg"><span class="rd">0' + (i + 1) + '</span> · ' + d.n + '</div><div class="mu" style="font-size:14px;margin-top:6px;line-height:1.45">' + d.lifts.map(function (id) { return LIFTS[id].n; }).join(' · ') + '</div></div>'; }).join('');
-  var main = '<div class="scr">' + flame(-20, 40, 420, 300, 0.8) + '<div class="pad" style="padding-top:18px">' + logo(26) +
-    '<div class="lb" style="margin-top:22px">' + (S.name ? 'Ready, ' + esc(S.name) : 'Ready') + '</div><h1 class="h1" style="font-size:64px;margin-top:10px">Plan locked in.</h1>' +
-    '<div style="margin-top:18px">' + row('Split', sm.split) + row('Schedule', sm.days) + row('Reps', sm.reps) + row('First lift', sm.first) + '</div>' +
-    '<div class="lb" style="margin:22px 0 2px">Your rotation</div>' + plan +
-    '<p class="mu" style="margin:14px 0 0;font-size:14px;line-height:1.45">Tap any lift on Today to swap it. Redo these questions anytime in You.</p></div></div>';
-  return { main: main, bottom: '<div class="dock plain"><button class="btn" data-act="letsgo">Let’s go</button></div>' };
-}
+  let voted = null; try { voted = localStorage.getItem('aura:coachVote'); } catch (e) {}
+  if (voted) showVoted(voted);
+  voteBox.addEventListener('click', e => {
+    const b = e.target.closest('[data-v]'); if (!b) return;
+    const v = b.dataset.v;
+    track('coach-vote-' + v); track('coach-vote-' + v + '-' + src);
+    try { localStorage.setItem('aura:coachVote', v); } catch (err) {}
+    showVoted(v);
+  });
 
-/* ---------- Render ---------- */
-var app = document.getElementById('app'), view = document.getElementById('view');
-function render(top) {
-  var keep = 0, mainEl = document.getElementById('main');
-  if (mainEl && !top) keep = mainEl.scrollTop;
-  var v = screen === 'today' ? viewToday() : screen === 'work' ? viewWork() : screen === 'done' ? viewDone() : screen === 'glow' ? viewGlow() : screen === 'pick' ? viewPick() : screen === 'add' ? viewAdd() : screen === 'setup' ? viewSetup() : screen === 'build' ? viewBuild() : viewProfile();
-  view.innerHTML = '<div class="main' + (top ? ' in' : '') + '" id="main">' + v.main + '</div>' + v.bottom;
-  var m = document.getElementById('main');
-  if (m) m.scrollTop = top ? 0 : keep;
-  if (screen === 'done') countUp();
-}
-function countUp() {
-  var el = document.getElementById('earnedBig');
-  if (!el) return;
-  var target = Number(el.getAttribute('data-v')) || 0;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var t0 = performance.now(), dur = 900;
-  function step(t) {
-    var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-    if (!document.body.contains(el)) return;
-    el.textContent = '+' + Math.round(target * e);
-    if (p < 1) requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
-}
+  /* PR comparison */
+  const e1 = (w, r) => r <= 1 ? w : w * (1 + r / 30);
+  const sets = [{ l: 'Last week', w: 55, r: 4 }, { l: 'Today', w: 52.5, r: 6 }].map(s => ({ ...s, e: e1(s.w, s.r) }));
+  const top = Math.max(...sets.map(s => s.e)), lo = 50;
+  document.getElementById('cmp').innerHTML = sets.map(s => `<div class="cr${s.e === top ? ' win' : ''}"><div><b>${s.l}</b> <span style="color:var(--mu)">${s.w} kg × ${s.r} reps</span></div><div class="v">${s.e.toFixed(1)} kg${s.e === top ? ' · PR' : ''}</div><div class="bar"><i style="width:${((s.e - lo) / (top - lo) * 92 + 8).toFixed(1)}%"></i></div></div>`).join('') +
+    `<p style="margin:0;color:var(--mu);font-size:15px">Lighter bar, more reps, higher estimated max. Today's set is the new PR.</p>`;
 
-/* ---------- Theme flip ---------- */
-var lastTap = { x: 0, y: 0 };
-function flipTheme() {
-  var next = isLight() ? 'dark' : 'light';
-  function doIt() { S.theme = next; save(); applyTheme(); render(); }
-  var reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-  if (!document.startViewTransition || reduce) { doIt(); return; }
-  var x = lastTap.x, y = lastTap.y, r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-  try {
-    var t = document.startViewTransition(doIt);
-    t.ready.then(function () {
-      document.documentElement.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)'] },
-        { duration: 560, easing: 'cubic-bezier(.3,.7,.2,1)', pseudoElement: '::view-transition-new(root)' });
-    }).catch(function () {});
-  } catch (e) { doIt(); }
+  /* Example progression chart */
+  const W8 = [40, 42.5, 45, 47.5, 47.5, 50, 52.5, 52.5, 52.5, 47.5, 50, 55, 57.5];
+  const tagAt = { 4: 'Hold', 8: 'Missed twice', 9: 'Reset −10%' };
+  const box = document.getElementById('climb');
+  const draw = () => {
+    const W = box.clientWidth, H = box.clientHeight, m = { l: 40, r: 14, t: 34, b: 30 };
+    const x = i => m.l + i * (W - m.l - m.r) / (W8.length - 1), y = v => m.t + (60 - v) / (60 - 35) * (H - m.t - m.b);
+    let d = `M${x(0)} ${y(W8[0])}`; W8.forEach((v, i) => { if (i) d += `H${x(i)}V${y(v)}`; });
+    const area = d + `V${H - m.b}H${x(0)}Z`;
+    const grid = [40, 50, 60].map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(235,225,219,.14)"/><text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end" fill="rgba(235,225,219,.7)" font-size="13" font-family="Geist Mono,monospace">${v}</text>`).join('');
+    const ticks = W8.map((v, i) => (W < 520 && i % 2) ? '' : `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" fill="rgba(235,225,219,.7)" font-size="13" font-family="Geist Mono,monospace">${i + 1}</text>`).join('');
+    const marks = Object.keys(tagAt).filter(i => W >= 520 || i != 8).map(i => { i = +i; const up = i === 9; return `<circle cx="${x(i)}" cy="${y(W8[i])}" r="5" fill="${up ? '#F7020A' : '#EBE1DB'}"/><text x="${x(i)}" y="${y(W8[i]) + (up ? 22 : -12)}" text-anchor="middle" fill="${up ? '#FF3A3F' : '#EBE1DB'}" font-size="13" font-family="Geist,sans-serif" font-weight="600">${tagAt[i]}</text>`; }).join('');
+    const last = W8.length - 1;
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${grid}<path d="${area}" fill="#F7020A" fill-opacity=".14"/><path d="${d}" fill="none" stroke="#F7020A" stroke-width="3" stroke-linejoin="round"/>${marks}<circle cx="${x(last)}" cy="${y(W8[last])}" r="6" fill="#F7020A"/><text x="${x(last) - 4}" y="${y(W8[last]) - 12}" text-anchor="end" fill="#EBE1DB" font-size="15" font-family="Anton,Impact,sans-serif">57.5 KG</text>${ticks}<text x="${W - m.r}" y="${m.t - 18}" text-anchor="end" fill="rgba(235,225,219,.7)" font-size="13" font-family="Geist,sans-serif">kg per session</text></svg>`;
+  };
+  const ro = new ResizeObserver(draw); ro.observe(box);
 }
-document.addEventListener('pointerdown', function (e) { lastTap = { x: e.clientX, y: e.clientY }; }, true);
-
-/* ---------- Events ---------- */
-function go(s) { screen = s; render(true); }
-var ACTS = {
-  goToday: function () { go('today'); },
-  goGlow: function () { go('glow'); },
-  goProfile: function () { from = 'tab'; draft = {}; errs = {}; confirmReset = false; go('profile'); },
-  goMusic: function () { from = 'work'; go('profile'); var el = document.getElementById('music'); if (el && el.scrollIntoView) el.scrollIntoView(); },
-  back: function () { draft = {}; errs = {}; confirmReset = false; screen = (from === 'work' && wk) ? 'work' : (from === 'glow' ? 'glow' : 'today'); render(true); },
-  start: startWorkout,
-  log: logSet,
-  skip: function () { endRest(false); },
-  'w-': function () { wk.w = Math.max(0, r2(wk.w - 1)); render(); },
-  'w+': function () { wk.w = r2(wk.w + 1); render(); },
-  'r-': function () { wk.r = Math.max(1, wk.r - 1); render(); },
-  'r+': function () { wk.r = Math.min(40, wk.r + 1); render(); },
-  'rest-': function () { wk.restEnd = Math.max(Date.now() + 1000, wk.restEnd - 15000); wk.restTotal = Math.max(15, wk.restTotal - 15); render(); },
-  'rest+': function () { wk.restEnd += 15000; wk.restTotal += 15; render(); },
-  end: function () { wk.confirmEnd = true; render(); },
-  'end-no': function () { wk.confirmEnd = false; render(); },
-  'end-yes': function () { wk = null; unlock(); go('today'); },
-  sel: function (a) { selLift = a; render(); },
-  theme: function (a) { S.theme = a; save(); applyTheme(); render(); },
-  flip: function () { flipTheme(); },
-  pick: function (a) { pk = { slot: +a, di: S.nextDay }; go('pick'); },
-  choose: function (id) {
-    var day = S.program[pk.di], cur = day.lifts[pk.slot], j = day.lifts.indexOf(id);
-    if (j > -1 && j !== pk.slot) day.lifts[j] = cur;
-    day.lifts[pk.slot] = id; save(); sync(); go('today');
-  },
-  addx: function () { ax = { name: '', g: 'Other', reps: 10, w: 20, step: 2.5, err: '' }; go('add'); },
-  'pick-back': function () { go('pick'); },
-  axg: function (a) { ax.g = a; render(); },
-  axs: function (a) { ax.step = +a; render(); },
-  'axr-': function () { ax.reps = Math.max(1, ax.reps - 1); render(); },
-  'axr+': function () { ax.reps = Math.min(30, ax.reps + 1); render(); },
-  'axw-': function () { ax.w = Math.max(0, r2(ax.w - 1)); render(); },
-  'axw+': function () { ax.w = r2(ax.w + 1); render(); },
-  axsave: function () {
-    var nm = String(ax.name || '').replace(/[<>&"'`]/g, '').replace(/\s+/g, ' ').trim();
-    if (!nm) { ax.err = 'Give it a name first.'; render(); return; }
-    var dup = Object.keys(LIFTS).some(function (id) { return LIFTS[id].n.toLowerCase() === nm.toLowerCase(); });
-    if (dup) { ax.err = 'You already have an exercise with that name. Pick it from the list.'; render(); return; }
-    var id = 'c' + Date.now().toString(36);
-    S.custom[id] = { n: nm, g: ax.g, reps: ax.reps, step: ax.step, rest: 90, w0: ax.w };
-    S.lifts[id] = { w: ax.w, best: null, first: null, fails: 0, last: null };
-    sync(); ACTS.choose(id);
-  },
-  su: function (a) { var k = a.split(':'); su[k[0]] = k[1]; render(); },
-  sugo: function () { bld = { done: false, sm: applySetup(su) }; screen = 'build'; render(true); runBuild(); },
-  suskip: function () { if (suFrom === 'redo') { go('profile'); return; } applySetup({ name: su.name }); slash(); go('today'); },
-  setup: function () {
-    su = { name: S.name, preset: S.plan.preset, days: String(S.plan.days.length), exp: S.plan.exp, goal: S.plan.goal, where: S.plan.where };
-    suFrom = 'redo'; go('setup');
-  },
-  letsgo: function () { bld = null; suFrom = 'first'; go('today'); },
-  demo: function () { S = buildDemo(); sync(); selLift = null; save(); go('glow'); },
-  reset: function () { confirmReset = true; render(); },
-  'reset-no': function () { confirmReset = false; render(); },
-  'reset-yes': function () { var n = S.name, l = S.links, th = S.theme, pg = S.program, cu = S.custom, pl = S.plan; S = fresh(); S.name = n; S.links = l; S.theme = th; S.program = pg; S.custom = cu; S.plan = pl; S.onboarded = true; sync(); confirmReset = false; selLift = null; save(); go('today'); },
-  'sw-': function (a) { S.lifts[a].w = Math.max(0, r2(S.lifts[a].w - 1)); save(); render(); },
-  'sw+': function (a) { S.lifts[a].w = r2(S.lifts[a].w + 1); save(); render(); }
-};
-app.addEventListener('click', function (e) {
-  var t = e.target.closest ? e.target.closest('[data-act]') : null;
-  if (!t || !app.contains(t)) return;
-  var fn = ACTS[t.getAttribute('data-act')];
-  if (fn) fn(t.getAttribute('data-arg'));
-});
-app.addEventListener('change', function (e) {
-  var k = e.target.getAttribute && e.target.getAttribute('data-in');
-  if (!k || k === 'xn' || k === 'su-name') return;
-  var v = e.target.value.trim();
-  if (k === 'name') { S.name = v.slice(0, 24); delete draft.name; save(); return; }
-  if (v === '') { S.links[k] = ''; delete errs[k]; delete draft[k]; save(); render(); return; }
-  if (okLink(v)) { S.links[k] = v; delete errs[k]; delete draft[k]; save(); render(); }
-  else { draft[k] = v; errs[k] = 'Use an https link from Spotify, YouTube Music or Apple Music.'; render(); }
-});
-app.addEventListener('input', function (e) {
-  var k = e.target.getAttribute && e.target.getAttribute('data-in');
-  if (k === 'xn') { ax.name = e.target.value; if (ax.err) { ax.err = ''; var er = e.target.parentNode.querySelector('.err'); if (er) er.parentNode.removeChild(er); } }
-  if (k === 'su-name') su.name = e.target.value;
-});
-setInterval(function () {
-  if (screen !== 'work' || !wk || wk.phase !== 'rest') return;
-  var left = Math.max(0, Math.ceil((wk.restEnd - Date.now()) / 1000));
-  if (left <= 0) { endRest(true); return; }
-  var t = document.getElementById('restTime'), b = document.getElementById('restBar');
-  if (t) t.textContent = clock(left);
-  if (b) b.style.width = (left / wk.restTotal * 100) + '%';
-}, 250);
-
-/* ---------- Motion: tap burst, slash, embers ---------- */
-var fxEl = document.getElementById('fx');
-function calm() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
-function spawn(cls, x, y, frames, dur) {
-  var el = document.createElement('i');
-  el.className = cls; el.style.left = x + 'px'; el.style.top = y + 'px';
-  fxEl.appendChild(el);
-  try { el.animate(frames, { duration: dur, easing: 'cubic-bezier(.1,.8,.2,1)', fill: 'forwards' }); } catch (e) {}
-  setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, dur + 80);
-}
-function burst(x, y, big) {
-  if (calm() || !fxEl || fxEl.childNodes.length > 80) return;
-  var n = big ? 14 : 7, reach = big ? 120 : 60, i;
-  spawn('fxr', x, y, [{ transform: 'translate(-50%,-50%) rotate(45deg) scale(.2)', opacity: 0.95 }, { transform: 'translate(-50%,-50%) rotate(45deg) scale(' + (big ? 4.4 : 2.4) + ')', opacity: 0 }], big ? 520 : 380);
-  for (i = 0; i < n; i++) {
-    var a = (i / n) * Math.PI * 2 + Math.random() * 0.6, d = reach * (0.55 + Math.random() * 0.6);
-    var dx = Math.cos(a) * d, dy = Math.sin(a) * d + (big ? 26 : 12), deg = Math.round(a * 180 / Math.PI + 90);
-    spawn('fxs' + (i % 3 === 0 ? ' s' : ''), x, y, [
-      { transform: 'translate(-50%,-50%) rotate(' + deg + 'deg) scale(1.25)', opacity: 1 },
-      { transform: 'translate(calc(-50% + ' + dx.toFixed(1) + 'px),calc(-50% + ' + dy.toFixed(1) + 'px)) rotate(' + deg + 'deg) scale(.2)', opacity: 0 }
-    ], 360 + Math.random() * 260);
-  }
-}
-function slash() {
-  if (calm() || !fxEl) return;
-  var r = app.getBoundingClientRect(), w = document.createElement('div');
-  w.className = 'fxw';
-  w.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
-  w.innerHTML = '<i></i><i></i>';
-  fxEl.appendChild(w);
-  setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); }, 800);
-}
-document.addEventListener('click', function (e) {
-  var t = e.target.closest ? e.target.closest('button,a.ch') : null;
-  if (!t || !app.contains(t)) return;
-  var x = e.clientX, y = e.clientY;
-  if (!x && !y) { var r = t.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
-  var big = t.classList.contains('btn');
-  burst(x, y, big);
-  if (big && !calm()) { try { app.animate([{ transform: 'scale(1)' }, { transform: 'scale(.985)' }, { transform: 'scale(1)' }], { duration: 200, easing: 'ease-out' }); } catch (err) {} }
-  buzz(big ? 18 : 6);
-}, true);
-(function () {
-  var amb = app.querySelector('.amb'), h = '', i;
-  for (i = 0; i < 16; i++) {
-    var z = 4 + Math.round(Math.random() * 5);
-    h += '<i class="em" style="left:' + (Math.random() * 100).toFixed(1) + '%;width:' + z + 'px;height:' + (z * 2) + 'px;--d:' + (6 + Math.random() * 7).toFixed(1) + 's;--dl:-' + (Math.random() * 12).toFixed(1) + 's;--x:' + Math.round(Math.random() * 80 - 40) + 'px"></i>';
-  }
-  amb.innerHTML = h;
-})();
-
-render(true);
-(function () {
-  var s = document.createElement('div');
-  s.className = 'splash'; s.setAttribute('aria-hidden', 'true');
-  s.innerHTML = '<div class="fl" style="left:50%;top:50%;width:360px;height:320px;margin:-210px 0 0 -180px"></div><div class="lg" style="position:relative;display:flex;flex-direction:column;align-items:center;gap:26px">' + (isLight() ? crown(168) : crown3d(168)) + wordmark(30) + '</div><div class="lb" style="position:relative;letter-spacing:.18em">Progressive overload coach</div>';
-  app.appendChild(s);
-  setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 1900);
-})();
-window.__aura = { S: function () { return S; }, L: function () { return LIFTS; }, D: function () { return DAYS; }, applySetup: applySetup, applyWorkout: applyWorkout, buildDemo: buildDemo, fresh: fresh, LIFTS: LIFTS, DAYS: DAYS };
-})();
 </script>
+<script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }</script>
 </body>
 </html>

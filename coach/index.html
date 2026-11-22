@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aura for Coaches · Early access</title>
+<meta name="description" content="Aura for coaches: see every client's sets, PRs and missed sessions in one place. Early access for Baguio coaches.">
+<meta name="theme-color" content="#0D0D0D">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<!-- ANALYTICS: paste your GoatCounter line here, e.g.
+<script data-goatcounter="https://YOURNAME.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script> -->
+<style>
+:root{--bg:#0D0D0D;--fg:#EBE1DB;--mu:rgba(235,225,219,.72);--line:rgba(235,225,219,.16);--card:rgba(235,225,219,.05);--red:#F7020A;--redt:#FF3A3F;--ink:#0D0D0D}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{background:repeating-linear-gradient(115deg,rgba(235,225,219,.03) 0 1px,transparent 1px 16px),var(--bg)}
+.wrap{position:relative;max-width:560px;margin:0 auto;padding:28px 22px 60px;overflow:hidden}
+.fl{position:absolute;left:50%;top:120px;width:520px;height:420px;margin-left:-260px;background:radial-gradient(closest-side,rgba(247,2,10,.55),rgba(247,2,10,0) 70%);filter:blur(10px);pointer-events:none;animation:br 2.6s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.08);opacity:.8}}
+.top{position:relative;display:flex;align-items:center;justify-content:space-between}
+.lb{font:500 12px "Geist Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.tag{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border:1px solid var(--red);border-radius:15px;font:500 11px "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--redt)}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--red);animation:pl 1.1s ease-in-out infinite}
+@keyframes pl{50%{opacity:.3}}
+h1{position:relative;margin:34px 0 0;font:400 clamp(46px,12vw,72px)/.94 Anton,Impact,"Arial Narrow",sans-serif;text-transform:uppercase;transform:skewX(-8deg);transform-origin:left bottom;letter-spacing:.005em}
+h1 em{font-style:normal;color:var(--redt)}
+.lead{position:relative;margin:18px 0 0;font-size:18px;line-height:1.5;color:var(--fg)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:60px;margin-top:24px;border:0;background:var(--red);color:var(--ink);font:400 22px Anton,Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);text-decoration:none;cursor:pointer}
+.btn:focus-visible,.ch:focus-visible,.inp:focus-visible{outline:2px solid var(--redt);outline-offset:3px}
+.sec{position:relative;margin-top:44px}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:16px}
+.row{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0;padding-top:2px}
+.n{flex:none;width:28px;font:400 26px/1 Anton,Impact,sans-serif;color:var(--redt)}
+.row b{display:block;font:600 16px Geist,sans-serif}
+.row span{display:block;margin-top:3px;font-size:15px;line-height:1.45;color:var(--mu)}
+.mock{position:relative;margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px}
+.mr{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.mr:first-of-type{border-top:0}
+.av{flex:none;width:32px;height:32px;border-radius:50%;background:rgba(235,225,219,.12);display:flex;align-items:center;justify-content:center;font:400 15px Anton,sans-serif}
+.mr .nm{flex:1;min-width:0}
+.mr small{display:block;font-size:12px;color:var(--mu);margin-top:1px}
+.pill{font:500 11px "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:4px;white-space:nowrap}
+.pr{background:rgba(247,2,10,.16);color:var(--redt)}.ok{background:var(--card);color:var(--fg);border:1px solid var(--line)}.miss{color:var(--mu);border:1px dashed var(--line)}
+label{display:block;margin:18px 0 8px}
+.inp{width:100%;height:52px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:500 16px Geist,sans-serif}
+.inp::placeholder{color:rgba(235,225,219,.4)}
+.chs{display:flex;flex-wrap:wrap;gap:8px}
+.ch{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:500 13px "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.ch[aria-pressed=true]{border-color:var(--red);background:rgba(247,2,10,.14);color:var(--redt)}
+.err{margin-top:8px;color:var(--redt);font-size:14px}
+.note{margin-top:14px;font-size:14px;line-height:1.5;color:var(--mu)}
+.done{text-align:center;padding:30px 8px}
+.done .big{font:400 54px/.95 Anton,sans-serif;text-transform:uppercase;transform:skewX(-8deg)}
+.foot{position:relative;margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--mu)}
+@media (prefers-reduced-motion:reduce){.fl,.tag i{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="fl" aria-hidden="true"></div>
+  <div class="top">
+    <svg width="148" height="26" viewBox="0 0 852 150" role="img" aria-label="Aura"><g transform="translate(128.147 0) scale(0.539568)"><path fill="#EBE1DB" fill-rule="evenodd" d="M0 0L74 139L106 158L237.5 87L164 278Q83 239.5 0 227Q-83 239.5 -164 278L-237.5 87L-106 158L-74 139ZM0 84L30 142L0 200L-30 142Z"/><path fill="#F7020A" d="M0 102L20 142L0 182L-20 142Z"/></g><g transform="translate(300 25)" fill="#EBE1DB" fill-rule="evenodd"><path d="M0 100L52 0H88L140 100H104L70 34.6L36 100Z"/><path transform="translate(146 0)" d="M0 0H30V58a12 12 0 0 0 12 12H78a12 12 0 0 0 12 -12V0H120V58a42 42 0 0 1 -42 42H42a42 42 0 0 1 -42 -42Z"/><path transform="translate(280 0)" d="M0 0H84A33 33 0 0 1 84 66L124 100H86L48 66H30V100H0ZM30 26V40H82a7 7 0 0 0 0 -14Z"/><path transform="translate(412 0)" d="M0 100L52 0H88L140 100H104L70 34.6L36 100Z"/></g></svg>
+    <span class="tag"><i></i>For coaches</span>
+  </div>
+
+  <h1>Know what every client <em>lifted.</em></h1>
+  <p class="lead">Your clients log their sets in one tap. You see every workout, PR and missed session in one place, without chasing anyone on Messenger.</p>
+  <a class="btn" href="#join" data-track="cta-top">Get early access</a>
+  <p class="note">Aura for coaches is in development. Join the early-access list and help shape it. Baguio coaches first.</p>
+
+  <div class="sec">
+    <div class="lb">What it would look like</div>
+    <div class="mock" aria-label="Example coach view">
+      <div class="lb" style="display:flex;justify-content:space-between"><span>Your clients · this week</span><span>Example</span></div>
+      <div class="mr"><span class="av">J</span><span class="nm">Jessa<small>Squat 62.5 kg × 5 · Thu</small></span><span class="pill pr">New PR</span></div>
+      <div class="mr"><span class="av">M</span><span class="nm">Mark<small>Bench 55 kg × 4 · Wed</small></span><span class="pill ok">3 of 3 days</span></div>
+      <div class="mr"><span class="av">R</span><span class="nm">Rica<small>Last workout 9 days ago</small></span><span class="pill miss">Check in</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="lb" style="margin-bottom:10px">What you'd get</div>
+    <div class="card">
+      <div class="row"><span class="n">1</span><div><b>See what clients do on their own days</b><span>Every set they log shows up for you, with the weight and reps.</span></div></div>
+      <div class="row"><span class="n">2</span><div><b>Spot stalls and drop-offs early</b><span>Missed sessions and stuck lifts are flagged, so you can message the right person at the right time.</span></div></div>
+      <div class="row"><span class="n">3</span><div><b>Set the plan once, Aura keeps it moving</b><span>You set the program. Aura adds weight when they hit their reps and holds it when they don't.</span></div></div>
+    </div>
+  </div>
+
+  <div class="sec" id="join">
+    <div class="lb">Early access</div>
+    <h2 style="margin:8px 0 0;font:400 40px/1 Anton,Impact,sans-serif;text-transform:uppercase;transform:skewX(-8deg);transform-origin:left bottom">Join the list</h2>
+    <div id="formBox">
+      <form id="f" novalidate>
+        <label class="lb" for="name">Your name</label>
+        <input class="inp" id="name" name="name" autocomplete="name" placeholder="Coach Ian" required>
+        <label class="lb" for="gym">Gym</label>
+        <input class="inp" id="gym" name="gym" autocomplete="organization" placeholder="Where you coach">
+        <label class="lb" id="lc">Clients you coach right now</label>
+        <div class="chs" role="group" aria-labelledby="lc" data-name="clients">
+          <button type="button" class="ch" aria-pressed="false">1–5</button><button type="button" class="ch" aria-pressed="false">6–15</button><button type="button" class="ch" aria-pressed="false">16–30</button><button type="button" class="ch" aria-pressed="false">30+</button>
+        </div>
+        <label class="lb" id="lt">How you track them today</label>
+        <div class="chs" role="group" aria-labelledby="lt" data-name="tracking">
+          <button type="button" class="ch" aria-pressed="false">Notebook</button><button type="button" class="ch" aria-pressed="false">Spreadsheet</button><button type="button" class="ch" aria-pressed="false">Messenger</button><button type="button" class="ch" aria-pressed="false">An app</button><button type="button" class="ch" aria-pressed="false">I don't</button>
+        </div>
+        <label class="lb" id="lp">Worth it per month, if it saves you time?</label>
+        <div class="chs" role="group" aria-labelledby="lp" data-name="price">
+          <button type="button" class="ch" aria-pressed="false">Free only</button><button type="button" class="ch" aria-pressed="false">₱299</button><button type="button" class="ch" aria-pressed="false">₱599</button><button type="button" class="ch" aria-pressed="false">₱999+</button>
+        </div>
+        <label class="lb" for="contact">Messenger, phone or email</label>
+        <input class="inp" id="contact" name="contact" autocomplete="email" placeholder="So I can reach you" required>
+        <div id="err" class="err" role="alert"></div>
+        <button class="btn" type="submit">Request early access</button>
+        <p class="note">No payment now. I'll message you when there's something to try, and you can say no anytime.</p>
+      </form>
+    </div>
+  </div>
+
+  <div class="foot">Aura is a progressive overload coach built in Baguio. Your answers are used only to contact you about Aura for coaches. <a href="../privacy/" style="color:inherit">Privacy policy</a></div>
+</div>
+<script>
+/* Where sign-ups go. Paste your Formspree form URL here, e.g. "https://formspree.io/f/abcdwxyz".
+   Left empty, the page works but nothing is sent (preview mode). */
+var FORM_ENDPOINT = '';
+var params = new URLSearchParams(location.search), src = params.get('from') || 'direct';
+function track(name) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'coach-' + name, title: name, event: true }); } catch (e) {} }
+track('view-' + src);
+document.querySelectorAll('[data-track]').forEach(function (a) { a.addEventListener('click', function () { track(a.getAttribute('data-track')); }); });
+var picks = {};
+document.querySelectorAll('.chs').forEach(function (g) {
+  g.addEventListener('click', function (e) {
+    var b = e.target.closest('.ch'); if (!b) return;
+    g.querySelectorAll('.ch').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+    b.setAttribute('aria-pressed', 'true'); picks[g.getAttribute('data-name')] = b.textContent;
+  });
+});
+document.getElementById('f').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var name = document.getElementById('name').value.trim(), contact = document.getElementById('contact').value.trim(), err = document.getElementById('err');
+  if (!name || !contact) { err.textContent = !name ? 'Add your name first.' : 'Add a way to reach you.'; return; }
+  err.textContent = '';
+  var data = { name: name, gym: document.getElementById('gym').value.trim(), clients: picks.clients || '', tracking: picks.tracking || '', price: picks.price || '', contact: contact, source: src };
+  track('signup-' + src);
+  function thanks(sent) {
+    document.getElementById('formBox').innerHTML = '<div class="done card" style="margin-top:16px"><div class="lb" style="color:var(--redt)">You’re on the list</div><div class="big" style="margin-top:12px">Thanks, ' + name.replace(/[<>&"]/g, '') + '.</div><p class="note">I’ll reach out within a few days to hear how you coach today.</p>' +
+      (sent ? '' : '<p class="note" style="color:var(--redt)">Preview mode: this form isn’t connected yet, so nothing was sent.</p>') + '</div>';
+  }
+  if (!FORM_ENDPOINT) { thanks(false); return; }
+  var btn = e.target.querySelector('button[type=submit]'); btn.textContent = 'Sending…'; btn.disabled = true;
+  fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+    .then(function (r) { if (!r.ok) throw 0; thanks(true); })
+    .catch(function () { btn.textContent = 'Request early access'; btn.disabled = false; err.textContent = 'That didn’t send. Check your connection and try again.'; });
+});
+</script>
+</body>
+</html>
