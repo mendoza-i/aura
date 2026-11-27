@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.10 · Savage coach, grouped Settings (November 2026)
+
+- Points: every finished workout earns at least +1. The day's first real workout still earns +10 (+3 clean); extra sessions and empty workouts earn +1 for showing up. Saves recounted (auraV 4).
+- Coach tone setting: Savage (default) roasts you on Finish early ("Are you too fucking weak to continue?"), Skip rest and Quit. Kind keeps the polite wording.
+- Quick log: change sets and reps per lift.
+- Settings regrouped into Look & feel, Workout, Account & sync, Help, Data, with icons, toggles and a profile header card. Next weights fold out.
+- Quiet motion: main buttons catch light every few seconds, red dots breathe, the streak flame flickers, goal bars fill in.
+
 ## 0.9.9 · Game layer (November 2026)
 
 Based on how Duolingo, Hevy, Strava and Apple Fitness keep people coming back:

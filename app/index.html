@@ -275,6 +275,44 @@ html.inpip .amb,html.inpip .toast,html.inpip #minihost,html.inpip #sheethost,htm
 .bdp{width:70%;height:4px;border-radius:2px;background:var(--line);margin-top:5px;overflow:hidden}.bdp i{display:block;height:4px;background:var(--mu);transform-origin:left}
 .lgr{display:flex;align-items:center;min-height:42px;padding:0 10px;border-top:1px solid var(--line)}
 .lgr.me{background:rgba(247,2,10,.1);border-radius:6px;border-top-color:transparent}
+/* quiet ambient motion: main buttons catch light now and then, live dots breathe, the streak flame flickers, bars fill in */
+.btn.tgo::after,.dock .btn::after{animation:shine2 7s ease-in-out 2.5s infinite}
+@keyframes shine2{0%,82%{transform:translateX(-170%) skewX(-20deg)}100%{transform:translateX(420%) skewX(-20deg)}}
+.cdot,.lgd{animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.35}}
+.skl svg,.skc svg{transform-origin:50% 90%;animation:flick 1.8s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.08,.95) rotate(-3deg)}60%{transform:scale(.96,1.06) rotate(2deg)}}
+.main.in .segs i.on,.main.in .gbar i,.main.in .vb i{animation:barin .9s cubic-bezier(.2,.7,.2,1) .35s both}
+@keyframes barin{from{transform:scaleX(0)}}
+.main.in .trf{animation:trfin .7s cubic-bezier(.2,.9,.3,1.15) .15s both}
+@keyframes trfin{from{transform:scale(.96);opacity:0}}
+@media (prefers-reduced-motion:reduce){.btn.tgo::after,.dock .btn::after,.cdot,.lgd,.skl svg,.skc svg,.segs i.on,.gbar i,.vb i,.trf{animation:none!important}}
+.qsr{display:flex;align-items:center;gap:6px;margin-top:10px}
+.qv{min-width:26px;text-align:center;font-size:20px}
+.sq.xs{width:34px;height:34px;min-width:34px;font-size:18px}
+.shero{display:flex;align-items:center;gap:14px;margin-top:16px;padding:16px;border-radius:14px;background:linear-gradient(135deg,rgba(247,2,10,.22),rgba(247,2,10,.06));border:1px solid rgba(247,2,10,.45)}
+.shav{width:64px;height:64px;flex:none;border-radius:50%;overflow:hidden;border:2px solid var(--red);display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--fg);padding:0}
+.shav img{width:100%;height:100%;object-fit:cover}
+.shnm{height:42px;font:600 18px Geist,sans-serif;background:transparent}
+.shrk{text-align:right;flex:none}
+.sgh{margin:22px 4px 8px;font:500 11px "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.sgrp{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.srow{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 14px;border:0;border-top:1px solid var(--line);background:none;color:var(--fg);text-align:left;font:500 15px Geist,sans-serif;text-decoration:none}
+.sgrp>.srow:first-child{border-top:0}
+button.srow:active,a.srow:active{background:rgba(247,2,10,.08)}
+.srow.dim{opacity:.7}
+.srow.sub{min-height:48px;padding-left:46px;font-size:14px}
+.sic{width:22px;display:flex;justify-content:center;color:var(--redt);flex:none}
+.slb{flex:1;min-width:0;display:flex;flex-direction:column}
+.slb small{font:400 12px/1.35 Geist,sans-serif;color:var(--mu);margin-top:2px}
+.srt{display:flex;align-items:center;gap:6px;color:var(--mu);flex:none}
+.srv{font:500 12px "Geist Mono",monospace;color:var(--mu)}
+.tgl{width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;transition:background .2s}
+.tgl i{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--fg);transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.tgl.on{background:var(--red)}.tgl.on i{transform:translateX(18px)}
+.sseg{display:flex;padding:3px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.sseg button{height:32px;padding:0 10px;border:0;border-radius:7px;background:none;color:var(--mu);font:500 12px "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.sseg button.on{background:var(--red);color:#fff}
 .prc{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:15px;font:500 12px "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);white-space:nowrap}
 .prc.hot{background:var(--red);border-color:var(--red);color:var(--ink);animation:hot 1.3s ease-in-out infinite}
 .prc .logo{width:16px;height:auto}
@@ -459,7 +497,10 @@ var RANKS = [
   { n: 'Beast', at: 600 }, { n: 'Legend', at: 1000 }
 ];
 /* Small numbers on purpose: one workout is worth 10 to about 25, so every point means something. */
-var PTS = { finish: 10, pr: 5, clean: 3 };
+var PTS = { finish: 10, pr: 5, clean: 3, show: 1 };
+/* Coach tone. Savage is Aura's voice; Kind is in Settings for anyone who wants it softer. */
+function savage() { return S.tone !== 'kind'; }
+function roast(list) { return list[Math.floor(Math.random() * list.length)]; }
 function clone(x) { return JSON.parse(JSON.stringify(x)); }
 var KEY = 'aura:v1';
 
@@ -479,7 +520,7 @@ function okLink(u) {
 
 /* ---------- State ---------- */
 function fresh() {
-  return { v: 1, auraV: 3, name: '', aura: 0, nextDay: 0, lifts: {}, history: [], links: { hype: '', pr: '' }, demo: false, theme: 'dark',
+  return { v: 1, auraV: 4, name: '', aura: 0, nextDay: 0, lifts: {}, history: [], links: { hype: '', pr: '' }, demo: false, theme: 'dark',
     program: clone(PRESETS.ppl), custom: {}, reps: 4, photo: '', setupV: 3, plan: { preset: 'ppl', days: [1, 3, 5], goal: 'both', exp: 'new', where: 'gym', scale: 1 }, onboarded: false };
 }
 function load() {
@@ -498,14 +539,15 @@ function load() {
         if (o.onboarded === undefined) o.onboarded = o.history.length > 0;
         if (o.setupV !== 3) o.onboarded = false;
         if (!o.reps) o.reps = 4;
-        if (o.auraV !== 3) {
+        if (o.auraV !== 4) {
           o.aura = 0;
           o.history.forEach(function (h, i) {
-            var prDay = {}; h.again = false;
-            o.history.slice(0, i).forEach(function (p) { if (sameDay(p.ts, h.ts)) { h.again = true; (p.prs || []).forEach(function (id) { prDay[id] = 1; }); } });
-            h.earned = (h.again ? 0 : PTS.finish + (h.clean ? PTS.clean : 0)) + (h.prs || []).filter(function (id) { return !prDay[id]; }).length * PTS.pr; o.aura += h.earned;
+            var prDay = {}, n = (h.lifts || []).reduce(function (a, l) { return a + l.sets.length; }, 0); h.again = false;
+            o.history.slice(0, i).forEach(function (p) { if (sameDay(p.ts, h.ts)) { if (p.full) h.again = true; (p.prs || []).forEach(function (id) { prDay[id] = 1; }); } });
+            h.full = n > 0 && !h.again; h.empty = !n;
+            h.earned = (h.full ? PTS.finish + (h.clean ? PTS.clean : 0) : PTS.show) + (h.prs || []).filter(function (id) { return !prDay[id]; }).length * PTS.pr; o.aura += h.earned;
           });
-          o.auraV = 3;
+          o.auraV = 4;
         }
         Object.keys(o.lifts).forEach(function (id) { if (o.lifts[id] && o.lifts[id].prManual) delete o.lifts[id].prManual; });
         return o;
@@ -633,11 +675,14 @@ function applyWorkout(st, di, logged, ts) {
     }
   });
   /* Fair points: a second workout on the same day still banks its PRs, but not the finish and clean points again. */
-  var again = false, prDay = {};
-  st.history.forEach(function (h) { if (sameDay(h.ts, ts)) { again = true; (h.prs || []).forEach(function (id) { prDay[id] = 1; }); } });
-  var paid = prs.filter(function (id) { return !prDay[id]; }); /* each lift's PR pays once per day */
-  var earned = (again ? 0 : PTS.finish + (clean ? PTS.clean : 0)) + paid.length * PTS.pr;
-  var entry = { id: ts, ts: ts, day: di, dn: DAYS[di].n, earned: earned, prs: prs, paid: paid, clean: clean, again: again, lifts: logged };
+  /* Fair points. The day's first real workout earns the full +10 (+3 clean). Any other finished workout
+     (a second one today, or one with nothing logged) still earns +1 for showing up. Each lift's PR pays once a day. */
+  var nSets = logged.reduce(function (n, l) { return n + l.sets.length; }, 0), again = false, prDay = {};
+  if (!nSets) clean = false;
+  st.history.forEach(function (h) { if (sameDay(h.ts, ts)) { if (h.full) again = true; (h.prs || []).forEach(function (id) { prDay[id] = 1; }); } });
+  var full = nSets > 0 && !again, paid = prs.filter(function (id) { return !prDay[id]; });
+  var earned = (full ? PTS.finish + (clean ? PTS.clean : 0) : PTS.show) + paid.length * PTS.pr;
+  var entry = { id: ts, ts: ts, day: di, dn: DAYS[di].n, earned: earned, prs: prs, paid: paid, clean: clean, again: again, full: full, empty: !nSets, lifts: logged };
   st.history.push(entry);
   st.aura += earned;
   st.nextDay = (di + 1) % DAYS.length;
@@ -1026,7 +1071,7 @@ function viewWork() {
     else pills += '<div class="pl">Set ' + n + '</div>';
   }
   var head = wk.confirmEnd
-    ? '<div class="bx" style="padding:10px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="flex:1;min-width:140px;font-size:14px">End workout? Sets you logged won’t be saved.</span><button class="ch" style="flex:none" data-act="end-no">Keep going</button><button class="ch on" style="flex:none" data-act="end-yes">End it</button></div>'
+    ? '<div class="bx" style="padding:10px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="flex:1;min-width:140px;font-size:14px">' + (savage() ? 'Quitting? The bar didn’t even get warm. ' : 'End workout? ') + 'Sets you logged won’t be saved.</span><button class="ch" style="flex:none" data-act="end-no">Keep going</button><button class="ch on" style="flex:none" data-act="end-yes">' + (savage() ? 'Quit' : 'End it') + '</button></div>'
     : '<div style="display:flex;justify-content:space-between;align-items:center"><button ' + BACK + ' data-act="end">‹ End</button><span class="lb">Exercise ' + (wk.li + 1) + ' of ' + day.lifts.length + ' · ' + day.n + '</span><div class="hdr"><button class="thm sm" data-act="pop" aria-label="Pop out a floating window" title="Pop out">' + popIco() + '</button></div></div>';
   var demoTag = wk.demo ? '<div style="display:flex;justify-content:center;margin-top:8px"><span class="prc" style="border-color:var(--red);color:var(--redt)">Practice · not saved</span></div>' : '';
   var prTag = pr === null ? '<span class="prc">' + crown(16) + 'No PR yet · this sets it</span>' : '<span class="prc">' + crown(16) + 'PR ' + prTxt(id) + '</span>';
@@ -1173,11 +1218,11 @@ function viewDone() {
     var top = bestSet(pl.sets);
     sub = LIFTS[pid].n + ', ' + kg(top.w) + ' kg × ' + top.r + '. Your best set ever on this lift.' + (e.prs.length > 1 ? ' ' + (e.prs.length - 1) + ' more PR' + (e.prs.length > 2 ? 's' : '') + ' today.' : '');
   } else sub = 'Solid work. Every set is banked.';
-  var rows = '<div style="display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 16px"><span style="font-size:15px">Workout finished' + (e.again ? ' <span class="mu">· already earned today</span>' : '') + '</span><span class="rd" style="font:500 14px \'Geist Mono\',monospace">+' + (e.again ? 0 : PTS.finish) + '</span></div>';
+  var rows = '<div style="display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 16px"><span style="font-size:15px">' + (e.full === false ? (e.empty ? 'Showed up <span class="mu">· no sets logged</span>' : 'Extra session <span class="mu">· full points already earned today</span>') : 'Workout finished') + '</span><span class="rd" style="font:500 14px \'Geist Mono\',monospace">+' + (e.full === false ? PTS.show : PTS.finish) + '</span></div>';
   e.prs.forEach(function (pid) {
     rows += '<div style="display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 16px;border-top:1px solid var(--line)"><span style="font-size:15px">New PR · ' + LIFTS[pid].n + (e.paid && e.paid.indexOf(pid) < 0 ? ' <span class="mu">· already paid today</span>' : '') + '</span><span class="rd" style="font:500 14px \'Geist Mono\',monospace">+' + (e.paid && e.paid.indexOf(pid) < 0 ? 0 : PTS.pr) + '</span></div>';
   });
-  if (e.clean && !e.again) rows += '<div style="display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 16px;border-top:1px solid var(--line)"><span style="font-size:15px">Every set clean</span><span class="rd" style="font:500 14px \'Geist Mono\',monospace">+' + PTS.clean + '</span></div>';
+  if (e.clean && e.full !== false) rows += '<div style="display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 16px;border-top:1px solid var(--line)"><span style="font-size:15px">Every set clean</span><span class="rd" style="font:500 14px \'Geist Mono\',monospace">+' + PTS.clean + '</span></div>';
   rows += '<div style="display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 16px;border-top:1px solid var(--fg)"><span class="lb fg">Total aura</span><span class="dp" style="font-size:22px"><span class="mu">' + fmt(fin.before) + ' →</span> ' + fmt(S.aura) + '</span></div>';
   var rankUp = fin.beforeRank !== fin.afterRank ? '<div class="bx pop" style="margin:12px 20px 0;padding:12px 16px;border-color:var(--red);position:relative;animation:pop .5s ease both"><span class="lb fg">Rank up</span> <span class="dp rd" style="font-size:24px;margin-left:8px">' + fin.afterRank + '</span></div>' : '';
   var next = e.lifts.map(function (l) {
@@ -1394,42 +1439,54 @@ function viewYou() {
     '<div style="text-align:center"><button class="fuel" type="button" aria-disabled="true" tabindex="-1" title="Connect your Fuel app (coming soon)"><i></i>Connect Fuel · coming soon</button></div></div></div>';
   return { main: main, bottom: navHtml('you') };
 }
+var showWeights = false;
 function viewSettings() {
   var inWork = from === 'work' && wk;
   var nameV = draft.name !== undefined ? draft.name : S.name;
-  var hypeV = draft.hype !== undefined ? draft.hype : S.links.hype;
-  var prV = draft.pr !== undefined ? draft.pr : S.links.pr;
-  var h = function (t, id) { return '<div class="lb sec"' + (id ? ' id="' + id + '"' : '') + ' style="margin-bottom:8px">' + t + '</div>'; };
-  var lw = progIds().map(function (id) {
-    return '<div class="row"><div style="flex:1;font:600 15px Geist,sans-serif">' + LIFTS[id].n + '</div>' +
-      '<button class="sq sm" aria-label="1 kg less ' + LIFTS[id].n + '" data-act="sw-" data-arg="' + id + '">−</button>' +
-      '<span style="min-width:62px;text-align:center;font:500 15px \'Geist Mono\',monospace">' + kg(S.lifts[id].w) + ' kg</span>' +
-      '<button class="sq sm" aria-label="1 kg more ' + LIFTS[id].n + '" data-act="sw+" data-arg="' + id + '">+</button></div>';
-  }).join('');
+  var I = function (p) { return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
+  var ic = {
+    theme: I('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'), fx: I('<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>'),
+    reps: I('<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>'), tone: I('<path d="M4 5h16v11H8l-4 4z"/>'), kg: I('<path d="M4 20l4-12h8l4 12zM9 8a3 3 0 1 1 6 0"/>'),
+    cloud: cloudIco(20).replace(/<svg[^>]*>/, '').replace('</svg>', ''), tour: I('<circle cx="12" cy="12" r="9"/><path d="M10 9l5 3-5 3z"/>'), lock: I('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
+    redo: I('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'), demo: I('<path d="M4 4h16v16H4zM4 10h16M10 4v16"/>'), trash: I('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'), dev: I('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>')
+  };
+  if (ic.cloud.indexOf('<path') === 0) ic.cloud = I(ic.cloud);
+  var chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  var row = function (icon, label, right, act, arg, extra) { return '<' + (act ? 'button' : 'div') + ' class="srow' + (extra || '') + '"' + (act ? ' data-act="' + act + '"' + (arg ? ' data-arg="' + arg + '"' : '') : '') + '><span class="sic">' + icon + '</span><span class="slb">' + label + '</span><span class="srt">' + right + '</span></' + (act ? 'button' : 'div') + '>'; };
+  var tog = function (on) { return '<span class="tgl' + (on ? ' on' : '') + '" aria-hidden="true"><i></i></span>'; };
+  var seg = function (opts, cur, act) { return '<span class="sseg">' + opts.map(function (o) { return '<button class="' + (cur === o[0] ? 'on' : '') + '" data-act="' + act + '" data-arg="' + o[0] + '" aria-pressed="' + (cur === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</span>'; };
+  var grp = function (title, rows) { return '<div class="sgh">' + title + '</div><div class="sgrp">' + rows + '</div>'; };
+  var lw = showWeights ? progIds().map(function (id) {
+    return '<div class="srow sub"><span class="slb">' + esc(LIFTS[id].n) + '</span><span class="srt"><button class="sq xs" aria-label="1 kg less ' + esc(LIFTS[id].n) + '" data-act="sw-" data-arg="' + id + '">−</button>' +
+      '<span style="min-width:58px;text-align:center;font:500 14px \'Geist Mono\',monospace">' + kg(S.lifts[id].w) + ' kg</span><button class="sq xs" aria-label="1 kg more ' + esc(LIFTS[id].n) + '" data-act="sw+" data-arg="' + id + '">+</button></span></div>';
+  }).join('') : '';
   var reset = confirmReset
-    ? '<div class="bx" style="padding:12px;margin-top:8px"><div style="font-size:15px;margin-bottom:10px">Erase every workout and all your aura? This can’t be undone.</div><div style="display:flex;gap:8px"><button class="ch" data-act="reset-no">Cancel</button><button class="ch on" data-act="reset-yes">Erase it all</button></div></div>'
-    : (inWork ? '' : '<button class="ch" style="width:100%" data-act="setup">Redo setup questions</button>') + '<div style="display:flex;gap:8px;margin-top:8px"><button class="ch" data-act="demo">Load demo data</button><button class="ch" data-act="reset">Reset everything</button></div>';
+    ? '<div class="srow" style="flex-wrap:wrap;gap:10px;padding:14px 16px"><span style="flex:1 1 100%;font-size:15px">Erase every workout and all your aura? This can’t be undone.</span><button class="ch" data-act="reset-no">Cancel</button><button class="ch on" data-act="reset-yes">Erase it all</button></div>'
+    : row(ic.trash, '<span style="color:var(--redt)">Reset everything</span>', chev, 'reset');
+  var hero = '<div class="shero"><button class="shav" data-act="photo" aria-label="' + (S.photo ? 'Change your photo' : 'Add your photo') + '">' + (S.photo ? '<img src="' + S.photo + '" alt="">' : (S.name ? '<span class="dp" style="font-size:30px">' + esc(S.name.charAt(0)) + '</span>' : crown(30))) + '</button>' +
+    '<div style="flex:1;min-width:0"><input class="inp shnm" id="in-name" data-in="name" maxlength="24" autocomplete="off" placeholder="Your name" aria-label="Your name" value="' + esc(nameV) + '">' +
+    '<div style="display:flex;gap:12px;margin-top:6px"><button class="lk lb fg" style="margin:0" data-act="photo">' + (S.photo ? 'Change photo' : 'Add photo') + '</button>' + (S.photo ? '<button class="lk lb" style="margin:0" data-act="photo-x">Remove</button>' : '') + '</div></div>' +
+    '<div class="shrk"><div class="dp rd" style="font-size:22px">' + fmt(S.aura) + '</div><div class="lb">' + rank(S.aura).cur.n + '</div></div></div>';
   var main = '<div class="scr"><div class="pad" style="padding-top:12px"><div style="display:flex;justify-content:space-between;align-items:center"><button ' + BACK + ' data-act="back">‹ ' + (inWork ? 'Back to workout' : 'Back') + '</button>' + logo(20) + '</div>' +
-    '<h1 class="h1" style="margin-top:6px">Settings</h1>' +
-    h('Profile') + '<div style="display:flex;align-items:center;gap:14px"><div style="width:64px;height:64px;border-radius:50%;overflow:hidden;border:2px solid var(--red);display:flex;align-items:center;justify-content:center;background:var(--card);flex:none">' + (S.photo ? '<img src="' + S.photo + '" alt="" style="width:100%;height:100%;object-fit:cover">' : crown(34)) + '</div>' +
-    '<div style="display:flex;gap:8px;flex:1"><button class="ch" data-act="photo">' + (S.photo ? 'Change photo' : 'Add photo') + '</button>' + (S.photo ? '<button class="ch" data-act="photo-x">Remove</button>' : '') + '</div></div>' +
-    '<label class="lb" for="in-name" style="display:block;margin:14px 0 6px">Name</label><input class="inp" id="in-name" data-in="name" maxlength="24" autocomplete="off" placeholder="What should the coach call you?" value="' + esc(nameV) + '">' +
-    h('Appearance') + '<div style="display:flex;gap:8px" role="group" aria-label="Appearance">' +
-    [['dark', '☾ Dark'], ['light', '◆ Light'], ['auto', 'Match device']].map(function (o) { return '<button class="ch' + (S.theme === o[0] ? ' on' : '') + '" data-act="theme" data-arg="' + o[0] + '" aria-pressed="' + (S.theme === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
-    '<div class="lb" style="margin:16px 0 8px">Effects</div><div style="display:flex;gap:8px" role="group" aria-label="Effects">' +
-    [['light', 'Light · smoothest'], ['full', 'Full · sparks']].map(function (o) { var on = (S.fx || 'light') === o[0]; return '<button class="ch' + (on ? ' on' : '') + '" data-act="fxset" data-arg="' + o[0] + '" aria-pressed="' + on + '">' + o[1] + '</button>'; }).join('') + '</div>' +
-    '<p class="mu" style="margin:8px 0 0;font-size:13px;line-height:1.4">Light turns off the floating embers, sparks and moving stripes. Pick it if the app feels slow.</p>' +
-    h('Workout') + '<div class="bx" style="padding:14px 16px;display:flex;align-items:center;gap:12px"><div style="flex:1"><div style="font:600 15px Geist,sans-serif">Reps per set</div><div class="mu" style="font-size:13px;margin-top:2px;line-height:1.4">Every built-in lift. Your own exercises keep their own reps.</div></div>' +
-    '<button class="sq sm" aria-label="Fewer reps per set" data-act="reps-">−</button><span class="dp" style="min-width:34px;text-align:center;font-size:30px">' + (S.reps || 4) + '</span><button class="sq sm" aria-label="More reps per set" data-act="reps+">+</button></div>' +
-    '<div class="lb" style="margin:16px 0 2px">Next weights · ±1 kg</div>' + lw +
-    h('Account & sync') + '<div class="dc" style="margin-top:0"><div style="display:flex;align-items:center;gap:10px"><span class="rd" style="display:flex">' + cloudIco(22) + '</span><span style="flex:1;font:600 16px Geist,sans-serif">Cloud sync</span><span class="bd">Coming soon</span></div>' +
-    '<p class="mu" style="margin:10px 0 0;font-size:14px;line-height:1.45">Right now everything is saved on this device. With cloud sync on, your workouts, PRs and photo back up live and follow you to any phone.</p>' +
-    '<div class="row" style="margin-top:12px;min-height:44px"><span style="flex:1;font-size:14px">This device</span><span class="lb fg">Saved · ' + savedAt() + '</span></div>' +
-    '<div class="row" style="min-height:44px"><span style="flex:1;font-size:14px">Cloud</span><span class="lb">Not connected</span></div>' +
-    '<button class="ch dis" style="width:100%;margin-top:8px" aria-disabled="true" tabindex="-1">Sign in to sync</button></div>' +
-    h('Help') + '<button class="ch" style="width:100%" data-act="tour">Replay the app tour</button>' +
-    '<a class="ch" style="width:100%;margin-top:8px;display:flex;align-items:center;justify-content:center;text-decoration:none" href="' + PRIVACY_URL + '" target="_blank" rel="noopener">Privacy policy ↗</a>' +
-    h('Data') + '<p class="mu" style="margin:0 0 8px;font-size:14px;line-height:1.45">' + (S.demo ? 'You’re looking at demo data. ' : '') + 'Clearing your browser’s data erases it until cloud sync is on.</p>' + reset + '</div></div>';
+    '<h1 class="h1" style="margin-top:6px">Settings</h1>' + hero +
+    grp('Look &amp; feel',
+      row(ic.theme, 'Theme', seg([['dark', 'Dark'], ['light', 'Light'], ['auto', 'Auto']], S.theme, 'theme')) +
+      row(ic.fx, 'Sparks &amp; embers<small>Off is smoothest on older phones</small>', tog(S.fx === 'full'), 'fxset', S.fx === 'full' ? 'light' : 'full')) +
+    grp('Workout',
+      row(ic.reps, 'Reps per set', '<button class="sq xs" aria-label="Fewer reps per set" data-act="reps-">−</button><span class="dp" style="min-width:30px;text-align:center;font-size:22px">' + (S.reps || 4) + '</span><button class="sq xs" aria-label="More reps per set" data-act="reps+">+</button>') +
+      row(ic.tone, 'Coach tone<small>' + (savage() ? 'Savage: roasts you when you slack' : 'Kind: no swearing, no roasting') + '</small>', seg([['savage', 'Savage'], ['kind', 'Kind']], savage() ? 'savage' : 'kind', 'tone')) +
+      row(ic.kg, 'Next weights<small>Fine-tune any lift by 1 kg</small>', '<span class="srv">' + progIds().length + ' lifts</span>' + (showWeights ? '<span style="display:flex;transform:rotate(90deg)">' + chev + '</span>' : chev), 'weights') + lw) +
+    grp('Account &amp; sync',
+      row(ic.dev, 'Saved on this device', '<span class="srv">' + savedAt() + '</span>') +
+      row(ic.cloud, 'Cloud sync<small>Back up and use Aura on any phone</small>', '<span class="bd">Soon</span>', null, null, ' dim')) +
+    grp('Help',
+      row(ic.tour, 'Replay the app tour', chev, 'tour') +
+      '<a class="srow" href="' + PRIVACY_URL + '" target="_blank" rel="noopener"><span class="sic">' + ic.lock + '</span><span class="slb">Privacy policy</span><span class="srt">↗</span></a>') +
+    grp('Data',
+      (inWork ? '' : row(ic.redo, 'Redo setup questions', chev, 'setup')) +
+      row(ic.demo, 'Load demo data', chev, 'demo') + reset) +
+    '<p class="mu" style="margin:12px 4px 0;font-size:13px;line-height:1.45">' + (S.demo ? 'You’re looking at demo data. ' : '') + 'Clearing your browser’s data erases everything until cloud sync is on.</p>' +
+    '<div class="mu" style="text-align:center;margin-top:18px;font:500 11px \'Geist Mono\',monospace;letter-spacing:.1em">AURA · VERSION 0.9.10</div></div></div>';
   return { main: main, bottom: '' };
 }
 /* ---------- Sheets: type a weight, skip rest, finish early ---------- */
@@ -1451,18 +1508,21 @@ function renderSheet() {
       two('wback', 'Go back', 'wconfirm', 'Yes, change it');
   } else if (sh.type === 'skip') {
     var left = Math.max(0, Math.ceil((wk.restEnd - Date.now()) / 1000));
-    body = '<div class="lb rd">Skip rest</div><div class="dp" style="font-size:30px;margin-top:6px;line-height:1.05;transform:skewX(-8deg);transform-origin:left bottom">Are you sure you want to skip your rest?</div>' +
+    if (!sh.line) sh.line = savage() ? roast(['Skip rest? Bold. Don’t cry when the next set folds you.', 'Rest is for the weak? Fine. Let’s see if your reps agree.', 'Skipping rest like you’re built different. Are you though?']) : 'Are you sure you want to skip your rest?';
+    body = '<div class="lb rd">Skip rest</div><div class="dp" style="font-size:30px;margin-top:6px;line-height:1.05;transform:skewX(-8deg);transform-origin:left bottom">' + sh.line + '</div>' +
       '<p class="mu" style="margin:12px 0 0;font-size:15px;line-height:1.45">You have ' + clock(left) + ' left. Resting is what lets you hit all your reps on the next set.</p>' +
-      two('shclose', 'Keep resting', 'skipyes', 'Yes, skip it');
+      two('shclose', savage() ? 'Fine, I’ll rest' : 'Keep resting', 'skipyes', savage() ? 'Skip it' : 'Yes, skip it');
   } else if (sh.type === 'plan') {
     var dd = DAYS[wk.di];
     body = '<div style="display:flex;justify-content:space-between;align-items:baseline"><div class="lb">Today’s workout · ' + dd.n + '</div><div class="lb rd">' + wk.logged.length + ' of ' + dd.lifts.length + ' done</div></div>' +
       '<div style="margin-top:10px">' + checklist(true) + '</div>' +
       '<button class="btn" style="margin-top:16px;height:50px;font-size:18px" data-act="shclose">Back to my set</button>';
   } else if (sh.type === 'finish') {
-    body = '<div class="lb rd">Finish early</div><div class="dp" style="font-size:30px;margin-top:6px;line-height:1.05;transform:skewX(-8deg);transform-origin:left bottom">Finish your workout now?</div>' +
-      '<p class="mu" style="margin:12px 0 0;font-size:15px;line-height:1.45">Everything you’ve logged is saved and counts. Exercises you haven’t started are skipped today.</p>' +
-      two('shclose', 'Keep going', 'finishnow', 'Yes, finish');
+    if (!sh.line) sh.line = savage() ? 'Are you too fucking weak to continue?' : 'Finish your workout now?';
+    var leftN = wk ? DAYS[wk.di].lifts.length - wk.logged.length - (wk.phase === 'summary' ? 0 : 0) : 0;
+    body = '<div class="lb rd">Finish early</div><div class="dp" style="font-size:30px;margin-top:6px;line-height:1.05;transform:skewX(-8deg);transform-origin:left bottom">' + sh.line + '</div>' +
+      '<p class="mu" style="margin:12px 0 0;font-size:15px;line-height:1.45">' + (leftN > 0 ? leftN + ' exercise' + (leftN > 1 ? 's' : '') + ' left. ' : '') + 'Everything you’ve logged is saved and counts.</p>' +
+      two('shclose', savage() ? 'Keep going' : 'Keep going', 'finishnow', savage() ? 'Yes, I’m weak' : 'Yes, finish');
   }
   host.innerHTML = '<div class="shbg" data-act="shclose"></div><div class="sh" role="dialog" aria-modal="true"><div class="grab"></div>' + body + '</div>';
 }
@@ -1556,8 +1616,10 @@ function viewQuick() {
   var day = DAYS[ql.di];
   var cards = ql.rows.map(function (r, i) {
     var L = LIFTS[r.id], off = r.st === 'skip';
-    return '<div class="bx qc' + (off ? ' off' : '') + '"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><div style="font:600 16px Geist,sans-serif">' + esc(L.n) + '</div><div class="lb">' + L.sets + ' sets × ' + L.reps + '</div></div>' +
+    return '<div class="bx qc' + (off ? ' off' : '') + '"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><div style="font:600 16px Geist,sans-serif">' + esc(L.n) + '</div><div class="lb">' + r.sets + ' × ' + r.reps + '</div></div>' +
       '<div style="display:flex;align-items:center;gap:10px;margin-top:10px"><button class="sq sm" data-act="qw" data-arg="' + i + ':-1" aria-label="1 kilo less">−</button><div class="dp" style="flex:1;text-align:center;font-size:34px">' + kg(r.w) + '<span style="font-size:18px"> kg</span></div><button class="sq sm" data-act="qw" data-arg="' + i + ':1" aria-label="1 kilo more">+</button></div>' +
+      '<div class="qsr"><span class="lb">Sets</span><button class="sq xs" data-act="qn" data-arg="' + i + ':sets:-1" aria-label="One set less">−</button><span class="dp qv">' + r.sets + '</span><button class="sq xs" data-act="qn" data-arg="' + i + ':sets:1" aria-label="One more set">+</button>' +
+      '<span class="lb" style="margin-left:auto">Reps</span><button class="sq xs" data-act="qn" data-arg="' + i + ':reps:-1" aria-label="One rep less">−</button><span class="dp qv">' + r.reps + '</span><button class="sq xs" data-act="qn" data-arg="' + i + ':reps:1" aria-label="One more rep">+</button></div>' +
       '<div style="display:flex;gap:6px;margin-top:10px" role="group" aria-label="How it went">' + [['hit', 'Hit all ✓'], ['miss', 'Missed'], ['skip', 'Skipped']].map(function (o) { var on = r.st === o[0]; return '<button class="ch qo' + (on ? ' on' : '') + '" data-act="qs" data-arg="' + i + ':' + o[0] + '" aria-pressed="' + on + '">' + o[1] + '</button>'; }).join('') + '</div></div>';
   }).join('');
   var n = ql.rows.filter(function (r) { return r.st !== 'skip'; }).length;
@@ -2005,13 +2067,15 @@ document.addEventListener('pointerdown', function (e) { lastTap = { x: e.clientX
 function go(s) { screen = s; render(true); }
 var ACTS = {
   goToday: function () { go('today'); },
-  quick: function () { if (wk) return; ql = { di: S.nextDay, rows: DAYS[S.nextDay].lifts.map(function (id) { return { id: id, w: S.lifts[id].w, st: 'hit' }; }) }; go('quick'); },
+  quick: function () { if (wk) return; ql = { di: S.nextDay, rows: DAYS[S.nextDay].lifts.map(function (id) { return { id: id, w: S.lifts[id].w, st: 'hit', sets: LIFTS[id].sets, reps: LIFTS[id].reps }; }) }; go('quick'); },
+  qn: function (a) { var k = a.split(':'), r = ql.rows[+k[0]]; if (k[1] === 'sets') r.sets = Math.max(1, Math.min(10, r.sets + Number(k[2]))); else r.reps = Math.max(1, Math.min(50, r.reps + Number(k[2]))); render(); },
   qw: function (a) { var k = a.split(':'), r = ql.rows[+k[0]]; r.w = Math.max(0, r2(r.w + Number(k[1]))); render(); },
   qs: function (a) { var k = a.split(':'); ql.rows[+k[0]].st = k[1]; render(); },
   qsave: function () {
     var logged = ql.rows.filter(function (r) { return r.st !== 'skip'; }).map(function (r) {
       var L = LIFTS[r.id], sets = [];
-      for (var k = 0; k < L.sets; k++) sets.push({ w: r.w, r: r.st === 'miss' && k === L.sets - 1 ? Math.max(1, L.reps - 1) : L.reps });
+      var ns = r.sets || L.sets, nr = r.reps || L.reps;
+      for (var k = 0; k < ns; k++) sets.push({ w: r.w, r: r.st === 'miss' && k === ns - 1 ? Math.max(1, nr - 1) : nr });
       return { id: r.id, sets: sets };
     });
     if (!logged.length) return;
@@ -2091,6 +2155,8 @@ var ACTS = {
   'end-yes': function () { wk = null; unlock(); go('today'); renderPip(); },
   sel: function (a) { selLift = a; render(); },
   theme: function (a) { S.theme = a; save(); applyTheme(); render(); },
+  weights: function () { showWeights = !showWeights; render(); },
+  tone: function (a) { S.tone = a; save(); render(); },
   fxset: function (a) { S.fx = a; save(); embers(); render(); },
   flip: function () { flipTheme(); },
   copyw: function () {
