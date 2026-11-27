@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Android 7 to 11: the window background doubles as the startup screen (black + crown). -->
     <style name="Theme.Aura" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/onyx</item>
+        <item name="android:windowBackground">@drawable/launch_bg</item>
         <item name="android:statusBarColor">@color/onyx</item>
         <item name="android:navigationBarColor">@color/onyx</item>
         <item name="android:colorAccent">@color/aura_red</item>

@@ -1,12 +1,19 @@
 package app.aura.prtracker;
 
 import android.app.Activity;
+import android.app.PictureInPictureParams;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.Configuration;
+import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.util.Rational;
+import android.view.View;
+import android.view.ViewTreeObserver;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
@@ -25,6 +32,10 @@ public class MainActivity extends Activity {
     private static final int PICK_PHOTO = 7;
     private WebView web;
     private ValueCallback<Uri[]> pendingPhoto;
+    /** False until the web app has loaded. Until then the black startup screen with the crown stays up. */
+    private boolean ready = false;
+    /** True during a workout: leaving the app shrinks Aura into a floating window instead of hiding it. */
+    private boolean autoPip = false;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -32,6 +43,19 @@ public class MainActivity extends Activity {
         web = new WebView(this);
         web.setBackgroundColor(0xFF0D0D0D);
         setContentView(web);
+
+        // Keep the startup screen (crown on black) up until Aura has loaded, so it never flashes an empty frame.
+        // Aura then picks up the same crown in the same spot and animates it away.
+        final View content = findViewById(android.R.id.content);
+        content.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+            @Override
+            public boolean onPreDraw() {
+                if (!ready) return false;
+                content.getViewTreeObserver().removeOnPreDrawListener(this);
+                return true;
+            }
+        });
+        content.postDelayed(this::markReady, 2500); // safety net: never hold the splash longer than this
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -53,6 +77,11 @@ public class MainActivity extends Activity {
                     return true;
                 }
                 return false;
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                markReady();
             }
         });
 
@@ -77,6 +106,14 @@ public class MainActivity extends Activity {
 
         if (state != null) web.restoreState(state);
         else web.loadUrl("file:///android_asset/index.html");
+    }
+
+    private void markReady() {
+        if (ready) return;
+        ready = true;
+        getWindow().setBackgroundDrawable(new ColorDrawable(0xFF0D0D0D));
+        View content = findViewById(android.R.id.content);
+        if (content != null) content.invalidate();
     }
 
     @Override
@@ -104,9 +141,31 @@ public class MainActivity extends Activity {
         });
     }
 
+    /** Shrink Aura into Android's floating picture-in-picture window (Android 8+). */
+    private void enterPip() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
+        try {
+            enterPictureInPictureMode(new PictureInPictureParams.Builder().setAspectRatio(new Rational(3, 4)).build());
+        } catch (Exception ignored) { }
+    }
+
+    @Override
+    protected void onUserLeaveHint() {
+        super.onUserLeaveHint();
+        if (autoPip) enterPip(); // pressed Home mid-workout: keep the timer floating on screen
+    }
+
+    @Override
+    public void onPictureInPictureModeChanged(boolean inPip, Configuration config) {
+        super.onPictureInPictureModeChanged(inPip, config);
+        web.evaluateJavascript("window.auraPip && window.auraPip(" + inPip + ")", null);
+    }
+
     @Override
     protected void onPause() {
         super.onPause();
+        // In the floating window the app is "paused" but still on screen: keep the timer running.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && isInPictureInPictureMode()) return;
         web.onPause();
     }
 
@@ -124,6 +183,19 @@ public class MainActivity extends Activity {
                 if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                 else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             });
+        }
+
+        /** Opens the floating window. Returns false on phones older than Android 8. */
+        @JavascriptInterface
+        public boolean pip() {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false;
+            runOnUiThread(MainActivity.this::enterPip);
+            return true;
+        }
+
+        @JavascriptInterface
+        public void autoPip(boolean on) {
+            autoPip = on;
         }
 
         @JavascriptInterface

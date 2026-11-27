@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ draws its own startup screen. Without these lines it shows the launcher icon on a plain
+         icon background (the "box"). Here it shows only the crown on black, the same frame the app opens on. -->
+    <style name="Theme.Aura" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/onyx</item>
+        <item name="android:statusBarColor">@color/onyx</item>
+        <item name="android:navigationBarColor">@color/onyx</item>
+        <item name="android:colorAccent">@color/aura_red</item>
+        <item name="android:windowSplashScreenBackground">@color/onyx</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_crown</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/onyx</item>
+    </style>
+</resources>

@@ -17,7 +17,7 @@ Most workout apps are logbooks: they record what you did. Aura is a coach. After
 - **Missed reps** → hold the weight.
 - **Missed twice in a row** → drop 10% and build back up.
 
-You earn **aura** by lifting: +100 for finishing a workout, +100 for each new PR, +20 when every set is clean. Aura never drops, so a missed day never costs you anything.
+You earn **aura** by lifting: +10 for finishing a workout, +5 for each new PR, +3 when every set is clean. Ranks: Fresh, Rising (100), Menace (300), Beast (600), Legend (1,000). Aura never drops, so a missed day never costs you anything.
 
 ## Features
 

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ splash icon: the Aura crown on its own, no box. 150dp wide, inside the 192dp safe circle. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp" android:height="288dp"
+    android:viewportWidth="288" android:viewportHeight="288">
+    <group android:scaleX="0.31579" android:scaleY="0.31579" android:translateX="144.00" android:translateY="100.11">
+        <path android:fillColor="#EBE1DB" android:fillType="evenOdd" android:pathData="M0 0L74 139L106 158L237.5 87L164 278Q83 239.5 0 227Q-83 239.5 -164 278L-237.5 87L-106 158L-74 139ZM0 84L30 142L0 200L-30 142Z" />
+        <path android:fillColor="#F7020A" android:pathData="M0 102L20 142L0 182L-20 142Z" />
+    </group>
+</vector>

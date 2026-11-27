@@ -1,5 +1,45 @@
 # Changelog
 
+## 0.9.8 · Aura on a small scale (November 2026)
+
+- Aura points: +10 per workout, +5 per PR, +3 when every rep is hit (was 100 / 100 / 20). Ranks: Fresh 0, Rising 100, Menace 300, Beast 600, Legend 1,000.
+- Existing saves are recounted on the new scale automatically (auraV 2).
+- Tour: removed the white tap marker and the "Tap the highlighted spot" line.
+
+## 0.9.7 · Cleaner summary and set card (November 2026)
+
+- Exercise summary: no set pills at the top; order is now exercise title, What you did (big set tiles), Up next, and Your PR at the very bottom.
+- Set card says "You're logging set N of 3" in red. "kg · tap to type" is now a small "kg" with a pencil; "reps · target 4" is now "reps" plus a tiny "goal 4".
+- You: photo back at the very top, then your PRs; the day-by-day chart is back at the bottom with a one-line explanation.
+
+## 0.9.6 · PR trophy wall, bigger set summary (November 2026)
+
+- You: "Your PRs" is now the first thing on the page: the latest PR as a big card, every other lift as a tile with how much stronger you got. Weight lifted is now two simple bars (this month vs last) with a plain sentence. Nothing removed yet.
+- Today: the target card is at the very top; the day title and coach line sit under it. Lift names in the coach line are tappable.
+- Exercise summary shows each set as a big tile (weight × reps, all reps or how many short) plus total reps and kg. Workout complete lists every lift set by set.
+- Log set is back to the chip that flies into its pill, now in sequence: chip lands, pill says "Set N recorded", then rest slides in.
+- No scrollbars anywhere in the app, including during the startup screen.
+
+## 0.9.5 · Today redesign, log moment, floating window (November 2026)
+
+- Today: a coach line on top (doing great / PRs on the line / welcome back), the Start button moved inside the target card, and goal cards for the week (workouts done) and month (lifts moved up). The big bottom button is gone.
+- Logging a set plays a short stamp: weight × reps slams in (crown + "New PR" when it is one), then flies into its set pill. The rest ring draws itself in; the next set rises in after rest.
+- Pop-out button now works on Android: Aura shrinks into a real floating window with a live rest timer. Pressing Home mid-workout does the same automatically.
+- Tour is tap-to-advance: you tap every highlighted spot yourself; a pulsing marker shows where.
+- Startup lasts about 2 seconds with the wordmark under the crown. "Get ready" is faster (1.8 s).
+
+## 0.9.4 · Real-app startup and a tour that shows you (November 2026)
+
+- Android startup: the system splash now shows only the crown on black (no icon box). The app holds it until it has loaded, then picks up the same crown, pops the gem and fades into Today.
+- Home screen icon is now an adaptive icon, so Android shapes it itself (no frame around the logo).
+- Tour presses its own buttons: a finger glides to the button, presses it, and the practice workout runs by itself. You can still tap first.
+- Today's reveal waits for the startup animation instead of playing underneath it.
+
+## 0.9.3 · Opening reveal and Quick log (November 2026)
+
+- Opening the app plays a staged reveal on Today: your PR punches in first (or the weight, if no PR yet), the weight counts up, then reps, then everything else cascades in. Replays after 20+ minutes in the background, not on tab switches.
+- Quick log: "Trained already? Quick log" under Start workout. Set each lift's weight and mark Hit all, Missed or Skipped; it saves through the same engine as a full workout.
+
 ## 0.9.2 · Calmer and slower (November 2026)
 
 - Removed the red glow blobs behind screens and the halo around the rest ring.

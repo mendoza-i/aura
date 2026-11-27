@@ -107,10 +107,15 @@ A tiny native Android project: a full-screen black window that runs `app/index.h
 | `app/build.gradle` | **The app's ID card**: package name `app.aura.prtracker` (never change it after publishing), minimum Android 7, target Android 15, version numbers (filled in by the workflow), and signing with your key |
 | `app/src/main/AndroidManifest.xml` | Permissions (internet, vibration), app name, icon, portrait only |
 | `app/src/main/java/app/aura/prtracker/MainActivity.java` | **The Android code**: opens the WebView, turns on saving, opens web links in the browser, adds the photo picker, back button, keep-awake and clipboard |
-| `app/src/main/res/values/themes.xml` | Black background and black status/navigation bars |
-| `app/src/main/res/values-v35/themes.xml` | Same, plus a line that stops Android 15 from drawing the app under the status bar |
+| `app/src/main/res/values/themes.xml` | Black status/navigation bars; on Android 7–11 the startup screen (black + crown) |
+| `app/src/main/res/values-v31/themes.xml` | Android 12+ startup screen: only the crown on black, no icon box |
+| `app/src/main/res/values-v35/themes.xml` | Same as v31, plus a line that stops Android 15 from drawing the app under the status bar |
+| `app/src/main/res/drawable/splash_crown.xml` | The crown as a vector, used by the startup screen |
+| `app/src/main/res/drawable/launch_bg.xml` | Black + crown, the startup screen for Android 7–11 |
+| `app/src/main/res/drawable/ic_launcher_fg.xml` | The crown for the home screen icon |
+| `app/src/main/res/mipmap-anydpi-v26/ic_launcher*.xml` | Adaptive home screen icon (Android shapes it itself) |
 | `app/src/main/res/values/strings.xml` | The app name shown under the icon: "Aura" |
-| `app/src/main/res/mipmap-*/ic_launcher*.png` | The launcher icon in five sizes (square and round) |
+| `app/src/main/res/mipmap-*/ic_launcher*.png` | Old-style launcher icon PNGs, only used on Android 7 |
 | `app/src/main/assets/README.txt` | Placeholder. The workflow copies `app/index.html` into this folder at build time, so you never copy it by hand. |
 
 ### `.github/workflows/android.yml` (Leave)

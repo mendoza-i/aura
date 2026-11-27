@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home screen icon foreground: the crown inside the 66dp safe zone of an adaptive icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.11368" android:scaleY="0.11368" android:translateX="54.00" android:translateY="38.20">
+        <path android:fillColor="#EBE1DB" android:fillType="evenOdd" android:pathData="M0 0L74 139L106 158L237.5 87L164 278Q83 239.5 0 227Q-83 239.5 -164 278L-237.5 87L-106 158L-74 139ZM0 84L30 142L0 200L-30 142Z" />
+        <path android:fillColor="#F7020A" android:pathData="M0 102L20 142L0 182L-20 142Z" />
+    </group>
+</vector>
