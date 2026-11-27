@@ -264,6 +264,17 @@ html.inpip .amb,html.inpip .toast,html.inpip #minihost,html.inpip #sheethost,htm
 .lgd{width:8px;height:8px;border-radius:50%;background:var(--red)}
 .unit{font:500 15px Geist,sans-serif;color:var(--mu);margin-left:6px;display:inline-flex;align-items:center;gap:4px}
 .tgt4{font:500 10px "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);opacity:.7;margin-top:2px}
+.skl{display:flex;align-items:center;gap:5px;margin-top:10px;font:500 12px Geist,sans-serif;color:var(--fg)}
+.rkb{height:12px;border-radius:6px;background:var(--line);margin-top:12px;overflow:hidden}.rkb i{display:block;height:12px;border-radius:6px;background:var(--red);transform-origin:left}
+.skc{border-color:var(--red)}
+.bdu{border-color:var(--red);animation:pop .6s cubic-bezier(.2,.9,.3,1.2) .9s both}
+.bdg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px;margin-top:14px}
+.bdi{display:flex;flex-direction:column;align-items:center;text-align:center}
+.bdi:not(.got){opacity:.55}
+.bdn{font:500 11px/1.25 Geist,sans-serif;margin-top:4px}
+.bdp{width:70%;height:4px;border-radius:2px;background:var(--line);margin-top:5px;overflow:hidden}.bdp i{display:block;height:4px;background:var(--mu);transform-origin:left}
+.lgr{display:flex;align-items:center;min-height:42px;padding:0 10px;border-top:1px solid var(--line)}
+.lgr.me{background:rgba(247,2,10,.1);border-radius:6px;border-top-color:transparent}
 .prc{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:15px;font:500 12px "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);white-space:nowrap}
 .prc.hot{background:var(--red);border-color:var(--red);color:var(--ink);animation:hot 1.3s ease-in-out infinite}
 .prc .logo{width:16px;height:auto}
@@ -468,7 +479,7 @@ function okLink(u) {
 
 /* ---------- State ---------- */
 function fresh() {
-  return { v: 1, auraV: 2, name: '', aura: 0, nextDay: 0, lifts: {}, history: [], links: { hype: '', pr: '' }, demo: false, theme: 'dark',
+  return { v: 1, auraV: 3, name: '', aura: 0, nextDay: 0, lifts: {}, history: [], links: { hype: '', pr: '' }, demo: false, theme: 'dark',
     program: clone(PRESETS.ppl), custom: {}, reps: 4, photo: '', setupV: 3, plan: { preset: 'ppl', days: [1, 3, 5], goal: 'both', exp: 'new', where: 'gym', scale: 1 }, onboarded: false };
 }
 function load() {
@@ -487,10 +498,14 @@ function load() {
         if (o.onboarded === undefined) o.onboarded = o.history.length > 0;
         if (o.setupV !== 3) o.onboarded = false;
         if (!o.reps) o.reps = 4;
-        if (o.auraV !== 2) {
+        if (o.auraV !== 3) {
           o.aura = 0;
-          o.history.forEach(function (h) { h.earned = PTS.finish + (h.prs || []).length * PTS.pr + (h.clean ? PTS.clean : 0); o.aura += h.earned; });
-          o.auraV = 2;
+          o.history.forEach(function (h, i) {
+            var prDay = {}; h.again = false;
+            o.history.slice(0, i).forEach(function (p) { if (sameDay(p.ts, h.ts)) { h.again = true; (p.prs || []).forEach(function (id) { prDay[id] = 1; }); } });
+            h.earned = (h.again ? 0 : PTS.finish + (h.clean ? PTS.clean : 0)) + (h.prs || []).filter(function (id) { return !prDay[id]; }).length * PTS.pr; o.aura += h.earned;
+          });
+          o.auraV = 3;
         }
         Object.keys(o.lifts).forEach(function (id) { if (o.lifts[id] && o.lifts[id].prManual) delete o.lifts[id].prManual; });
         return o;
@@ -597,6 +612,7 @@ function rank(aura) {
   var pct = next ? Math.min(100, Math.max(0, (aura - cur.at) / (next.at - cur.at) * 100)) : 100;
   return { cur: cur, next: next, pct: pct, toNext: next ? next.at - aura : 0 };
 }
+function sameDay(a, b) { var x = new Date(a), y = new Date(b); return x.getFullYear() === y.getFullYear() && x.getMonth() === y.getMonth() && x.getDate() === y.getDate(); }
 function applyWorkout(st, di, logged, ts) {
   var prs = [], clean = true;
   logged.forEach(function (l) {
@@ -616,8 +632,12 @@ function applyWorkout(st, di, logged, ts) {
       else { ls.w = maxW; ls.last = 'hold'; }
     }
   });
-  var earned = PTS.finish + prs.length * PTS.pr + (clean ? PTS.clean : 0);
-  var entry = { id: ts, ts: ts, day: di, dn: DAYS[di].n, earned: earned, prs: prs, clean: clean, lifts: logged };
+  /* Fair points: a second workout on the same day still banks its PRs, but not the finish and clean points again. */
+  var again = false, prDay = {};
+  st.history.forEach(function (h) { if (sameDay(h.ts, ts)) { again = true; (h.prs || []).forEach(function (id) { prDay[id] = 1; }); } });
+  var paid = prs.filter(function (id) { return !prDay[id]; }); /* each lift's PR pays once per day */
+  var earned = (again ? 0 : PTS.finish + (clean ? PTS.clean : 0)) + paid.length * PTS.pr;
+  var entry = { id: ts, ts: ts, day: di, dn: DAYS[di].n, earned: earned, prs: prs, paid: paid, clean: clean, again: again, lifts: logged };
   st.history.push(entry);
   st.aura += earned;
   st.nextDay = (di + 1) % DAYS.length;
@@ -765,12 +785,71 @@ function endRest(auto) {
   if (auto) { beep(); buzz([200, 100, 200]); }
 }
 function finishWorkout() { finishLogged(wk.di, wk.logged, false); }
+/* ---------- Game layer: weekly streak, trophies, weekly league ---------- */
+function wkOf(ts) { return weekStart(new Date(ts)); }
+function prevWk(t) { var d = new Date(t); d.setDate(d.getDate() - 7); return d.getTime(); }
+/* Weekly streak (like Hevy): weeks in a row with at least one workout. This week counts once you train. */
+function streakInfo() {
+  var weeks = {}; S.history.forEach(function (h) { weeks[wkOf(h.ts)] = 1; });
+  var cur = weekStart(new Date()), on = !!weeks[cur], w = on ? cur : prevWk(cur), n = 0;
+  while (weeks[w]) { n++; w = prevWk(w); }
+  var keys = Object.keys(weeks).map(Number).sort(function (a, b) { return a - b; }), best = 0, run = 0, last = null;
+  keys.forEach(function (k) { run = last !== null && prevWk(k) === last ? run + 1 : 1; best = Math.max(best, run); last = k; });
+  return { n: n, thisWeek: on, best: best };
+}
+function flameIco(z) { return '<svg width="' + z + '" height="' + z + '" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--red)" d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>'; }
+/* Trophies: milestones, unlocked automatically from what you've done. */
+var BADGES = [
+  { id: 'w1', n: 'First workout', t: 'n', at: 1, g: '1' }, { id: 'w10', n: '10 workouts', t: 'n', at: 10, g: '10' }, { id: 'w25', n: '25 workouts', t: 'n', at: 25, g: '25' },
+  { id: 'w50', n: '50 workouts', t: 'n', at: 50, g: '50' }, { id: 'w100', n: '100 workouts', t: 'n', at: 100, g: '100' },
+  { id: 's4', n: '4-week streak', t: 'streak', at: 4, g: '4W' }, { id: 's12', n: '12-week streak', t: 'streak', at: 12, g: '12W' }, { id: 's26', n: 'Half-year streak', t: 'streak', at: 26, g: '26W' }, { id: 's52', n: 'Year-long streak', t: 'streak', at: 52, g: '52W' },
+  { id: 'p1', n: 'First PR', t: 'prs', at: 1, g: 'PR' }, { id: 'p10', n: '10 PRs', t: 'prs', at: 10, g: '10' }, { id: 'p50', n: '50 PRs', t: 'prs', at: 50, g: '50' }, { id: 'p100', n: '100 PRs', t: 'prs', at: 100, g: '100' },
+  { id: 'v1', n: '1 tonne lifted', t: 'vol', at: 1000, g: '1T' }, { id: 'v10', n: '10 tonnes lifted', t: 'vol', at: 10000, g: '10T' }, { id: 'v100', n: '100 tonnes lifted', t: 'vol', at: 100000, g: '100T' }
+];
+function badgeState() {
+  var st = stats(), sk = streakInfo(), val = { n: st.n, prs: st.prs, vol: st.vol, streak: sk.best };
+  return BADGES.map(function (b) { var v = val[b.t]; return { b: b, got: v >= b.at, v: Math.min(v, b.at) }; });
+}
+function badgeIco(b, got, z) {
+  z = z || 54;
+  return '<svg width="' + z + '" height="' + Math.round(z * 1.1) + '" viewBox="0 0 50 55" aria-hidden="true"><path d="M25 2l21 12v27L25 53 4 41V14z" fill="' + (got ? 'rgba(247,2,10,.14)' : 'none') + '" stroke="' + (got ? 'var(--red)' : 'var(--line)') + '" stroke-width="2.5"/>' +
+    '<text x="25" y="' + (b.g.length > 3 ? 33 : 35) + '" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="' + (b.g.length > 3 ? 14 : b.g.length > 2 ? 16 : 19) + '" fill="' + (got ? 'var(--fg)' : 'var(--mu)') + '">' + b.g + '</text></svg>';
+}
+/* Weekly league: this week against your own last 4 weeks. Real leagues with other lifters come with accounts. */
+function leagueInfo() {
+  var cur = weekStart(new Date()), rows = [], w = cur, names = ['This week', 'Last week', '2 weeks ago', '3 weeks ago', '4 weeks ago'];
+  for (var i = 0; i < 5; i++) { rows.push({ n: names[i], w: w, a: 0, me: i === 0 }); w = prevWk(w); }
+  S.history.forEach(function (h) { var k = wkOf(h.ts); rows.forEach(function (r) { if (r.w === k) r.a += h.earned || 0; }); });
+  var sorted = rows.slice().sort(function (a, b) { return b.a - a.a || (a.me ? -1 : b.me ? 1 : 0); });
+  var pos = sorted.indexOf(rows[0]) + 1, ahead = pos > 1 ? sorted[pos - 2] : null;
+  return { rows: sorted, pos: pos, me: rows[0].a, gap: ahead ? ahead.a - rows[0].a + 1 : 0, ahead: ahead };
+}
+function leagueCard() {
+  var L = leagueInfo();
+  var rows = L.rows.map(function (r, i) {
+    return '<div class="lgr' + (r.me ? ' me' : '') + '"><span class="dp" style="width:28px;font-size:20px">' + (i + 1) + '</span><span style="flex:1;font-size:15px' + (r.me ? ';font-weight:600' : '') + '">' + r.n + '</span><span class="dp" style="font-size:20px">' + r.a + '</span><span class="lb" style="margin-left:6px">aura</span></div>';
+  }).join('');
+  var line = L.pos === 1 ? (L.me ? 'You’re on top. This is your best week of the last five.' : 'Train this week to take the top spot.') : 'Earn ' + L.gap + ' more aura to pass ' + L.ahead.n.toLowerCase() + '.';
+  return '<div class="dc"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lb fg">Weekly league</span><span class="bd">#' + L.pos + ' of 5</span></div>' +
+    '<p style="margin:10px 0 0;font-size:15px;line-height:1.45">' + line + '</p><div style="margin-top:10px">' + rows + '</div>' +
+    '<p class="mu" style="margin:10px 0 0;font-size:12px;line-height:1.4">You vs your last 4 weeks. Leagues with other lifters arrive with accounts.</p></div>';
+}
+function trophyWall() {
+  var bs = badgeState(), got = bs.filter(function (x) { return x.got; }).length;
+  return '<div class="dc"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lb fg">Trophies</span><span class="bd' + (got ? '' : ' mu') + '">' + got + ' of ' + bs.length + '</span></div>' +
+    '<div class="bdg">' + bs.map(function (x) {
+      return '<div class="bdi' + (x.got ? ' got' : '') + '">' + badgeIco(x.b, x.got) + '<div class="bdn">' + x.b.n + '</div>' + (x.got ? '' : '<div class="bdp"><i style="transform:scaleX(' + (x.v / x.b.at).toFixed(3) + ')"></i></div>') + '</div>';
+    }).join('') + '</div></div>';
+}
 function finishLogged(di, logged, quick) {
   var before = S.aura, beforeRank = rank(before).cur.n;
+  var badgesBefore = badgeState().filter(function (x) { return x.got; }).map(function (x) { return x.b.id; });
+  var firstThisWeek = !S.history.some(function (h) { return wkOf(h.ts) === weekStart(new Date()); });
   var entry = applyWorkout(S, di, logged, Date.now());
   if (quick) entry.quick = true;
   save();
-  fin = { entry: entry, before: before, beforeRank: beforeRank, afterRank: rank(S.aura).cur.n, nextDay: S.nextDay };
+  var newBadges = badgeState().filter(function (x) { return x.got && badgesBefore.indexOf(x.b.id) < 0; }).map(function (x) { return x.b; });
+  fin = { entry: entry, before: before, beforeRank: beforeRank, afterRank: rank(S.aura).cur.n, nextDay: S.nextDay, badges: newBadges, streak: firstThisWeek ? streakInfo().n : 0 };
   wk = null; unlock(); slash();
   screen = 'done'; render(true);
 }
@@ -903,7 +982,7 @@ function viewToday() {
   var coach = '<div class="cch"><div class="lb rd"><i class="cdot"></i>' + cm[0] + '</div><p>' + cm[1] + '</p></div>';
   var segs = ''; for (var k = 0; k < G.wkGoal; k++) segs += '<i class="' + (k < G.wkDone ? 'on' : '') + '"></i>';
   var gl = '<div class="pad" style="padding-top:22px"><div class="lb" style="margin-bottom:10px">Your goals</div><div class="gl2">' +
-    '<div class="gcard"><div class="lb">This week</div><div class="dp" style="font-size:32px;margin-top:8px">' + Math.min(G.wkDone, 99) + '<span class="mu" style="font-size:18px"> / ' + G.wkGoal + '</span></div><div class="mu gsub">workouts done</div><div class="segs">' + segs + '</div></div>' +
+    '<div class="gcard"><div class="lb">This week</div><div class="dp" style="font-size:32px;margin-top:8px">' + Math.min(G.wkDone, 99) + '<span class="mu" style="font-size:18px"> / ' + G.wkGoal + '</span></div><div class="mu gsub">workouts done</div><div class="segs">' + segs + '</div>' + (function () { var k = streakInfo(); return '<div class="skl">' + flameIco(14) + (k.n ? k.n + '-week streak' + (k.thisWeek ? '' : ' · train to keep it') : 'Start a streak') + '</div>'; })() + '</div>' +
     '<div class="gcard"><div class="lb">' + G.month + '</div><div class="dp" style="font-size:32px;margin-top:8px">' + G.upN + '<span class="mu" style="font-size:18px"> / ' + G.upGoal + '</span></div><div class="mu gsub">lifts moved up</div><div class="gbar"><i style="transform:scaleX(' + (G.upGoal ? Math.min(1, G.upN / G.upGoal) : 0).toFixed(3) + ')"></i></div></div></div></div>';
   var cta = wk ? '<button class="btn tgo" data-act="expand">Back to workout</button>'
     : '<button class="btn tgo" data-act="start">Start ' + esc(day.n) + '<span class="tgs">' + day.lifts.length + ' lifts · ~' + day.lifts.length * 12 + ' min</span></button><button class="qlk" data-act="quick">Trained already? <b>Quick log</b></button>';
@@ -1068,6 +1147,23 @@ function viewExDone() {
     : '<button class="btn" data-act="finishnow">Finish workout</button><div class="mu" style="text-align:center;font-size:13px;margin-top:10px">That was your last exercise today.</div>') + '</div>';
   return { main: main, bottom: bottom };
 }
+function doneGame() {
+  var rk = rank(S.aura), rb = rank(fin.before), from = rb.cur.n === rk.cur.n ? rb.pct : 0;
+  var bar = '<div class="dc" style="margin:12px 20px 0"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="lb fg">Rank · ' + rk.cur.n + '</span><span class="lb">' + (rk.next ? rk.toNext + ' to ' + rk.next.n : 'Top rank') + '</span></div>' +
+    '<div class="rkb"><i id="rkFill" data-from="' + (from / 100).toFixed(3) + '" data-to="' + (rk.pct / 100).toFixed(3) + '" style="transform:scaleX(' + (from / 100).toFixed(3) + ')"></i></div>' +
+    '<div style="display:flex;justify-content:space-between;margin-top:6px"><span class="mu" style="font-size:12px">' + fmt(rk.cur.at) + '</span><span class="mu" style="font-size:12px">' + (rk.next ? fmt(rk.next.at) : '') + '</span></div></div>';
+  var sk = fin.streak ? '<div class="dc skc" style="margin:12px 20px 0;display:flex;align-items:center;gap:12px">' + flameIco(34) + '<div><div class="dp" style="font-size:26px">' + fin.streak + '-week streak</div><div class="mu" style="font-size:14px;margin-top:2px">' + (fin.streak === 1 ? 'Week one. Train once every week to keep it going.' : 'You’ve trained ' + fin.streak + ' weeks in a row. Keep it alive next week.') + '</div></div></div>' : '';
+  var bd = (fin.badges || []).map(function (b) { return '<div class="dc bdu" style="margin:12px 20px 0;display:flex;align-items:center;gap:14px">' + badgeIco(b, true, 50) + '<div><div class="lb rd">Trophy unlocked</div><div class="dp" style="font-size:24px;margin-top:4px">' + b.n + '</div></div></div>'; }).join('');
+  var L = leagueInfo();
+  var lg = '<div class="mu" style="margin:12px 20px 0;font-size:14px;line-height:1.45">Weekly league: you’re <b style="color:var(--fg)">#' + L.pos + ' of 5</b> against your last 4 weeks.' + (L.pos > 1 ? ' ' + L.gap + ' more aura passes ' + L.ahead.n.toLowerCase() + '.' : ' Best week of the five.') + '</div>';
+  return sk + bar + bd + lg;
+}
+function rankFill() {
+  var el = document.getElementById('rkFill'); if (!el) return;
+  var a = +el.getAttribute('data-from'), b = +el.getAttribute('data-to');
+  if (calm()) { el.style.transform = 'scaleX(' + b + ')'; return; }
+  setTimeout(function () { el.style.transition = 'transform 1.1s cubic-bezier(.2,.7,.2,1)'; el.style.transform = 'scaleX(' + b + ')'; }, 700);
+}
 function viewDone() {
   var e = fin.entry;
   var title = e.prs.length ? 'New PR' : 'Done.';
@@ -1077,11 +1173,11 @@ function viewDone() {
     var top = bestSet(pl.sets);
     sub = LIFTS[pid].n + ', ' + kg(top.w) + ' kg × ' + top.r + '. Your best set ever on this lift.' + (e.prs.length > 1 ? ' ' + (e.prs.length - 1) + ' more PR' + (e.prs.length > 2 ? 's' : '') + ' today.' : '');
   } else sub = 'Solid work. Every set is banked.';
-  var rows = '<div style="display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 16px"><span style="font-size:15px">Workout finished</span><span class="rd" style="font:500 14px \'Geist Mono\',monospace">+' + PTS.finish + '</span></div>';
+  var rows = '<div style="display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 16px"><span style="font-size:15px">Workout finished' + (e.again ? ' <span class="mu">· already earned today</span>' : '') + '</span><span class="rd" style="font:500 14px \'Geist Mono\',monospace">+' + (e.again ? 0 : PTS.finish) + '</span></div>';
   e.prs.forEach(function (pid) {
-    rows += '<div style="display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 16px;border-top:1px solid var(--line)"><span style="font-size:15px">New PR · ' + LIFTS[pid].n + '</span><span class="rd" style="font:500 14px \'Geist Mono\',monospace">+' + PTS.pr + '</span></div>';
+    rows += '<div style="display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 16px;border-top:1px solid var(--line)"><span style="font-size:15px">New PR · ' + LIFTS[pid].n + (e.paid && e.paid.indexOf(pid) < 0 ? ' <span class="mu">· already paid today</span>' : '') + '</span><span class="rd" style="font:500 14px \'Geist Mono\',monospace">+' + (e.paid && e.paid.indexOf(pid) < 0 ? 0 : PTS.pr) + '</span></div>';
   });
-  if (e.clean) rows += '<div style="display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 16px;border-top:1px solid var(--line)"><span style="font-size:15px">Every set clean</span><span class="rd" style="font:500 14px \'Geist Mono\',monospace">+' + PTS.clean + '</span></div>';
+  if (e.clean && !e.again) rows += '<div style="display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 16px;border-top:1px solid var(--line)"><span style="font-size:15px">Every set clean</span><span class="rd" style="font:500 14px \'Geist Mono\',monospace">+' + PTS.clean + '</span></div>';
   rows += '<div style="display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 16px;border-top:1px solid var(--fg)"><span class="lb fg">Total aura</span><span class="dp" style="font-size:22px"><span class="mu">' + fmt(fin.before) + ' →</span> ' + fmt(S.aura) + '</span></div>';
   var rankUp = fin.beforeRank !== fin.afterRank ? '<div class="bx pop" style="margin:12px 20px 0;padding:12px 16px;border-color:var(--red);position:relative;animation:pop .5s ease both"><span class="lb fg">Rank up</span> <span class="dp rd" style="font-size:24px;margin-left:8px">' + fin.afterRank + '</span></div>' : '';
   var next = e.lifts.map(function (l) {
@@ -1098,7 +1194,7 @@ function viewDone() {
       return '<div class="wkl' + (pr1 ? ' pr' : '') + '"><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;font:600 16px Geist,sans-serif">' + esc(Lx.n) + '</span>' + (pr1 ? '<span class="bd">' + crown(12) + '&nbsp;New PR</span>' : '') + '</div>' +
         '<div class="wks">' + l.sets.map(function (x) { return '<span class="dp">' + kg(x.w) + '<small> × ' + x.r + '</small></span>'; }).join('') + '</div></div>';
     }).join('') + '</div>' +
-    '<div class="bx" style="position:relative;margin:14px 20px 0;background:var(--bg)">' + rows + '</div>' + rankUp +
+    '<div class="bx" style="position:relative;margin:14px 20px 0;background:var(--bg)">' + rows + '</div>' + rankUp + doneGame() +
     '<div class="pad" style="padding-top:20px"><div class="lb" style="margin-bottom:6px">Next time</div>' + next + '</div></div>';
   var share = fin.text ? '<textarea class="inp" readonly aria-label="Your workout as text" style="height:120px;padding:10px 12px;font:500 13px/1.45 \'Geist Mono\',monospace;margin-bottom:10px;resize:none" onfocus="this.select()">' + esc(fin.text) + '</textarea>' : '';
   var bottom = '<div class="dock">' + share + '<button class="ch" style="width:100%;margin-bottom:10px;border-color:var(--red)" data-act="copyw">' + (fin.copied ? '✓ Copied · paste it in Messenger' : 'Copy workout to send') + '</button><button class="btn" data-act="goToday">Done</button><button class="lk lb fg" data-act="goGlow">See your glow-up ›</button></div>';
@@ -1290,8 +1386,10 @@ function viewYou() {
     '<div class="ss"><div><div class="dp" style="font-size:30px">' + fmt(st.n) + '</div><div class="lb" style="margin-top:4px">Workouts</div></div>' +
     '<div><div class="dp rd" style="font-size:30px">' + fmt(st.prs) + '</div><div class="lb" style="margin-top:4px">PRs</div></div>' +
     '<div><div class="dp" style="font-size:30px;white-space:nowrap">' + vfmt(st.vol) + '</div><div class="lb" style="margin-top:4px">Lifted</div></div></div>' +
+    (function () { var k = streakInfo(); return '<div class="skl" style="justify-content:center;margin-top:12px;font-size:14px">' + flameIco(16) + (k.n ? k.n + '-week streak · best ' + k.best : 'No streak yet · train this week to start one') + '</div>'; })() +
     '<div class="mu" style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;font-size:13px">' + cloudIco(15) + 'Saved on this device · ' + savedAt() + '</div>' +
     prWall() +
+    '<div style="margin-top:6px">' + trophyWall() + leagueCard() + '</div>' +
     '<div class="lb" style="margin:22px 0 0">Your stats</div>' + volCard() + prCard() + volCard(true) +
     '<div style="text-align:center"><button class="fuel" type="button" aria-disabled="true" tabindex="-1" title="Connect your Fuel app (coming soon)"><i></i>Connect Fuel · coming soon</button></div></div></div>';
   return { main: main, bottom: navHtml('you') };
@@ -1853,7 +1951,7 @@ function render(top) {
   Array.prototype.forEach.call(document.querySelectorAll('#main .scroll-x'), function (e, i) { if (sx[i]) e.scrollLeft = sx[i]; });
   var m = document.getElementById('main');
   if (m) m.scrollTop = top ? 0 : keep;
-  if (screen === 'done') countUp();
+  if (screen === 'done') { countUp(); rankFill(); }
   if (heroKg) { var hk = heroKg; heroKg = null; setTimeout(function () { kgUp(hk.v); }, (hk.at + (app.classList.contains('booting') ? BOOT_MS / 1000 : 0)) * 1000); }
   renderMini(); renderPip(); renderSheet();
   if (wk && wk.phase === 'rest' && screen === 'work') startRing();

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.9 · Game layer (November 2026)
+
+Based on how Duolingo, Hevy, Strava and Apple Fitness keep people coming back:
+
+- Weekly streak (like Hevy): weeks in a row with at least one workout. Shown on Today, You, and the finish screen on your first workout of the week.
+- Rank bar that fills on the finish screen with the aura you just earned.
+- Trophies: 16 milestone badges (workouts, streak weeks, PRs, tonnes lifted) with progress bars for locked ones.
+- Weekly league: this week vs your last 4 weeks (leagues with other lifters need accounts).
+- Fair points: only the first workout of a day earns finish + clean points, and each lift's PR pays once per day. Saves are recounted (auraV 3).
+
 ## 0.9.8 · Aura on a small scale (November 2026)
 
 - Aura points: +10 per workout, +5 per PR, +3 when every rep is hit (was 100 / 100 / 20). Ranks: Fresh 0, Rising 100, Menace 300, Beast 600, Legend 1,000.
