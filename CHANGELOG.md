@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.11 · Reps per lift (December 2026)
+
+- Fix: the Reps setting now applies only to main lifts (squat, bench, overhead press, rows, RDL, hip thrust). Accessories keep their own range (curls 12, lateral raises 15, calf raises 15) and deadlifts stay at 5. Before, every lift used the same number, so lateral raises were 3 × 4.
+- Settings: "Reps per set" is now "Main lift reps", with a note saying what it covers.
+
 ## 0.9.10 · Savage coach, grouped Settings (November 2026)
 
 - Points: every finished workout earns at least +1. The day's first real workout still earns +10 (+3 clean); extra sessions and empty workouts earn +1 for showing up. Saves recounted (auraV 4).

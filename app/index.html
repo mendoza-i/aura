@@ -592,7 +592,9 @@ function rebuild(st) {
   var L = {}, goal = (st.plan && st.plan.goal) || 'both';
   Object.keys(LIB).forEach(function (id) {
     var o = clone(LIB[id]); o.sets = 3;
-    o.reps = st.reps || 4;
+    /* Main lifts follow the Reps setting. Fixed lifts (deadlift) and accessories keep their own reps,
+       so a lateral raise stays at 15, not 4. */
+    if (o.c && !o.f) o.reps = st.reps || 4;
     L[id] = o;
   });
   Object.keys(st.custom || {}).forEach(function (id) { var o = clone(st.custom[id]); o.sets = 3; L[id] = o; });
@@ -1473,7 +1475,7 @@ function viewSettings() {
       row(ic.theme, 'Theme', seg([['dark', 'Dark'], ['light', 'Light'], ['auto', 'Auto']], S.theme, 'theme')) +
       row(ic.fx, 'Sparks &amp; embers<small>Off is smoothest on older phones</small>', tog(S.fx === 'full'), 'fxset', S.fx === 'full' ? 'light' : 'full')) +
     grp('Workout',
-      row(ic.reps, 'Reps per set', '<button class="sq xs" aria-label="Fewer reps per set" data-act="reps-">−</button><span class="dp" style="min-width:30px;text-align:center;font-size:22px">' + (S.reps || 4) + '</span><button class="sq xs" aria-label="More reps per set" data-act="reps+">+</button>') +
+      row(ic.reps, 'Main lift reps<small>Squat, bench, rows and other big lifts. Accessories keep their own range</small>', '<button class="sq xs" aria-label="Fewer reps per set" data-act="reps-">−</button><span class="dp" style="min-width:30px;text-align:center;font-size:22px">' + (S.reps || 4) + '</span><button class="sq xs" aria-label="More reps per set" data-act="reps+">+</button>') +
       row(ic.tone, 'Coach tone<small>' + (savage() ? 'Savage: roasts you when you slack' : 'Kind: no swearing, no roasting') + '</small>', seg([['savage', 'Savage'], ['kind', 'Kind']], savage() ? 'savage' : 'kind', 'tone')) +
       row(ic.kg, 'Next weights<small>Fine-tune any lift by 1 kg</small>', '<span class="srv">' + progIds().length + ' lifts</span>' + (showWeights ? '<span style="display:flex;transform:rotate(90deg)">' + chev + '</span>' : chev), 'weights') + lw) +
     grp('Account &amp; sync',
@@ -1486,7 +1488,7 @@ function viewSettings() {
       (inWork ? '' : row(ic.redo, 'Redo setup questions', chev, 'setup')) +
       row(ic.demo, 'Load demo data', chev, 'demo') + reset) +
     '<p class="mu" style="margin:12px 4px 0;font-size:13px;line-height:1.45">' + (S.demo ? 'You’re looking at demo data. ' : '') + 'Clearing your browser’s data erases everything until cloud sync is on.</p>' +
-    '<div class="mu" style="text-align:center;margin-top:18px;font:500 11px \'Geist Mono\',monospace;letter-spacing:.1em">AURA · VERSION 0.9.10</div></div></div>';
+    '<div class="mu" style="text-align:center;margin-top:18px;font:500 11px \'Geist Mono\',monospace;letter-spacing:.1em">AURA · VERSION 0.9.11</div></div></div>';
   return { main: main, bottom: '' };
 }
 /* ---------- Sheets: type a weight, skip rest, finish early ---------- */
@@ -1702,7 +1704,7 @@ function applySetup(a) {
   return {
     split: SPLIT[preset] + (auto ? ' (picked for you)' : ''),
     days: days + ' days a week · ' + dayNames(WEEK[days]),
-    reps: (S.reps || 4) + ' reps per set · change it in Settings',
+    reps: (S.reps || 4) + ' reps on main lifts · accessories 10–15 · change it in Settings',
     where: where === 'home' ? 'Dumbbells only' : 'Full gym',
     first: LIFTS[f].n + ' · ' + kg(S.lifts[f].w) + ' kg × ' + LIFTS[f].reps,
     exp: { new: 'Just starting · light weights to learn the moves', some: 'Some experience · moderate weights', exp: 'Experienced · heavier weights' }[exp],
